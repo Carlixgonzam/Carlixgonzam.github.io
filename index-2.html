@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carla González — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0a090d;
+      --surface:   #111018;
+      --border:    rgba(255,255,255,0.07);
+      --accent:    #b48cff;
+      --accent2:   #7c5cbf;
+      --text:      #e8e4f0;
+      --muted:     #7a7490;
+      --white:     #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      overflow-x: hidden;
+      
+    }
+
+    
+   
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    /* ── GLOW BLOB ── */
+    .glow-blob {
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180,140,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 1.2s cubic-bezier(0.25,0.1,0.25,1);
+      top: -200px; right: -200px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    nav.scrolled {
+      border-color: var(--border);
+      background: rgba(10,9,13,0.85);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      gap: 40px;
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block; width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--white);
+      opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 420px;
+      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .hero-cta {
+      margin-top: 48px;
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
+    }
+    .btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a090d;
+    }
+    .btn-primary:hover {
+      background: #c9aaff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(180,140,255,0.3);
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* hero right — decorative grid card */
+    .hero-right {
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0; animation: fadeIn 1.2s 0.6s forwards;
+    }
+    .hero-card {
+      width: 340px; height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(180,140,255,0.08) 0%, transparent 60%);
+    }
+    .card-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .card-corner {
+      position: absolute; top: 20px; right: 20px;
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      color: var(--accent); opacity: 0.7;
+    }
+    .card-status {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulse 2s infinite;
+    }
+    .status-text {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+    .card-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .card-tags {
+      margin-top: 16px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+    }
+
+    /* floating elements */
+    .float-el {
+      position: absolute;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      opacity: 0.5;
+    }
+    .float-el.tl { top: -20px; left: -20px; }
+    .float-el.br { bottom: -20px; right: -20px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 60px; position: relative; z-index: 1; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: attr(data-num);
+      color: var(--muted); font-size: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 60px;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 0.85rem;
+      line-height: 2;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      border: 1px solid var(--border);
+    }
+    .stat {
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: background 0.3s;
+    }
+    .stat:hover { background: rgba(180,140,255,0.05); }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ── INTERESTS / AREAS ── */
+    #interests .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .interest-card {
+      background: var(--bg);
+      padding: 40px 32px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .interest-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.4s;
+    }
+    .interest-card:hover { background: var(--surface); }
+    .interest-card:hover::after { width: 100%; }
+    .interest-icon {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .interest-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+    .interest-desc {
+      font-size: 0.72rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ── SKILLS ── */
+    #skills .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .skills-intro p {
+      font-size: 0.8rem;
+      line-height: 2;
+      color: var(--muted);
+    }
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .skill-item {
+      background: var(--bg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.25s;
+    }
+    .skill-item:hover { background: rgba(180,140,255,0.06); }
+    .skill-item img { width: 36px; height: 36px; filter: grayscale(0.3); transition: filter 0.25s; }
+    .skill-item:hover img { filter: grayscale(0); }
+    .skill-name {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ── PROJECTS ── */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .project-card {
+      background: var(--bg);
+      padding: 48px 40px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card:hover { background: var(--surface); }
+    .project-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.04);
+      position: absolute;
+      top: 24px; right: 32px;
+      line-height: 1;
+    }
+    .project-tag-area {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .project-desc {
+      font-size: 0.75rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 14px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 100px 60px 80px;
+      text-align: center;
+    }
+    .contact-inner {
+      max-width: 640px; margin: 0 auto;
+    }
+    .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.8rem);
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      display: block;
+      margin: 32px 0;
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--accent); }
+    .contact-links {
+      display: flex; justify-content: center; gap: 24px;
+      margin-top: 40px;
+    }
+    .contact-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .contact-link:hover { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .footer-made {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .footer-made span { color: var(--accent); }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-line {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      z-index: 200;
+      transition: width 0.1s;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 24px 28px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 100px 28px 60px; }
+      .hero-right { display: none; }
+      section { padding: 70px 28px; }
+      #about .about-grid,
+      #skills .skills-layout { grid-template-columns: 1fr; gap: 48px; }
+      #interests .interests-grid { grid-template-columns: 1fr 1fr; }
+      #projects .projects-grid { grid-template-columns: 1fr; }
+      .skills-list { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 28px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<!-- Glow -->
+<div class="glow-blob" id="glowBlob"></div>
+<!-- Scroll progress -->
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">CG<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Software Developer & Researcher</div>
+    <h1 class="hero-name">
+      Carla<br><em>González.</em>
+    </h1>
+    <p class="hero-sub">
+      Building tools at the intersection of compilers, functional programming, and visual computing. I write code that thinks about how code thinks.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <span class="float-el tl">// portfolio_v1.hs</span>
+    <span class="float-el br">she/her</span>
+    <div class="hero-card">
+      <div class="card-grid"></div>
+      <div class="card-corner">2026</div>
+      <div class="card-status">
+        <div class="status-dot"></div>
+        <span class="status-text">Available for collaboration</span>
+      </div>
+      <div class="card-role">Compiler &<br>FP Enthusiast</div>
+      <div class="card-tags">
+        <span class="tag">Haskell</span>
+        <span class="tag">Elixir</span>
+        <span class="tag">C++</span>
+        <span class="tag">Vision</span>
+        <span class="tag">OSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label" data-num="01">About me</div>
+  <h2 class="section-title">A mind drawn to<br><em>the elegant</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a software developer with a deep passion for understanding <strong>how languages work under the hood</strong>. From lexers and parsers to type systems and IR transformations, compiler design is where I feel most at home.
+      </p>
+      <p>
+        I'm equally drawn to <strong>functional programming</strong> — the discipline of writing code that reasons about itself with clarity and immutability. Haskell and Elixir are my playgrounds.
+      </p>
+      <p>
+        Outside of pure abstraction, I explore <strong>computer vision</strong> and visual computing, where math meets the physical world. I also love hiking trails and playing guitar — analog escapes from digital complexity.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat">
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Languages learning</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Core domains</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Open source passion</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">she<span>/</span>her</div>
+        <div class="stat-label">Pronouns</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="section-label" data-num="02">My focus areas</div>
+  <h2 class="section-title">What I <em>care about</em></h2>
+  <div class="interests-grid reveal">
+    <div class="interest-card">
+      <div class="interest-icon">🧠</div>
+      <div class="interest-title">Compiler Design</div>
+      <div class="interest-desc">Lexing, parsing, AST transformation, semantic analysis, code generation. I love building things that read and transform other things.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">λ</div>
+      <div class="interest-title">Functional Programming</div>
+      <div class="interest-desc">Purely functional techniques, monads, type theory, immutability. Writing programs that reason about correctness by construction.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">👁️</div>
+      <div class="interest-title">Computer Vision</div>
+      <div class="interest-desc">Image processing, feature detection, visual computing. Bridging mathematical abstractions with the physical, visual world.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">⚙️</div>
+      <div class="interest-title">Systems Programming</div>
+      <div class="interest-desc">Low-level C and C++, memory management, performance-critical code. Understanding the machine beneath the abstraction.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label" data-num="03">Tech stack</div>
+  <h2 class="section-title">Languages &<br><em>Tools</em></h2>
+  <div class="skills-layout">
+    <div class="skills-intro reveal">
+      <p>
+        Currently learning and working with a wide range of languages — from high-level functional to bare-metal systems. I believe knowing multiple paradigms makes you a better thinker.
+      </p>
+    </div>
+    <div class="skills-list reveal">
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python">
+        <span class="skill-name">Python</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java">
+        <span class="skill-name">Java</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/elixir/elixir-original.svg" alt="Elixir">
+        <span class="skill-name">Elixir</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/haskell/haskell-original.svg" alt="Haskell">
+        <span class="skill-name">Haskell</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C">
+        <span class="skill-name">C</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++">
+        <span class="skill-name">C++</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="C#">
+        <span class="skill-name">C#</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/unity/unity-original.svg" alt="Unity">
+        <span class="skill-name">Unity</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cmake/cmake-original.svg" alt="CMake">
+        <span class="skill-name">CMake</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git">
+        <span class="skill-name">Git</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" style="filter: invert(0.8);">
+        <span class="skill-name">GitHub</span>
+      </div>
+      <div class="skill-item">
+        <img src="https://www.rascal-mpl.org/images/logo_23/rascal_logo.svg" alt="Rascal">
+        <span class="skill-name">Rascal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label" data-num="04">Selected work</div>
+  <h2 class="section-title">Things I've<br><em>Built</em></h2>
+  <div class="projects-grid reveal">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-tag-area">
+        <span class="tag">Haskell</span>
+        <span class="tag">Compiler</span>
+        <span class="tag">FP</span>
+      </div>
+      <div class="project-title">Tiny Language Compiler</div>
+      <div class="project-desc">
+        A small but complete compiler pipeline built in Haskell — from tokenization and parsing through semantic analysis to code generation. Explores purely functional compiler techniques.
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-tag-area">
+        <span class="tag">C++</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">Vision</span>
+      </div>
+      <div class="project-title">Image Processing Pipeline</div>
+      <div class="project-desc">
+        A modular image processing system in C++ leveraging OpenCV. Implements classic computer vision algorithms — convolution, edge detection, morphology — with a clean functional interface.
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-tag-area">
+        <span class="tag">Elixir</span>
+        <span class="tag">OTP</span>
+        <span class="tag">Distributed</span>
+      </div>
+      <div class="project-title">Concurrent Task Orchestrator</div>
+      <div class="project-desc">
+        Built on Elixir's OTP framework, this project explores fault-tolerant concurrent systems. Supervisor trees, GenServers, and message passing for resilient distributed computation.
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-tag-area">
+        <span class="tag">Unity</span>
+        <span class="tag">C#</span>
+        <span class="tag">Game Dev</span>
+      </div>
+      <div class="project-title">3D Exploration Game</div>
+      <div class="project-desc">
+        A Unity 3D game project experimenting with procedural generation, physics-based interactions, and a custom event system in C#. A creative outlet for systems design thinking.
+      </div>
+      <a href="https://github.com" class="project-link" target="_blank">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label" data-num="05" style="justify-content:center;">Contact</div>
+    <h2 class="section-title" style="margin-bottom:0;">Let's build something<br><em>together.</em></h2>
+    <a href="mailto:carlagonzalez024@outlook.com" class="contact-email">
+      carlagonzalez024@outlook.com
+    </a>
+    <p style="font-size:0.75rem;color:var(--muted);line-height:1.8;">
+      I'm open to collaborating on open-source projects in compilers,<br>functional programming, and visual computing.
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" class="contact-link" target="_blank">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/" class="contact-link" target="_blank">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:carlagonzalez024@outlook.com" class="contact-link">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 Carla González — All rights reserved</span>
+  <span class="footer-made">Made with <span>♥</span> & Haskell dreams</span>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; ring.style.opacity = '0'; });
+    el.addEventListener('mouseleave', () => { ring.style.opacity = '0.5'; });
+  });
+
+  // Glow blob follows mouse loosely
+  const blob = document.getElementById('glowBlob');
+  document.addEventListener('mousemove', e => {
+    blob.style.transform = `translate(${e.clientX * 0.02}px, ${e.clientY * 0.02}px)`;
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  const scrollLine = document.getElementById('scrollLine');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    scrollLine.style.width = (progress * 100) + '%';
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
