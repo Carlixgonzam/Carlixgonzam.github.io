@@ -1,976 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Carla González — Developer Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Carla González — desarrollo de software, lenguajes, análisis estático y sistemas. Proyectos y cuaderno de trabajo de 2026.">
+  <meta property="og:title" content="Carla González — software, ideas y sistemas">
+  <meta property="og:description" content="Una selección de proyectos, investigación y herramientas de 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://carlixgonzam.github.io/assets/editorial-desk.webp">
+  <title>Carla González — software, ideas y sistemas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg:        #0a090d;
-      --surface:   #111018;
-      --border:    rgba(255,255,255,0.07);
-      --accent:    #b48cff;
-      --accent2:   #7c5cbf;
-      --text:      #e8e4f0;
-      --muted:     #7a7490;
-      --white:     #ffffff;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Mono', monospace;
-      font-weight: 300;
-      overflow-x: hidden;
-      
-    }
-
-    
-   
-
-    /* ── NOISE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.03;
-      pointer-events: none;
-      z-index: 9990;
-    }
-
-    /* ── GLOW BLOB ── */
-    .glow-blob {
-      position: fixed;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(180,140,255,0.12) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-      transition: transform 1.2s cubic-bezier(0.25,0.1,0.25,1);
-      top: -200px; right: -200px;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 28px 60px;
-      display: flex; justify-content: space-between; align-items: center;
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s, background 0.3s;
-    }
-    nav.scrolled {
-      border-color: var(--border);
-      background: rgba(10,9,13,0.85);
-    }
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      color: var(--white);
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--accent); }
-    .nav-links {
-      display: flex; gap: 40px; list-style: none;
-    }
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute; bottom: -4px; left: 0;
-      width: 0; height: 1px;
-      background: var(--accent);
-      transition: width 0.3s;
-    }
-    .nav-links a:hover { color: var(--white); }
-    .nav-links a:hover::after { width: 100%; }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 120px 60px 80px;
-      position: relative;
-      gap: 40px;
-    }
-    .hero-left { position: relative; z-index: 1; }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 32px;
-      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
-    }
-    .hero-tag::before {
-      content: '';
-      display: block; width: 24px; height: 1px;
-      background: var(--accent);
-    }
-    .hero-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(4rem, 7vw, 7rem);
-      font-weight: 300;
-      line-height: 0.95;
-      color: var(--white);
-      opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
-    }
-    .hero-name em {
-      font-style: italic;
-      color: var(--accent);
-    }
-    .hero-sub {
-      margin-top: 32px;
-      font-size: 0.8rem;
-      line-height: 1.8;
-      color: var(--muted);
-      max-width: 420px;
-      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
-    }
-    .hero-cta {
-      margin-top: 48px;
-      display: flex; gap: 16px; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
-    }
-    .btn {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 14px 28px;
-      border-radius: 2px;
-      text-decoration: none;
-      transition: all 0.25s;
-      cursor: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #0a090d;
-    }
-    .btn-primary:hover {
-      background: #c9aaff;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(180,140,255,0.3);
-    }
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* hero right — decorative grid card */
-    .hero-right {
-      position: relative;
-      display: flex; justify-content: center; align-items: center;
-      opacity: 0; animation: fadeIn 1.2s 0.6s forwards;
-    }
-    .hero-card {
-      width: 340px; height: 420px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--surface);
-      position: relative;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      justify-content: flex-end;
-      padding: 32px;
-    }
-    .hero-card::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(180,140,255,0.08) 0%, transparent 60%);
-    }
-    .card-grid {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    .card-corner {
-      position: absolute; top: 20px; right: 20px;
-      font-size: 0.65rem; letter-spacing: 0.2em;
-      color: var(--accent); opacity: 0.7;
-    }
-    .card-status {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 12px;
-    }
-    .status-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-      animation: pulse 2s infinite;
-    }
-    .status-text {
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-    }
-    .card-role {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      font-weight: 300;
-      color: var(--white);
-      line-height: 1.2;
-    }
-    .card-tags {
-      margin-top: 16px;
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
-    .tag {
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      color: var(--muted);
-    }
-
-    /* floating elements */
-    .float-el {
-      position: absolute;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      opacity: 0.5;
-    }
-    .float-el.tl { top: -20px; left: -20px; }
-    .float-el.br { bottom: -20px; right: -20px; }
-
-    /* ── SECTION COMMON ── */
-    section { padding: 100px 60px; position: relative; z-index: 1; }
-    .section-label {
-      display: inline-flex; align-items: center; gap: 12px;
-      font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 16px;
-    }
-    .section-label::before {
-      content: attr(data-num);
-      color: var(--muted); font-size: 0.6rem;
-    }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      font-weight: 300;
-      line-height: 1.05;
-      color: var(--white);
-      margin-bottom: 60px;
-    }
-    .section-title em { font-style: italic; color: var(--accent); }
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    /* ── ABOUT ── */
-    #about .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .about-text p {
-      font-size: 0.85rem;
-      line-height: 2;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 400;
-    }
-    .about-stats {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
-      border: 1px solid var(--border);
-    }
-    .stat {
-      padding: 28px 24px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      transition: background 0.3s;
-    }
-    .stat:hover { background: rgba(180,140,255,0.05); }
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3rem;
-      font-weight: 300;
-      color: var(--white);
-      line-height: 1;
-    }
-    .stat-num span { color: var(--accent); }
-    .stat-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    /* ── INTERESTS / AREAS ── */
-    #interests .interests-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-    .interest-card {
-      background: var(--bg);
-      padding: 40px 32px;
-      transition: background 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .interest-card::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0;
-      width: 0; height: 1px;
-      background: var(--accent);
-      transition: width 0.4s;
-    }
-    .interest-card:hover { background: var(--surface); }
-    .interest-card:hover::after { width: 100%; }
-    .interest-icon {
-      font-size: 1.8rem;
-      margin-bottom: 20px;
-    }
-    .interest-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 12px;
-      letter-spacing: 0.05em;
-    }
-    .interest-desc {
-      font-size: 0.72rem;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    /* ── SKILLS ── */
-    #skills .skills-layout {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .skills-intro p {
-      font-size: 0.8rem;
-      line-height: 2;
-      color: var(--muted);
-    }
-    .skills-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-    .skill-item {
-      background: var(--bg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      transition: background 0.25s;
-    }
-    .skill-item:hover { background: rgba(180,140,255,0.06); }
-    .skill-item img { width: 36px; height: 36px; filter: grayscale(0.3); transition: filter 0.25s; }
-    .skill-item:hover img { filter: grayscale(0); }
-    .skill-name {
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* ── PROJECTS ── */
-    #projects .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-    .project-card {
-      background: var(--bg);
-      padding: 48px 40px;
-      transition: background 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-card:hover { background: var(--surface); }
-    .project-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3.5rem;
-      font-weight: 300;
-      color: rgba(255,255,255,0.04);
-      position: absolute;
-      top: 24px; right: 32px;
-      line-height: 1;
-    }
-    .project-tag-area {
-      display: flex; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .project-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 12px;
-    }
-    .project-desc {
-      font-size: 0.75rem;
-      line-height: 1.85;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-      transition: gap 0.2s;
-    }
-    .project-link:hover { gap: 14px; }
-
-    /* ── CONTACT ── */
-    #contact {
-      padding: 100px 60px 80px;
-      text-align: center;
-    }
-    .contact-inner {
-      max-width: 640px; margin: 0 auto;
-    }
-    .contact-email {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.5rem, 3vw, 2.8rem);
-      font-weight: 300;
-      color: var(--white);
-      text-decoration: none;
-      display: block;
-      margin: 32px 0;
-      transition: color 0.2s;
-    }
-    .contact-email:hover { color: var(--accent); }
-    .contact-links {
-      display: flex; justify-content: center; gap: 24px;
-      margin-top: 40px;
-    }
-    .contact-link {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .contact-link:hover { color: var(--accent); }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 32px 60px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .footer-copy {
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-    }
-    .footer-made {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-    .footer-made span { color: var(--accent); }
-
-    /* ── SCROLL INDICATOR ── */
-    .scroll-line {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent2), var(--accent));
-      z-index: 200;
-      transition: width 0.1s;
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 24px 28px; }
-      .nav-links { display: none; }
-      #hero { grid-template-columns: 1fr; padding: 100px 28px 60px; }
-      .hero-right { display: none; }
-      section { padding: 70px 28px; }
-      #about .about-grid,
-      #skills .skills-layout { grid-template-columns: 1fr; gap: 48px; }
-      #interests .interests-grid { grid-template-columns: 1fr 1fr; }
-      #projects .projects-grid { grid-template-columns: 1fr; }
-      .skills-list { grid-template-columns: repeat(2, 1fr); }
-      footer { padding: 28px; flex-direction: column; gap: 12px; text-align: center; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Caslon+Display&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<!-- Glow -->
-<div class="glow-blob" id="glowBlob"></div>
-<!-- Scroll progress -->
-<div class="scroll-line" id="scrollLine"></div>
-
-<!-- NAV -->
-<nav id="mainNav">
-  <a href="#hero" class="nav-logo">CG<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#interests">Interests</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-left">
-    <div class="hero-tag">Software Developer & Researcher</div>
-    <h1 class="hero-name">
-      Carla<br><em>González.</em>
-    </h1>
-    <p class="hero-sub">
-      Building tools at the intersection of compilers, functional programming, and visual computing. I write code that thinks about how code thinks.
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-outline">Get in touch</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <span class="float-el tl">// portfolio_v1.hs</span>
-    <span class="float-el br">she/her</span>
-    <div class="hero-card">
-      <div class="card-grid"></div>
-      <div class="card-corner">2026</div>
-      <div class="card-status">
-        <div class="status-dot"></div>
-        <span class="status-text">Available for collaboration</span>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Carla González, inicio">Carla González<span class="brand-dot">.</span></a>
+    <nav aria-label="Principal">
+      <a href="#proyectos">Proyectos</a><a href="#archivo">Archivo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="header-github" href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </header>
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Fotografía editorial conceptual de un cuaderno de investigación, figuras rojas y un computador"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content wrap">
+        <p class="eyebrow">Portafolio / 2026</p>
+        <h1 id="hero-title">Ideas que<br>se vuelven <em>sistemas.</em></h1>
+        <p>Diseño lenguajes, construyo herramientas y exploro cómo el software puede hacer visibles problemas complejos.</p>
+        <a class="text-arrow" href="#proyectos">Explorar el trabajo <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="card-role">Compiler &<br>FP Enthusiast</div>
-      <div class="card-tags">
-        <span class="tag">Haskell</span>
-        <span class="tag">Elixir</span>
-        <span class="tag">C++</span>
-        <span class="tag">Vision</span>
-        <span class="tag">OSS</span>
+      <p class="image-credit">Imagen editorial conceptual · 2026</p>
+    </section>
+    <section class="intro wrap" id="sobre-mi" aria-labelledby="intro-title">
+      <div class="section-kicker"><span>01</span> / En pocas palabras</div>
+      <div class="intro-grid">
+        <h2 id="intro-title">Soy Carla.<br><em>Me gusta entender<br>cómo funcionan las cosas.</em></h2>
+        <div class="intro-copy">
+          <p>Trabajo en la intersección de <strong>lenguajes de programación, análisis de software, sistemas distribuidos y computación visual.</strong> Me interesa pasar de una idea abstracta a una herramienta que otra persona pueda usar, estudiar o cuestionar.</p>
+          <p>En 2026 construí laboratorios de algoritmos, analizadores estáticos, una extensión para autómatas, herramientas para aprender y proyectos que unen programación con entrenamiento e investigación.</p>
+          <a class="underlink" href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">Ver todos mis repositorios ↗</a>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label" data-num="01">About me</div>
-  <h2 class="section-title">A mind drawn to<br><em>the elegant</em></h2>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>
-        I'm a software developer with a deep passion for understanding <strong>how languages work under the hood</strong>. From lexers and parsers to type systems and IR transformations, compiler design is where I feel most at home.
-      </p>
-      <p>
-        I'm equally drawn to <strong>functional programming</strong> — the discipline of writing code that reasons about itself with clarity and immutability. Haskell and Elixir are my playgrounds.
-      </p>
-      <p>
-        Outside of pure abstraction, I explore <strong>computer vision</strong> and visual computing, where math meets the physical world. I also love hiking trails and playing guitar — analog escapes from digital complexity.
-      </p>
-    </div>
-    <div class="about-stats reveal">
-      <div class="stat">
-        <div class="stat-num">7<span>+</span></div>
-        <div class="stat-label">Languages learning</div>
+    </section>
+    <section class="feature wrap" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div><div class="section-kicker"><span>02</span> / Selección de 2026</div><h2 id="projects-title">Trabajo <em>seleccionado</em></h2></div>
+        <p>Proyectos con código, preguntas y resultados visibles. Algunos son trabajos en equipo o investigaciones en curso.</p>
       </div>
-      <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Core domains</div>
+      <div class="feature-grid">
+        <article class="project project-large">
+          <a class="project-image image-sculpter" href="https://github.com/Darkoyd/SCuLPTER" target="_blank" rel="noopener noreferrer" aria-label="Ver SCuLPTER en GitHub"><img src="assets/sculpter-block.webp" alt="Render rojo de una pieza modular del lenguaje físico SCuLPT" loading="lazy"></a>
+          <div class="project-info"><p class="project-meta">Lenguajes · Visión · Colaboración</p><h3>SCuLPTER <span>↗</span></h3><p>Un entorno para escribir y ejecutar programas con bloques. Mi trabajo de 2026 conecta la gramática, la interfaz y un prototipo de reconocimiento visual con la evidencia de cada avance.</p><a href="https://github.com/Darkoyd/SCuLPTER" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+        </article>
+        <article class="project">
+          <a class="project-image image-arch" href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer" aria-label="Ver ArchGuard-M3 en GitHub"><img src="assets/archguard-graph.webp" alt="Grafo de dependencias entre microservicios generado por ArchGuard-M3" loading="lazy"></a>
+          <div class="project-info"><p class="project-meta">Rascal · Arquitectura</p><h3>ArchGuard-M3 <span>↗</span></h3><p>Compara una arquitectura definida en un DSL con dependencias extraídas de Java y Spring Boot para detectar desvíos.</p><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+        </article>
+        <article class="project">
+          <a class="project-image image-editorial" href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer" aria-label="Ver rascal-automata en GitHub"><img src="assets/editorial-objects.webp" alt="Fotografía conceptual de piezas geométricas rojas sobre papel" loading="lazy"></a>
+          <div class="project-info"><p class="project-meta">Rascal · VS Code · Educación</p><h3>Rascal Automata <span>↗</span></h3><p>Extensión para escribir, verificar y recorrer paso a paso autómatas, gramáticas y máquinas en archivos <code>.auto</code>.</p><a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+        </article>
+        <article class="project project-wide">
+          <a class="project-image image-race" href="https://github.com/Carlixgonzam/paralelism-project" target="_blank" rel="noopener noreferrer" aria-label="Ver WikiRace en GitHub"><img src="assets/wikirace.webp" alt="Captura de una carrera en la plataforma WikiRace" loading="lazy"></a>
+          <div class="project-info"><p class="project-meta">Elixir · OTP · Sistemas distribuidos</p><h3>WikiRace <span>↗</span></h3><p>Plataforma de competencia y rastreo concurrente de rutas entre artículos. Reúne procesos OTP, coordinación y una interfaz para seguir la carrera.</p><a href="https://github.com/Carlixgonzam/paralelism-project" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+        </article>
       </div>
-      <div class="stat">
-        <div class="stat-num">∞</div>
-        <div class="stat-label">Open source passion</div>
+    </section>
+    <section class="statement" aria-label="Línea de trabajo"><div class="wrap statement-inner"><p>“Me interesan las herramientas que <em>explican</em> lo que hacen.”</p><span>Lenguajes / algoritmos / investigación</span></div></section>
+    <section class="archive wrap" id="archivo" aria-labelledby="archive-title">
+      <div class="section-head">
+        <div><div class="section-kicker"><span>03</span> / Más proyectos</div><h2 id="archive-title">Archivo <em>2026</em></h2></div>
+        <p>Una selección ampliada de proyectos públicos. El catálogo completo está en <a href="https://github.com/Carlixgonzam?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.</p>
       </div>
-      <div class="stat">
-        <div class="stat-num">she<span>/</span>her</div>
-        <div class="stat-label">Pronouns</div>
+      <div class="archive-list">
+        <a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Seashell</strong><small>Atlas visual y bitácora de SCuLPTER y el semestre</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Laboratorio de algoritmos cuánticos</strong><small>Derivaciones, ejercicios y notebooks con Qiskit</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/Crucible" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Crucible</strong><small>Algoritmos de CLRS con visualización e invariantes</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer"><span>04</span><strong>TerraScan</strong><small>Análisis de seguridad para Terraform en Rascal</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/northstar" target="_blank" rel="noopener noreferrer"><span>05</span><strong>Northstar</strong><small>Prototipo de sistema de apoyo a decisiones personales</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/orquestador-personal" target="_blank" rel="noopener noreferrer"><span>06</span><strong>Orquestador personal</strong><small>Tareas, entrenamiento y métricas fisiológicas</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/distribution-project-" target="_blank" rel="noopener noreferrer"><span>07</span><strong>Documento distribuido</strong><small>Edición compartida con CRDT y entrega causal</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/AthenOS" target="_blank" rel="noopener noreferrer"><span>08</span><strong>AthenOS</strong><small>Plataforma de estudio y rendimiento para atletas</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener noreferrer"><span>09</span><strong>SwimmingDSL</strong><small>Lenguaje para planear entrenamientos de natación</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener noreferrer"><span>10</span><strong>Programming Languages Notes</strong><small>Apuntes abiertos sobre lenguajes y semántica</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/manim-clases" target="_blank" rel="noopener noreferrer"><span>11</span><strong>Manim Clases</strong><small>Lecciones animadas de matemáticas e informática</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer"><span>12</span><strong>Rascal Automata</strong><small>Lenguaje y extensión para autómatas</small><b>↗</b></a>
       </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- INTERESTS -->
-<section id="interests">
-  <div class="section-label" data-num="02">My focus areas</div>
-  <h2 class="section-title">What I <em>care about</em></h2>
-  <div class="interests-grid reveal">
-    <div class="interest-card">
-      <div class="interest-icon">🧠</div>
-      <div class="interest-title">Compiler Design</div>
-      <div class="interest-desc">Lexing, parsing, AST transformation, semantic analysis, code generation. I love building things that read and transform other things.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">λ</div>
-      <div class="interest-title">Functional Programming</div>
-      <div class="interest-desc">Purely functional techniques, monads, type theory, immutability. Writing programs that reason about correctness by construction.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">👁️</div>
-      <div class="interest-title">Computer Vision</div>
-      <div class="interest-desc">Image processing, feature detection, visual computing. Bridging mathematical abstractions with the physical, visual world.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">⚙️</div>
-      <div class="interest-title">Systems Programming</div>
-      <div class="interest-desc">Low-level C and C++, memory management, performance-critical code. Understanding the machine beneath the abstraction.</div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label" data-num="03">Tech stack</div>
-  <h2 class="section-title">Languages &<br><em>Tools</em></h2>
-  <div class="skills-layout">
-    <div class="skills-intro reveal">
-      <p>
-        Currently learning and working with a wide range of languages — from high-level functional to bare-metal systems. I believe knowing multiple paradigms makes you a better thinker.
-      </p>
-    </div>
-    <div class="skills-list reveal">
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python">
-        <span class="skill-name">Python</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java">
-        <span class="skill-name">Java</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/elixir/elixir-original.svg" alt="Elixir">
-        <span class="skill-name">Elixir</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/haskell/haskell-original.svg" alt="Haskell">
-        <span class="skill-name">Haskell</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C">
-        <span class="skill-name">C</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++">
-        <span class="skill-name">C++</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="C#">
-        <span class="skill-name">C#</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/unity/unity-original.svg" alt="Unity">
-        <span class="skill-name">Unity</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cmake/cmake-original.svg" alt="CMake">
-        <span class="skill-name">CMake</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git">
-        <span class="skill-name">Git</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" style="filter: invert(0.8);">
-        <span class="skill-name">GitHub</span>
-      </div>
-      <div class="skill-item">
-        <img src="https://www.rascal-mpl.org/images/logo_23/rascal_logo.svg" alt="Rascal">
-        <span class="skill-name">Rascal</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label" data-num="04">Selected work</div>
-  <h2 class="section-title">Things I've<br><em>Built</em></h2>
-  <div class="projects-grid reveal">
-
-    <div class="project-card">
-      <div class="project-num">01</div>
-      <div class="project-tag-area">
-        <span class="tag">Kotlin</span>
-        <span class="tag">Rascal</span>
-        <span class="tag">DSL</span>
-        <span class="tag">AI</span>
-      </div>
-      <div class="project-title">SwimmingDSL</div>
-      <div class="project-desc">
-        Desktop app for designing and optimizing swimming training sessions using a custom domain-specific language parsed by Rascal, powered by 3 AI agents on Gemini 2.5 Flash.
-      </div>
-      <a href="https://github.com/Carlixgonzam/swimmingdsl" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">02</div>
-      <div class="project-tag-area">
-        <span class="tag">Rascal</span>
-        <span class="tag">Static Analysis</span>
-        <span class="tag">Microservices</span>
-      </div>
-      <div class="project-title">ArchGuard-M3</div>
-      <div class="project-desc">
-        Static analysis tool that detects architectural drift in microservices by comparing a planned design (via a custom DSL) against actual Java/Spring Boot code using Rascal's M3 models and relational algebra.
-      </div>
-      <a href="https://github.com/Carlixgonzam/ArchGuard-M3" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">03</div>
-      <div class="project-tag-area">
-        <span class="tag">Python</span>
-        <span class="tag">OpenCV</span>
-        <span class="tag">Robotics</span>
-      </div>
-      <div class="project-title">Surface Recognition</div>
-      <div class="project-desc">
-        Surface classification system for the Pepper robot using HSV color histograms and LBP texture analysis. Enables real-time terrain recognition and adaptive movement through computer vision.
-      </div>
-      <a href="https://github.com/Carlixgonzam/surface_recognition" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">04</div>
-      <div class="project-tag-area">
-        <span class="tag">Python</span>
-        <span class="tag">Neural Networks</span>
-        <span class="tag">ML</span>
-      </div>
-      <div class="project-title">Detection of Traffic Nets</div>
-      <div class="project-desc">
-        Neural network model for predicting congestion in communication networks by analyzing traffic patterns — detecting high latency, packet loss, and bandwidth degradation before they occur.
-      </div>
-      <a href="https://github.com/Carlixgonzam/Detection-Of-Traffic-Nets" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">05</div>
-      <div class="project-tag-area">
-        <span class="tag">Python</span>
-        <span class="tag">Parser</span>
-        <span class="tag">ML</span>
-      </div>
-      <div class="project-title">MathAnalizer</div>
-      <div class="project-desc">
-        A mathematical expression analyzer with parsing and ML integration for processing integral equations and complex expressions. Combines parser generation with intelligent analysis.
-      </div>
-      <a href="https://github.com/Carlixgonzam/MathAnalizer" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">06</div>
-      <div class="project-tag-area">
-        <span class="tag">Haskell</span>
-        <span class="tag">Algorithms</span>
-        <span class="tag">FP</span>
-      </div>
-      <div class="project-title">Dynamic Programming in Haskell</div>
-      <div class="project-desc">
-        A collection of dynamic programming problems solved in Haskell, exploring purely functional approaches to classic algorithmic challenges with immutability and recursion.
-      </div>
-      <a href="https://github.com/Carlixgonzam/DinamicProgramming" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">07</div>
-      <div class="project-tag-area">
-        <span class="tag">OS</span>
-        <span class="tag">Systems</span>
-        <span class="tag">Low-Level</span>
-      </div>
-      <div class="project-title">AthenOS</div>
-      <div class="project-desc">
-        An operating system project exploring kernel development, memory management, and low-level systems programming from the ground up.
-      </div>
-      <a href="https://github.com/Carlixgonzam/AthenOS" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-num">08</div>
-      <div class="project-tag-area">
-        <span class="tag">Python</span>
-        <span class="tag">Chatbot</span>
-        <span class="tag">NLP</span>
-      </div>
-      <div class="project-title">Chatbot Inventario</div>
-      <div class="project-desc">
-        An intelligent chatbot for inventory management built in Python. Automates stock queries, product lookups, and inventory operations through natural language interaction.
-      </div>
-      <a href="https://github.com/Carlixgonzam/chatbot_inventario" class="project-link" target="_blank">View on GitHub →</a>
-    </div>
-
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner reveal">
-    <div class="section-label" data-num="05" style="justify-content:center;">Contact</div>
-    <h2 class="section-title" style="margin-bottom:0;">Let's build something<br><em>together.</em></h2>
-    <a href="mailto:carlagonzalez024@outlook.com" class="contact-email">
-      carlagonzalez024@outlook.com
-    </a>
-    <p style="font-size:0.75rem;color:var(--muted);line-height:1.8;">
-      I'm open to collaborating on open-source projects in compilers,<br>functional programming, and visual computing.
-    </p>
-    <div class="contact-links">
-      <a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" class="contact-link" target="_blank">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/Carlixgonzam" class="contact-link" target="_blank">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="mailto:carlagonzalez024@outlook.com" class="contact-link">
-        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
-        Email
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <span class="footer-copy">© 2026 Carla González — All rights reserved</span>
-  <span class="footer-made">Made with <span>♥</span> & Haskell dreams</span>
-</footer>
-
-<script>
-  // Cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
-  });
-  function animRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
-    requestAnimationFrame(animRing);
-  }
-  animRing();
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(2)'; ring.style.opacity = '0'; });
-    el.addEventListener('mouseleave', () => { ring.style.opacity = '0.5'; });
-  });
-
-  // Glow blob follows mouse loosely
-  const blob = document.getElementById('glowBlob');
-  document.addEventListener('mousemove', e => {
-    blob.style.transform = `translate(${e.clientX * 0.02}px, ${e.clientY * 0.02}px)`;
-  });
-
-  // Nav scroll
-  const nav = document.getElementById('mainNav');
-  const scrollLine = document.getElementById('scrollLine');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-    const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-    scrollLine.style.width = (progress * 100) + '%';
-  });
-
-  // Reveal on scroll
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
-</script>
+    </section>
+    <section class="closing-image" aria-label="Imagen editorial">
+      <img src="assets/editorial-objects.webp" alt="Fotografía editorial conceptual de formas rojas sobre un plano de trabajo" loading="lazy">
+      <div class="closing-copy"><span>2026 / Continuará</span><p>Hacer, observar,<br><em>volver a pensar.</em></p></div>
+    </section>
+    <section class="contact wrap" id="contacto" aria-labelledby="contact-title">
+      <div class="section-kicker"><span>04</span> / Contacto</div>
+      <h2 id="contact-title">Hablemos de <em>ideas.</em></h2>
+      <p>Proyectos, investigación, colaboraciones o una buena conversación sobre lenguajes y sistemas.</p>
+      <a class="contact-mail" href="mailto:carlagonzalez024@outlook.com">carlagonzalez024@outlook.com ↗</a>
+      <div class="social"><a href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer">Seashell ↗</a></div>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>© 2026 Carla González</span><span>Hecho con curiosidad y criterio.</span><a href="#inicio">Volver arriba ↑</a></footer>
 </body>
 </html>
