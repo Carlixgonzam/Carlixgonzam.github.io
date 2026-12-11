@@ -14,13 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Caslon+Display&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="interact.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Carla González, inicio">Carla González<span class="brand-dot">.</span></a>
     <nav aria-label="Principal">
-      <a href="#proyectos">Proyectos</a><a href="#archivo">Archivo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+      <a href="#laboratorio">Explorar</a><a href="#proyectos">Proyectos</a><a href="#archivo">Archivo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
     </nav>
     <a class="header-github" href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </header>
@@ -32,7 +33,7 @@
         <p class="eyebrow">Portafolio / 2026</p>
         <h1 id="hero-title">Ideas que<br>se vuelven <em>sistemas.</em></h1>
         <p>Diseño lenguajes, construyo herramientas y exploro cómo el software puede hacer visibles problemas complejos.</p>
-        <a class="text-arrow" href="#proyectos">Explorar el trabajo <span aria-hidden="true">↗</span></a>
+        <a class="text-arrow" href="#laboratorio">Explorar el trabajo <span aria-hidden="true">↗</span></a>
       </div>
       <p class="image-credit">Imagen editorial conceptual · 2026</p>
     </section>
@@ -47,9 +48,29 @@
         </div>
       </div>
     </section>
+    <section class="lab wrap" id="laboratorio" aria-labelledby="lab-title">
+      <div class="section-head">
+        <div><div class="section-kicker"><span>02</span> / Por dentro</div><h2 id="lab-title">Imágenes, decisiones<br>y <em>código.</em></h2></div>
+        <p>Elige un proyecto. Recorre sus imágenes y lee un fragmento real del repositorio.</p>
+      </div>
+      <div class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Explorar proyectos"></div>
+      <div class="lab-layout" id="lab-panel" role="tabpanel" tabindex="0">
+        <div class="lab-media">
+          <div class="lab-image-wrap"><img id="lab-image" src="assets/sculpter-block.webp" alt=""><div class="lab-image-actions"><button id="lab-prev" type="button" aria-label="Imagen anterior">←</button><span id="lab-counter"></span><button id="lab-next" type="button" aria-label="Imagen siguiente">→</button></div></div>
+          <p id="lab-caption" class="lab-caption" aria-live="polite"></p>
+        </div>
+        <div class="lab-story">
+          <p id="lab-type" class="project-meta"></p>
+          <h3 id="lab-name"></h3>
+          <p id="lab-description"></p>
+          <div class="lab-code"><div class="lab-code-head"><span id="lab-filename"></span><button id="lab-copy" type="button">Copiar código</button></div><pre><code id="lab-snippet"></code></pre></div>
+          <div class="lab-links"><a id="lab-source" target="_blank" rel="noopener noreferrer">Ver archivo ↗</a><a id="lab-repo" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a></div>
+        </div>
+      </div>
+    </section>
     <section class="feature wrap" id="proyectos" aria-labelledby="projects-title">
       <div class="section-head">
-        <div><div class="section-kicker"><span>02</span> / Selección de 2026</div><h2 id="projects-title">Trabajo <em>seleccionado</em></h2></div>
+        <div><div class="section-kicker"><span>03</span> / Selección de 2026</div><h2 id="projects-title">Trabajo <em>seleccionado</em></h2></div>
         <p>Proyectos con código, preguntas y resultados visibles. Algunos son trabajos en equipo o investigaciones en curso.</p>
       </div>
       <div class="feature-grid">
@@ -62,21 +83,30 @@
           <div class="project-info"><p class="project-meta">Rascal · Arquitectura</p><h3>ArchGuard-M3 <span>↗</span></h3><p>Compara una arquitectura definida en un DSL con dependencias extraídas de Java y Spring Boot para detectar desvíos.</p><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
         </article>
         <article class="project">
-          <a class="project-image image-editorial" href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer" aria-label="Ver rascal-automata en GitHub"><img src="assets/editorial-objects.webp" alt="Fotografía conceptual de piezas geométricas rojas sobre papel" loading="lazy"></a>
+          <a class="project-image image-code image-automata" href="https://github.com/Carlixgonzam/rascal-automata/blob/main/examples/course.auto" target="_blank" rel="noopener noreferrer" aria-label="Ver el ejemplo de Rascal Automata en GitHub"><span class="code-card-label">RASCAL AUTOMATA / .AUTO</span><code>dfa Has01<br>&nbsp; start a<br>&nbsp; final b<br>&nbsp; a -1-&gt; a<br>&nbsp; a -0-&gt; c<br>&nbsp; c -1-&gt; b<br><br>run Has01 λ, "01", "1101", "1110"</code><span class="code-card-note">Explora el lenguaje ↗</span></a>
           <div class="project-info"><p class="project-meta">Rascal · VS Code · Educación</p><h3>Rascal Automata <span>↗</span></h3><p>Extensión para escribir, verificar y recorrer paso a paso autómatas, gramáticas y máquinas en archivos <code>.auto</code>.</p><a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
         </article>
         <article class="project project-wide">
-          <a class="project-image image-race" href="https://github.com/Carlixgonzam/paralelism-project" target="_blank" rel="noopener noreferrer" aria-label="Ver WikiRace en GitHub"><img src="assets/wikirace.webp" alt="Captura de una carrera en la plataforma WikiRace" loading="lazy"></a>
-          <div class="project-info"><p class="project-meta">Elixir · OTP · Sistemas distribuidos</p><h3>WikiRace <span>↗</span></h3><p>Plataforma de competencia y rastreo concurrente de rutas entre artículos. Reúne procesos OTP, coordinación y una interfaz para seguir la carrera.</p><a href="https://github.com/Carlixgonzam/paralelism-project" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+          <a class="project-image image-race" href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener noreferrer" aria-label="Ver WikiRace en GitHub"><img src="assets/wikirace.webp" alt="Captura de una carrera en la plataforma WikiRace" loading="lazy"></a>
+          <div class="project-info"><p class="project-meta">Elixir · OTP · Sistemas distribuidos</p><h3>WikiRace <span>↗</span></h3><p>Plataforma de competencia y rastreo concurrente de rutas entre artículos. Reúne procesos OTP, coordinación y una interfaz para seguir la carrera.</p><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+        </article>
+        <article class="project">
+          <a class="project-image image-campus" href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer" aria-label="Ver CampusSwap en GitHub"><img src="assets/campusswap-meeting.webp" alt="Mockup de CampusSwap con un punto de encuentro en el campus" loading="lazy"></a>
+          <div class="project-info"><p class="project-meta">Kotlin · Jetpack Compose · Equipo</p><h3>CampusSwap <span>↗</span></h3><p>App de intercambio entre estudiantes. Desarrollé el chat y el flujo para proponer y confirmar lugares y horarios de encuentro.</p><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
+        </article>
+        <article class="project">
+          <a class="project-image image-code" href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer" aria-label="Ver TerraScan en GitHub"><span class="code-card-label">TERRASCAN / HCL</span><code>resource "aws_security_group"<br>"bastion" {<br>&nbsp; ingress {<br>&nbsp;&nbsp; from_port = <em>22</em><br>&nbsp;&nbsp; cidr_blocks = [<em>"0.0.0.0/0"</em>]<br>&nbsp; }<br>}</code><span class="code-card-note">Un riesgo que el analizador detecta ↗</span></a>
+          <div class="project-info"><p class="project-meta">Rascal · Terraform · Seguridad</p><h3>TerraScan <span>↗</span></h3><p>Analizador de configuraciones HCL que detecta puertos expuestos, cifrado ausente y permisos excesivos.</p><a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
         </article>
       </div>
     </section>
     <section class="statement" aria-label="Línea de trabajo"><div class="wrap statement-inner"><p>“Me interesan las herramientas que <em>explican</em> lo que hacen.”</p><span>Lenguajes / algoritmos / investigación</span></div></section>
     <section class="archive wrap" id="archivo" aria-labelledby="archive-title">
       <div class="section-head">
-        <div><div class="section-kicker"><span>03</span> / Más proyectos</div><h2 id="archive-title">Archivo <em>2026</em></h2></div>
+        <div><div class="section-kicker"><span>04</span> / Más proyectos</div><h2 id="archive-title">Archivo <em>2026</em></h2></div>
         <p>Una selección ampliada de proyectos públicos. El catálogo completo está en <a href="https://github.com/Carlixgonzam?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.</p>
       </div>
+      <div class="archive-controls"><label for="archive-search">Buscar proyecto</label><input id="archive-search" type="search" placeholder="Nombre, tema o tecnología…" autocomplete="off"><span id="archive-count" role="status"></span></div>
       <div class="archive-list">
         <a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Seashell</strong><small>Atlas visual y bitácora de SCuLPTER y el semestre</small><b>↗</b></a>
         <a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Laboratorio de algoritmos cuánticos</strong><small>Derivaciones, ejercicios y notebooks con Qiskit</small><b>↗</b></a>
@@ -90,14 +120,16 @@
         <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener noreferrer"><span>10</span><strong>Programming Languages Notes</strong><small>Apuntes abiertos sobre lenguajes y semántica</small><b>↗</b></a>
         <a href="https://github.com/Carlixgonzam/manim-clases" target="_blank" rel="noopener noreferrer"><span>11</span><strong>Manim Clases</strong><small>Lecciones animadas de matemáticas e informática</small><b>↗</b></a>
         <a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer"><span>12</span><strong>Rascal Automata</strong><small>Lenguaje y extensión para autómatas</small><b>↗</b></a>
+        <a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer"><span>13</span><strong>CampusSwap</strong><small>App de intercambio estudiantil en Kotlin y Jetpack Compose</small><b>↗</b></a>
       </div>
+      <p class="archive-empty" id="archive-empty" hidden>No hay proyectos que coincidan con la búsqueda.</p>
     </section>
     <section class="closing-image" aria-label="Imagen editorial">
       <img src="assets/editorial-objects.webp" alt="Fotografía editorial conceptual de formas rojas sobre un plano de trabajo" loading="lazy">
       <div class="closing-copy"><span>2026 / Continuará</span><p>Hacer, observar,<br><em>volver a pensar.</em></p></div>
     </section>
     <section class="contact wrap" id="contacto" aria-labelledby="contact-title">
-      <div class="section-kicker"><span>04</span> / Contacto</div>
+      <div class="section-kicker"><span>05</span> / Contacto</div>
       <h2 id="contact-title">Hablemos de <em>ideas.</em></h2>
       <p>Proyectos, investigación, colaboraciones o una buena conversación sobre lenguajes y sistemas.</p>
       <a class="contact-mail" href="mailto:carlagonzalez024@outlook.com">carlagonzalez024@outlook.com ↗</a>
