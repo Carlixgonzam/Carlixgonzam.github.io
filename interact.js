@@ -1,5 +1,4 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const pad = n => String(n).padStart(2, '0');
 
 /* Galleries: one scroll-snap track per case; arrows, counter and keys follow the scroll position. */
 document.querySelectorAll('[data-gallery]').forEach(gallery => {
@@ -10,7 +9,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   const count = gallery.querySelector('.gallery-count');
   let current = 0;
 
-  // Counter shows the range in view ("01–03 / 05") because some galleries show several images at once.
+  // The counter shows the range in view ("1–3 de 5") because wide screens show several images at once.
   const update = () => {
     const left = track.scrollLeft;
     const right = left + track.clientWidth;
@@ -20,9 +19,11 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     let last = first;
     shots.forEach((shot, i) => { if (i > first && pos(shot) + shot.offsetWidth * 0.9 <= right) last = i; });
     current = first;
-    count.textContent = (first === last ? pad(first + 1) : pad(first + 1) + '–' + pad(last + 1)) + ' / ' + pad(shots.length);
+    count.textContent = (first === last ? first + 1 : first + 1 + '–' + (last + 1)) + ' de ' + shots.length;
     prev.disabled = left <= 4;
     next.disabled = right >= track.scrollWidth - 4;
+    // When every image fits, the controls have nothing to do.
+    gallery.classList.toggle('gallery-fits', track.scrollWidth <= track.clientWidth + 4);
   };
   const go = index => {
     const target = shots[Math.max(0, Math.min(shots.length - 1, index))];
@@ -93,34 +94,6 @@ document.querySelectorAll('.code-copy').forEach(button => {
     setTimeout(() => { button.textContent = 'Copiar'; }, 1800);
   });
 });
-
-/* Reveal on scroll */
-const reveals = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !reduceMotion.matches) {
-  const io = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  reveals.forEach(el => io.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add('is-in'));
-}
-
-/* Reading progress + active section in the nav */
-const header = document.querySelector('.site-header');
-const navLinks = [...document.querySelectorAll('.site-header nav a')];
-const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
-let ticking = false;
-const onScroll = () => {
-  ticking = false;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  header.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
-  const probe = scrollY + innerHeight * 0.35;
-  let active = -1;
-  sections.forEach((section, i) => { if (section && section.offsetTop <= probe) active = i; });
-  navLinks.forEach((a, i) => a.setAttribute('aria-current', String(i === active)));
-};
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
 
 /* Archive search */
 const search = document.querySelector('#archive-search');
