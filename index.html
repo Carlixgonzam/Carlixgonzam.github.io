@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
-  <meta name="description" content="Carla González — desarrollo de software, lenguajes, análisis estático y sistemas. Proyectos y cuaderno de trabajo de 2026.">
+  <meta name="description" content="Carla González — lenguajes, análisis estático, sistemas concurrentes y visión por computador. Cuatro casos de 2026 con capturas, decisiones técnicas y código.">
   <meta property="og:title" content="Carla González — software, ideas y sistemas">
-  <meta property="og:description" content="Una selección de proyectos, investigación y herramientas de 2026.">
+  <meta property="og:description" content="Cuatro casos de 2026 contados con capturas, decisiones y el código que las sostiene.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://carlixgonzam.github.io/assets/editorial-desk.webp">
   <title>Carla González — software, ideas y sistemas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Caslon+Display&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Libre+Caslon+Display&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <script src="interact.js" defer></script>
 </head>
 <body>
@@ -21,121 +22,395 @@
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Carla González, inicio">Carla González<span class="brand-dot">.</span></a>
     <nav aria-label="Principal">
-      <a href="#laboratorio">Explorar</a><a href="#proyectos">Proyectos</a><a href="#archivo">Archivo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a>
+      <a href="#casos">Casos</a><a href="#notas">Notas</a><a href="#archivo">Archivo</a><a href="#contacto">Contacto</a>
     </nav>
     <a class="header-github" href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <span class="progress" aria-hidden="true"></span>
   </header>
+
   <main id="contenido">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-image" role="img" aria-label="Fotografía editorial conceptual de un cuaderno de investigación, figuras rojas y un computador"></div>
+      <div class="hero-image" role="img" aria-label="Fotografía conceptual: un cuaderno con diagramas, una pieza roja de madera y un computador"></div>
       <div class="hero-shade"></div>
       <div class="hero-content wrap">
-        <p class="eyebrow">Portafolio / 2026</p>
-        <h1 id="hero-title">Ideas que<br>se vuelven <em>sistemas.</em></h1>
-        <p>Diseño lenguajes, construyo herramientas y exploro cómo el software puede hacer visibles problemas complejos.</p>
-        <a class="text-arrow" href="#laboratorio">Explorar el trabajo <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow rise">Portafolio / 2026</p>
+        <h1 id="hero-title" class="rise">Ideas que<br>se vuelven <em>sistemas.</em></h1>
+        <p class="rise">Diseño lenguajes, construyo herramientas y exploro cómo el software puede hacer visibles problemas complejos.</p>
+        <a class="text-arrow rise" href="#casos">Ver los casos <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="image-credit">Imagen editorial conceptual · 2026</p>
+      <p class="image-credit">Fotografía conceptual · no muestra un proyecto</p>
     </section>
+
     <section class="intro wrap" id="sobre-mi" aria-labelledby="intro-title">
       <div class="section-kicker"><span>01</span> / En pocas palabras</div>
       <div class="intro-grid">
-        <h2 id="intro-title">Soy Carla.<br><em>Me gusta entender<br>cómo funcionan las cosas.</em></h2>
-        <div class="intro-copy">
-          <p>Trabajo en la intersección de <strong>lenguajes de programación, análisis de software, sistemas distribuidos y computación visual.</strong> Me interesa pasar de una idea abstracta a una herramienta que otra persona pueda usar, estudiar o cuestionar.</p>
-          <p>En 2026 construí laboratorios de algoritmos, analizadores estáticos, una extensión para autómatas, herramientas para aprender y proyectos que unen programación con entrenamiento e investigación.</p>
+        <h2 id="intro-title" class="reveal">Soy Carla.<br><em>Me gusta entender<br>cómo funcionan las cosas.</em></h2>
+        <div class="intro-copy reveal">
+          <p>Trabajo en la intersección de <strong>lenguajes de programación, análisis de software, sistemas concurrentes y visión por computador.</strong> Me interesa pasar de una idea abstracta a una herramienta que otra persona pueda usar, estudiar o cuestionar.</p>
+          <p>Abajo hay cuatro casos de 2026 contados por dentro: qué hice yo y qué hizo el equipo, qué decidí y por qué, y el fragmento de código que lo sostiene, enlazado a su línea exacta en GitHub.</p>
           <a class="underlink" href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">Ver todos mis repositorios ↗</a>
         </div>
       </div>
     </section>
-    <section class="lab wrap" id="laboratorio" aria-labelledby="lab-title">
-      <div class="section-head">
-        <div><div class="section-kicker"><span>02</span> / Por dentro</div><h2 id="lab-title">Imágenes, decisiones<br>y <em>código.</em></h2></div>
-        <p>Elige un proyecto. Recorre sus imágenes y lee un fragmento real del repositorio.</p>
+
+    <section class="cases" id="casos" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker"><span>02</span> / Casos de 2026</div><h2 id="cases-title" class="reveal">Imágenes, decisiones<br>y <em>código.</em></h2></div>
+          <p>Cada imagen lleva su tipo: <b>captura</b> de software en ejecución, <b>mockup</b>, <b>render</b>, <b>diagrama</b> o <b>salida generada</b> por la herramienta.</p>
+        </div>
+        <ol class="case-index" aria-label="Índice de casos">
+          <li><a href="#sculpter"><span>01</span><strong>SCuLPTER</strong><small>Lector multicámara y simulador 3D</small><em>Python · three.js · Scala</em></a></li>
+          <li><a href="#campusswap"><span>02</span><strong>CampusSwap</strong><small>Chat y acuerdos de encuentro · equipo</small><em>Kotlin · Compose</em></a></li>
+          <li><a href="#wikirace"><span>03</span><strong>WikiRace</strong><small>Rastreador concurrente para una carrera</small><em>Elixir · OTP</em></a></li>
+          <li><a href="#archguard"><span>04</span><strong>ArchGuard-M3</strong><small>Arquitectura escrita como contrato</small><em>Rascal · M3</em></a></li>
+        </ol>
       </div>
-      <div class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Explorar proyectos"></div>
-      <div class="lab-layout" id="lab-panel" role="tabpanel" tabindex="0">
-        <div class="lab-media">
-          <div class="lab-image-wrap"><img id="lab-image" src="assets/sculpter-block.webp" alt=""><div class="lab-image-actions"><button id="lab-prev" type="button" aria-label="Imagen anterior">←</button><span id="lab-counter"></span><button id="lab-next" type="button" aria-label="Imagen siguiente">→</button></div></div>
-          <p id="lab-caption" class="lab-caption" aria-live="polite"></p>
+
+      <!-- ───────── Caso 01 ───────── -->
+      <article class="case wrap" id="sculpter" aria-labelledby="sculpter-title">
+        <header class="case-head reveal">
+          <p class="case-num">Caso 01</p>
+          <p class="project-meta">Visión por computador · Simulador 3D · FLAGlab</p>
+          <h3 id="sculpter-title">SCuLPTER</h3>
+          <p class="case-dek">SCuLPT es un lenguaje que se escribe encajando bloques físicos sobre una mesa. Construí el <b>lector</b>, que reconoce el programa con varias cámaras, y el <b>simulador 3D</b>, donde el intérprete en Scala lo valida y lo ejecuta paso a paso.</p>
+        </header>
+        <dl class="facts reveal">
+          <div><dt>Mi parte</dt><dd><code>lector/</code> y <code>simulador/</code></dd></div>
+          <div><dt>Del equipo</dt><dd>El lenguaje, su parser y los renders de las piezas</dd></div>
+          <div><dt>Stack</dt><dd>Python · YOLO · JavaScript · three.js · Scala</dd></div>
+          <div><dt>Código</dt><dd><a href="https://github.com/FLAGlab/SCuLPTER" target="_blank" rel="noopener noreferrer">FLAGlab/SCuLPTER ↗</a></dd></div>
+        </dl>
+        <div class="gallery reveal" data-gallery>
+          <div class="gallery-track" tabindex="0" role="region" aria-label="Imágenes de SCuLPTER (5)">
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/sculpter-sim-mesa.webp" width="1600" height="1000" loading="lazy" alt="Simulador 3D de SCuLPT: cuatro bloques encajados en la mesa y el programa PUSH, PUSH, ADD, MUL en la columna izquierda"></button><figcaption><span class="kind">Captura</span>El ejemplo «Sumar y multiplicar» montado en la mesa del simulador.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/sculpter-sim-ejecucion.webp" width="1600" height="1000" loading="lazy" alt="Página de ejecución del simulador con la traza de tres pasos y la pila circle con el valor 11"></button><figcaption><span class="kind">Captura</span>Ejecución paso a paso: la traza muestra la pila <code>circle</code> después de cada instrucción.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/sculpter-sim-ejemplos.webp" width="1600" height="1000" loading="lazy" alt="Página de ejemplos del simulador con el plano del montaje visto desde arriba y su texto SCuLPT"></button><figcaption><span class="kind">Captura</span>Ejemplos oficiales: el plano del montaje visto desde arriba y su texto SCuLPT.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/sculpter-ref-camaras.webp" width="1600" height="1000" loading="lazy" alt="Diseño de la vista de cámaras: dos cámaras leen la mesa y una ficha aparece marcada como sin leer"></button><figcaption><span class="kind kind-alt">Referencia de diseño</span>Mockup de la vista de cámaras (<code>docs/design/reference</code>): el lector marca la ficha que no pudo leer.</figcaption></figure>
+            <figure class="shot shot-dark"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/sculpter-block.webp" width="945" height="945" loading="lazy" alt="Render de un bloque físico rojo de SCuLPT"></button><figcaption><span class="kind kind-alt">Render</span>Un bloque físico, del equipo original de SCuLPTER (<code>public/imgs/Renders</code>). No es de mi autoría.</figcaption></figure>
+          </div>
+          <div class="gallery-bar"><button type="button" class="gallery-prev" aria-label="Imagen anterior">←</button><span class="gallery-count" aria-live="polite">01 / 05</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">→</button><span class="gallery-note">Capturas del simulador ejecutado en local, commit <code>2b8c3a0</code>, 11 dic 2026.</span></div>
         </div>
-        <div class="lab-story">
-          <p id="lab-type" class="project-meta"></p>
-          <h3 id="lab-name"></h3>
-          <p id="lab-description"></p>
-          <div class="lab-code"><div class="lab-code-head"><span id="lab-filename"></span><button id="lab-copy" type="button">Copiar código</button></div><pre><code id="lab-snippet"></code></pre></div>
-          <div class="lab-links"><a id="lab-source" target="_blank" rel="noopener noreferrer">Ver archivo ↗</a><a id="lab-repo" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a></div>
+        <div class="case-body">
+          <div class="decisions reveal">
+            <h4>Decisiones</h4>
+            <ol>
+              <li><strong>Votar sobre varios segundos, no sobre un fotograma.</strong> Una mano que tapa una ficha un instante no debería romper el programa. El lector junta las lecturas recientes de todas las cámaras y vota cada posición.</li>
+              <li><strong>Alinear antes de votar.</strong> Si una lectura pierde un bloque, todo lo que sigue se corre una posición. <code>alinear</code> hace un alineamiento global por programación dinámica, con penalización por hueco, contra la lectura más larga, para que cada bloque vote con su par.</li>
+              <li><strong>Dejar un hueco antes que adivinar.</strong> Si un parámetro no reúne el apoyo mínimo, queda como <code>_</code> y el simulador lo muestra como «sin leer».</li>
+            </ol>
+          </div>
+          <div class="code reveal" data-code>
+            <div class="code-head"><span class="code-path">lector/votacion.py <i>L26–54</i></span><a href="https://github.com/FLAGlab/SCuLPTER/blob/2b8c3a0f5e7c29201c565a9f3e8dd5dc3098cb6d/lector/votacion.py#L26-L54" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="code-copy">Copiar</button></div>
+            <pre tabindex="0"><code data-snippet="sculpter-alinear">def alinear(referencia, otra):
+    n, m = len(referencia), len(otra)
+    tabla = []
+    for _ in range(n + 1):
+        tabla.append([0] * (m + 1))
+    for i in range(1, n + 1):
+        tabla[i][0] = i * SALTO
+    for j in range(1, m + 1):
+        tabla[0][j] = j * SALTO
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            tabla[i][j] = max(
+                tabla[i - 1][j - 1] + parecido(referencia[i - 1], otra[j - 1]),
+                tabla[i - 1][j] + SALTO,
+                tabla[i][j - 1] + SALTO,
+            )
+
+    pareja = [None] * n
+    i, j = n, m
+    while i &gt; 0 and j &gt; 0:
+        if tabla[i][j] == tabla[i - 1][j - 1] + parecido(referencia[i - 1], otra[j - 1]):
+            pareja[i - 1] = otra[j - 1]
+            i -= 1
+            j -= 1
+        elif tabla[i][j] == tabla[i - 1][j] + SALTO:
+            i -= 1
+        else:
+            j -= 1
+    return pareja</code></pre>
+          </div>
         </div>
+      </article>
+
+      <!-- ───────── Caso 02 ───────── -->
+      <article class="case case-flip wrap" id="campusswap" aria-labelledby="campusswap-title">
+        <header class="case-head reveal">
+          <p class="case-num">Caso 02</p>
+          <p class="project-meta">Kotlin · Jetpack Compose · Móviles 2026-2</p>
+          <h3 id="campusswap-title">CampusSwap</h3>
+          <p class="case-dek">Una app para comprar y vender entre estudiantes, hecha por un equipo de tres. Me encargué del <b>chat</b> y del flujo para <b>proponer y confirmar</b> un lugar y una hora de encuentro dentro del campus.</p>
+        </header>
+        <dl class="facts reveal">
+          <div><dt>Mi parte</dt><dd>Vistas 09 y 10: <code>screens/chat</code> y <code>screens/meeting</code></dd></div>
+          <div><dt>Del equipo</dt><dd>Catálogo, venta, alertas, calificaciones y analítica</dd></div>
+          <div><dt>Stack</dt><dd>Kotlin · Jetpack Compose · Room · DataStore</dd></div>
+          <div><dt>Código</dt><dd><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer">Moviles-G23-20262/Kotlin-App ↗</a></dd></div>
+        </dl>
+        <div class="gallery gallery-phones reveal" data-gallery>
+          <div class="gallery-track" tabindex="0" role="region" aria-label="Mockups de CampusSwap (5)">
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/campusswap-chat.webp" width="540" height="1200" loading="lazy" alt="Mockup del chat entre comprador y vendedora sobre una calculadora, con el botón Propose Meeting Point"></button><figcaption><span class="kind kind-alt">Mockup</span>Vista 09. La conversación nace de un artículo; el teléfono nunca se comparte.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/campusswap-meeting.webp" width="540" height="1200" loading="lazy" alt="Mockup del mapa del campus con un punto de encuentro sugerido, tiempos a pie y franjas libres"></button><figcaption><span class="kind kind-alt">Mockup</span>Vista 10. Punto sugerido, minutos a pie de cada persona y la hora libre que comparten.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/campusswap-alternatives.webp" width="540" height="1200" loading="lazy" alt="Mockup de la lista de otras zonas seguras cercanas con el tiempo a pie de cada persona"></button><figcaption><span class="kind kind-alt">Mockup</span>Vista 10. Otras zonas seguras, con el trayecto de cada persona.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/campusswap-pending.webp" width="540" height="1200" loading="lazy" alt="Mockup del chat con una propuesta de punto de encuentro esperando confirmación"></button><figcaption><span class="kind kind-alt">Mockup</span>Vista 09. La propuesta vive en el hilo mientras espera respuesta.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/campusswap-confirmed.webp" width="540" height="1200" loading="lazy" alt="Mockup del chat con el encuentro confirmado por ambas partes"></button><figcaption><span class="kind kind-alt">Mockup</span>Vista 09. Confirmado por ambas partes, queda fijado en la conversación.</figcaption></figure>
+          </div>
+          <div class="gallery-bar"><button type="button" class="gallery-prev" aria-label="Imagen anterior">←</button><span class="gallery-count" aria-live="polite">01 / 05</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">→</button><span class="gallery-note">Mockups de <code>docs/mockups</code>, no capturas de la app compilada.</span></div>
+        </div>
+        <div class="case-body">
+          <div class="decisions reveal">
+            <h4>Decisiones</h4>
+            <ol>
+              <li><strong>Ordenar por la caminata más larga, no por la suma.</strong> Un punto a 2 y 12 minutos suma lo mismo que uno a 7 y 7, pero no es justo. El ranking minimiza primero el trayecto más largo, después el total, y en empate prefiere zonas vigiladas.</li>
+              <li><strong>Cambiar de estrategia al oscurecer.</strong> Entre las 18:00 y las 06:00 solo se sugieren zonas vigiladas por seguridad del campus. La estrategia se elige según la hora (patrón Strategy) y la pantalla explica por qué faltan las demás.</li>
+              <li><strong>El borrador sobrevive.</strong> Lo que se escribe en cada chat se guarda en DataStore tras 400 ms sin teclear. Cada tecla cancela la escritura pendiente, así el disco no se toca en cada pulsación.</li>
+            </ol>
+          </div>
+          <div class="code reveal" data-code>
+            <div class="code-tabs" role="tablist" aria-label="Archivos de CampusSwap">
+              <button type="button" role="tab" id="cs-tab-1" aria-controls="cs-panel-1" aria-selected="true">Ranking</button>
+              <button type="button" role="tab" id="cs-tab-2" aria-controls="cs-panel-2" aria-selected="false" tabindex="-1">Borrador</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="cs-panel-1" aria-labelledby="cs-tab-1">
+              <div class="code-head"><span class="code-path">model/domain/MeetingPointRanking.kt <i>L26–42</i></span><a href="https://github.com/Moviles-G23-20262/Kotlin-App/blob/b1b32c72a24085fba952965efbab0ca09fb81eeb/app/src/main/java/com/campusswap/app/model/domain/MeetingPointRanking.kt#L26-L42" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="code-copy">Copiar</button></div>
+              <pre tabindex="0"><code data-snippet="campus-ranking">class NightSafetyStrategy : MeetingPointRankingStrategy {
+    override val mode = RankingMode.NIGHT_SAFETY
+
+    override fun rank(zones: List&lt;ZoneCandidate&gt;, me: GeoPoint?, other: GeoPoint?) =
+        rankByLongestWalk(zones.filter { it.isMonitored }, me, other)
+}
+
+private fun rankByLongestWalk(zones: List&lt;ZoneCandidate&gt;, me: GeoPoint?, other: GeoPoint?): List&lt;RankedZone&gt; =
+    zones
+        .map { zone -&gt;
+            RankedZone(
+                zone = zone,
+                walkMinutesMe = me?.let { WalkingTime.minutes(it, zone.location) },
+                walkMinutesOther = other?.let { WalkingTime.minutes(it, zone.location) },
+            )
+        }
+        .sortedWith(compareBy({ it.longestWalk }, { it.totalWalk }, { !it.zone.isMonitored }, { it.zone.id }))</code></pre>
+            </div>
+            <div class="code-panel" role="tabpanel" id="cs-panel-2" aria-labelledby="cs-tab-2" hidden>
+              <div class="code-head"><span class="code-path">model/local/ChatDraftStore.kt <i>L35–42</i></span><a href="https://github.com/Moviles-G23-20262/Kotlin-App/blob/b1b32c72a24085fba952965efbab0ca09fb81eeb/app/src/main/java/com/campusswap/app/model/local/ChatDraftStore.kt#L35-L42" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="code-copy">Copiar</button></div>
+              <pre tabindex="0"><code data-snippet="campus-draft">    override fun save(owner: String, chat: String, text: String) {
+        val key = key(owner, chat)
+        writes[key.name]?.cancel()
+        writes[key.name] = scope.launch {
+            delay(WRITE_DELAY_MS)
+            context.chatDrafts.edit { if (text.isBlank()) it.remove(key) else it[key] = text }
+        }
+    }</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ───────── Caso 03 ───────── -->
+      <article class="case wrap" id="wikirace" aria-labelledby="wikirace-title">
+        <header class="case-head reveal">
+          <p class="case-num">Caso 03</p>
+          <p class="project-meta">Elixir · OTP · Concurrencia y paralelismo</p>
+          <h3 id="wikirace-title">WikiRace</h3>
+          <p class="case-dek">En el curso, cada grupo programa un rastreador que compite por encontrar un camino de enlaces entre dos artículos de Wikipedia. La plataforma que arbitra la carrera es del curso; yo escribí <b>el jugador</b>.</p>
+        </header>
+        <dl class="facts reveal">
+          <div><dt>Mi parte</dt><dd><code>player/lib/player/search.ex</code></dd></div>
+          <div><dt>Del curso</dt><dd>La plataforma de carreras y su interfaz</dd></div>
+          <div><dt>Stack</dt><dd>Elixir · GenServer · ETS</dd></div>
+          <div><dt>Código</dt><dd><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener noreferrer">paralelism-project, rama fase5 ↗</a></dd></div>
+        </dl>
+        <div class="gallery reveal" data-gallery>
+          <div class="gallery-track" tabindex="0" role="region" aria-label="Imágenes de WikiRace (3)">
+            <figure class="shot shot-paper"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/wikirace-player.svg" width="960" height="600" loading="lazy" alt="Diagrama: un coordinador reparte caminos a dieciséis trabajadores, un lector trae los vecinos del objetivo y el estado se publica en una tabla ETS"></button><figcaption><span class="kind">Diagrama</span>Cómo se organiza mi jugador. Dibujado para este portafolio a partir de <code>search.ex</code>.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/wikirace.webp" width="1200" height="833" loading="lazy" alt="Plataforma del curso durante una carrera entre dos grupos, con reloj y artículos de inicio y destino"></button><figcaption><span class="kind kind-alt">Captura · plataforma del curso</span>Una carrera en curso (<code>docs/screenshots</code>). No es de mi autoría.</figcaption></figure>
+            <figure class="shot"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/wikirace-standings.webp" width="1200" height="750" loading="lazy" alt="Tabla de posiciones de la plataforma de carreras del curso"></button><figcaption><span class="kind kind-alt">Captura · plataforma del curso</span>La tabla de posiciones. No es de mi autoría.</figcaption></figure>
+          </div>
+          <div class="gallery-bar"><button type="button" class="gallery-prev" aria-label="Imagen anterior">←</button><span class="gallery-count" aria-live="polite">01 / 03</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">→</button></div>
+        </div>
+        <div class="case-body">
+          <div class="decisions reveal">
+            <h4>Decisiones</h4>
+            <ol>
+              <li><strong>Trabajadores que piden, no bloques asignados.</strong> Dieciséis procesos piden un camino cuando quedan libres. Una página lenta ocupa a uno solo y los demás siguen avanzando.</li>
+              <li><strong>Primero lo que se parece al destino.</strong> Un proceso aparte lee los vecinos del artículo objetivo. Hasta profundidad 2, los enlaces que llevan a ellos pasan a una cola prioritaria.</li>
+              <li><strong>Un trabajador caído no pierde trabajo.</strong> El coordinador atrapa las salidas: crea un reemplazo y devuelve a la cola el camino que el caído tenía en las manos.</li>
+            </ol>
+          </div>
+          <div class="code reveal" data-code>
+            <div class="code-head"><span class="code-path">player/lib/player/search.ex <i>L123–142</i></span><a href="https://github.com/Carlixgonzam/paralelism-project/blob/4ca9dcda944646bff81988a750ffee45ae609e03/player/lib/player/search.ex#L123-L142" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="code-copy">Copiar</button></div>
+            <pre tabindex="0"><code data-snippet="wikirace-exit">  def handle_info({:EXIT, pid, _razon}, estado) do
+    yo = self()
+    spawn_link(fn -&gt; trabajar(yo, estado.carrera) end)
+    estado = %{estado | libres: List.delete(estado.libres, pid)}
+
+    case Map.fetch(estado.ocupados, pid) do
+      {:ok, camino} -&gt;
+        {:noreply,
+         repartir(%{
+           estado
+           | actual: [camino | estado.actual],
+             pendientes: estado.pendientes + 1,
+             ocupados: Map.delete(estado.ocupados, pid)
+         })}
+
+      :error -&gt;
+        {:noreply, estado}
+    end
+  end
+</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ───────── Caso 04 ───────── -->
+      <article class="case case-flip wrap" id="archguard" aria-labelledby="archguard-title">
+        <header class="case-head reveal">
+          <p class="case-num">Caso 04</p>
+          <p class="project-meta">Rascal · Análisis estático · Java y Spring Boot</p>
+          <h3 id="archguard-title">ArchGuard-M3</h3>
+          <p class="case-dek">La arquitectura prevista se escribe en un pequeño lenguaje. ArchGuard extrae las dependencias reales del código Java con el modelo M3 de Rascal, incluidas las llamadas de Spring como <code>@FeignClient</code> o <code>RestTemplate</code>, y muestra dónde se separan.</p>
+        </header>
+        <dl class="facts reveal">
+          <div><dt>Mi parte</dt><dd>Todo el proyecto</dd></div>
+          <div><dt>Salidas</dt><dd>Grafos de Graphviz y reporte en LaTeX</dd></div>
+          <div><dt>Stack</dt><dd>Rascal · M3 · Graphviz</dd></div>
+          <div><dt>Código</dt><dd><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer">Carlixgonzam/ArchGuard-M3 ↗</a></dd></div>
+        </dl>
+        <div class="gallery reveal" data-gallery>
+          <div class="gallery-track" tabindex="0" role="region" aria-label="Salidas de ArchGuard-M3 (2)">
+            <figure class="shot shot-white"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/archguard-graph.webp" width="688" height="363" loading="lazy" alt="Grafo de dependencias: orders hacia inventory y payments permitidas, payments hacia database faltante"></button><figcaption><span class="kind">Salida generada</span>Grafo completo del ejemplo: verde permitido, rojo prohibido, gris punteado faltante.</figcaption></figure>
+            <figure class="shot shot-white"><button class="shot-open" type="button" aria-label="Ampliar imagen"><img src="assets/archguard-violations.webp" width="1100" height="784" loading="lazy" alt="Grafo que muestra solo las dependencias que violan la arquitectura"></button><figcaption><span class="kind">Salida generada</span>Solo las violaciones, para revisar sin ruido.</figcaption></figure>
+          </div>
+          <div class="gallery-bar"><button type="button" class="gallery-prev" aria-label="Imagen anterior">←</button><span class="gallery-count" aria-live="polite">01 / 02</span><button type="button" class="gallery-next" aria-label="Imagen siguiente">→</button><span class="gallery-note">Archivos de <code>examples/</code> en el repositorio.</span></div>
+        </div>
+        <div class="case-body">
+          <div class="decisions reveal">
+            <h4>Decisiones</h4>
+            <ol>
+              <li><strong>La validación es álgebra de relaciones.</strong> Lo prohibido es la intersección entre lo que el código usa y lo vetado; lo faltante, la diferencia entre lo esperado y lo real; los ciclos salen de la clausura transitiva.</li>
+              <li><strong>No todo desvío pesa igual.</strong> Una dependencia prohibida es crítica (10 puntos), una no permitida es advertencia (5) y una faltante es informativa (1). La suma es la deuda técnica del sistema.</li>
+            </ol>
+          </div>
+          <div class="code reveal" data-code>
+            <div class="code-tabs" role="tablist" aria-label="Archivos de ArchGuard-M3">
+              <button type="button" role="tab" id="ag-tab-1" aria-controls="ag-panel-1" aria-selected="true">Contrato</button>
+              <button type="button" role="tab" id="ag-tab-2" aria-controls="ag-panel-2" aria-selected="false" tabindex="-1">Validador</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="ag-panel-1" aria-labelledby="ag-tab-1">
+              <div class="code-head"><span class="code-path">examples/sample.arch <i>L1–5</i></span><a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/examples/sample.arch#L1-L5" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="code-copy">Copiar</button></div>
+              <pre tabindex="0"><code data-snippet="archguard-dsl">service "Orders" permits {"Payments", "Inventory"}
+service "Orders" forbids {"Analytics"}
+service "Payments" dependsOn {"Database"}
+service "Inventory" permits {"Database"}
+service "Payments" forbids {"Orders"}</code></pre>
+            </div>
+            <div class="code-panel" role="tabpanel" id="ag-panel-2" aria-labelledby="ag-tab-2" hidden>
+              <div class="code-head"><span class="code-path">src/check/DriftValidator.rsc <i>L41–50</i></span><a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/src/check/DriftValidator.rsc#L41-L50" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button type="button" class="code-copy">Copiar</button></div>
+              <pre tabindex="0"><code data-snippet="archguard-forbids">list[tuple[Violation, Severity]] checkForbids(Architecture arch, DependencyGraph actual) {
+  list[tuple[Violation, Severity]] results = [];
+  for (forbids(str name, list[str] forbidden) &lt;- arch.decls) {
+    set[str] actualNorm = {normalize(t) | t &lt;- actual[normalize(name)]};
+    set[str] forbiddenNorm = {normalize(f) | f &lt;- forbidden};
+    set[str] delta = actualNorm &amp; forbiddenNorm;
+    results += [&lt;forbiddenDependency(name, f), critical()&gt; | f &lt;- forbidden, normalize(f) in delta];
+  }
+  return results;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="statement" aria-label="Línea de trabajo"><div class="wrap statement-inner"><p class="reveal">“Me interesan las herramientas que <em>explican</em> lo que hacen.”</p><span>Lenguajes / análisis / sistemas</span></div></section>
+
+    <section class="notes wrap" id="notas" aria-labelledby="notes-title">
+      <div class="section-head">
+        <div><div class="section-kicker"><span>03</span> / Notas breves</div><h2 id="notes-title" class="reveal">Dos lenguajes<br><em>pequeños.</em></h2></div>
+        <p>Proyectos que se entienden mejor leyendo un archivo de entrada que viendo una pantalla.</p>
+      </div>
+      <div class="notes-grid">
+        <article class="note reveal">
+          <div class="note-code">
+            <div class="code-head"><span class="code-path">examples/course.auto <i>L1–8</i></span><a href="https://github.com/Carlixgonzam/rascal-automata/blob/586114fa818ab846cd885da0f18d2722edaf759c/examples/course.auto#L1-L8" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+            <pre tabindex="0"><code data-snippet="automata-has01">dfa Has01
+  start a
+  final b
+  a -1-&gt; a
+  a -0-&gt; c
+  c -0-&gt; c
+  c -1-&gt; b
+  b -0,1-&gt; b</code></pre>
+          </div>
+          <p class="project-meta">Rascal · Extensión de VS Code</p>
+          <h3>Rascal Automata</h3>
+          <p>Autómatas, expresiones regulares, gramáticas y máquinas de Turing en archivos <code>.auto</code>. Los errores se marcan mientras se escribe y una ventana muestra la ejecución paso a paso. Está pensada para reemplazar GOLD en un curso de lenguajes.</p>
+          <a class="underlink" href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer">Repositorio ↗</a>
+        </article>
+        <article class="note reveal">
+          <div class="note-code">
+            <div class="code-head"><span class="code-path">examples/open_ports.tf <i>L1–8</i></span><a href="https://github.com/Carlixgonzam/TerraScan/blob/732960cf64a8c47bf4dd1df6c997ab10284eeb63/examples/open_ports.tf#L1-L8" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+            <pre tabindex="0"><code data-snippet="terrascan-ports">resource "aws_security_group" "bastion" {
+  ingress {
+    from_port = 22
+    to_port = 22
+    protocol = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}</code></pre>
+          </div>
+          <p class="project-meta">Rascal · Terraform · Seguridad</p>
+          <h3>TerraScan</h3>
+          <p>Lee configuraciones HCL y señala puertos sensibles abiertos a <code>0.0.0.0/0</code>, buckets S3 sin cifrado y políticas IAM con comodines. Este archivo de ejemplo es un caso que reporta: SSH abierto a cualquier dirección.</p>
+          <a class="underlink" href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer">Repositorio ↗</a>
+        </article>
       </div>
     </section>
-    <section class="feature wrap" id="proyectos" aria-labelledby="projects-title">
-      <div class="section-head">
-        <div><div class="section-kicker"><span>03</span> / Selección de 2026</div><h2 id="projects-title">Trabajo <em>seleccionado</em></h2></div>
-        <p>Proyectos con código, preguntas y resultados visibles. Algunos son trabajos en equipo o investigaciones en curso.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="project project-large">
-          <a class="project-image image-sculpter" href="https://github.com/Darkoyd/SCuLPTER" target="_blank" rel="noopener noreferrer" aria-label="Ver SCuLPTER en GitHub"><img src="assets/sculpter-block.webp" alt="Render rojo de una pieza modular del lenguaje físico SCuLPT" loading="lazy"></a>
-          <div class="project-info"><p class="project-meta">Lenguajes · Visión · Colaboración</p><h3>SCuLPTER <span>↗</span></h3><p>Un entorno para escribir y ejecutar programas con bloques. Mi trabajo de 2026 conecta la gramática, la interfaz y un prototipo de reconocimiento visual con la evidencia de cada avance.</p><a href="https://github.com/Darkoyd/SCuLPTER" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
-        </article>
-        <article class="project">
-          <a class="project-image image-arch" href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer" aria-label="Ver ArchGuard-M3 en GitHub"><img src="assets/archguard-graph.webp" alt="Grafo de dependencias entre microservicios generado por ArchGuard-M3" loading="lazy"></a>
-          <div class="project-info"><p class="project-meta">Rascal · Arquitectura</p><h3>ArchGuard-M3 <span>↗</span></h3><p>Compara una arquitectura definida en un DSL con dependencias extraídas de Java y Spring Boot para detectar desvíos.</p><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
-        </article>
-        <article class="project">
-          <a class="project-image image-code image-automata" href="https://github.com/Carlixgonzam/rascal-automata/blob/main/examples/course.auto" target="_blank" rel="noopener noreferrer" aria-label="Ver el ejemplo de Rascal Automata en GitHub"><span class="code-card-label">RASCAL AUTOMATA / .AUTO</span><code>dfa Has01<br>&nbsp; start a<br>&nbsp; final b<br>&nbsp; a -1-&gt; a<br>&nbsp; a -0-&gt; c<br>&nbsp; c -1-&gt; b<br><br>run Has01 λ, "01", "1101", "1110"</code><span class="code-card-note">Explora el lenguaje ↗</span></a>
-          <div class="project-info"><p class="project-meta">Rascal · VS Code · Educación</p><h3>Rascal Automata <span>↗</span></h3><p>Extensión para escribir, verificar y recorrer paso a paso autómatas, gramáticas y máquinas en archivos <code>.auto</code>.</p><a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
-        </article>
-        <article class="project project-wide">
-          <a class="project-image image-race" href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener noreferrer" aria-label="Ver WikiRace en GitHub"><img src="assets/wikirace.webp" alt="Captura de una carrera en la plataforma WikiRace" loading="lazy"></a>
-          <div class="project-info"><p class="project-meta">Elixir · OTP · Sistemas distribuidos</p><h3>WikiRace <span>↗</span></h3><p>Plataforma de competencia y rastreo concurrente de rutas entre artículos. Reúne procesos OTP, coordinación y una interfaz para seguir la carrera.</p><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
-        </article>
-        <article class="project">
-          <a class="project-image image-campus" href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer" aria-label="Ver CampusSwap en GitHub"><img src="assets/campusswap-meeting.webp" alt="Mockup de CampusSwap con un punto de encuentro en el campus" loading="lazy"></a>
-          <div class="project-info"><p class="project-meta">Kotlin · Jetpack Compose · Equipo</p><h3>CampusSwap <span>↗</span></h3><p>App de intercambio entre estudiantes. Desarrollé el chat y el flujo para proponer y confirmar lugares y horarios de encuentro.</p><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
-        </article>
-        <article class="project">
-          <a class="project-image image-code" href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer" aria-label="Ver TerraScan en GitHub"><span class="code-card-label">TERRASCAN / HCL</span><code>resource "aws_security_group"<br>"bastion" {<br>&nbsp; ingress {<br>&nbsp;&nbsp; from_port = <em>22</em><br>&nbsp;&nbsp; cidr_blocks = [<em>"0.0.0.0/0"</em>]<br>&nbsp; }<br>}</code><span class="code-card-note">Un riesgo que el analizador detecta ↗</span></a>
-          <div class="project-info"><p class="project-meta">Rascal · Terraform · Seguridad</p><h3>TerraScan <span>↗</span></h3><p>Analizador de configuraciones HCL que detecta puertos expuestos, cifrado ausente y permisos excesivos.</p><a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer">Explorar el repositorio</a></div>
-        </article>
-      </div>
-    </section>
-    <section class="statement" aria-label="Línea de trabajo"><div class="wrap statement-inner"><p>“Me interesan las herramientas que <em>explican</em> lo que hacen.”</p><span>Lenguajes / algoritmos / investigación</span></div></section>
+
     <section class="archive wrap" id="archivo" aria-labelledby="archive-title">
       <div class="section-head">
-        <div><div class="section-kicker"><span>04</span> / Más proyectos</div><h2 id="archive-title">Archivo <em>2026</em></h2></div>
-        <p>Una selección ampliada de proyectos públicos. El catálogo completo está en <a href="https://github.com/Carlixgonzam?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.</p>
+        <div><div class="section-kicker"><span>04</span> / Más proyectos</div><h2 id="archive-title" class="reveal">Archivo <em>2026</em></h2></div>
+        <p>Otros proyectos públicos, sin los casos de arriba. El catálogo completo está en <a href="https://github.com/Carlixgonzam?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.</p>
       </div>
-      <div class="archive-controls"><label for="archive-search">Buscar proyecto</label><input id="archive-search" type="search" placeholder="Nombre, tema o tecnología…" autocomplete="off"><span id="archive-count" role="status"></span></div>
+      <div class="archive-controls"><label for="archive-search">Buscar</label><input id="archive-search" type="search" placeholder="Nombre, tema o tecnología…" autocomplete="off"><span id="archive-count" role="status"></span></div>
       <div class="archive-list">
-        <a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Seashell</strong><small>Atlas visual y bitácora de SCuLPTER y el semestre</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Laboratorio de algoritmos cuánticos</strong><small>Derivaciones, ejercicios y notebooks con Qiskit</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/Crucible" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Crucible</strong><small>Algoritmos de CLRS con visualización e invariantes</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener noreferrer"><span>04</span><strong>TerraScan</strong><small>Análisis de seguridad para Terraform en Rascal</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/northstar" target="_blank" rel="noopener noreferrer"><span>05</span><strong>Northstar</strong><small>Prototipo de sistema de apoyo a decisiones personales</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/orquestador-personal" target="_blank" rel="noopener noreferrer"><span>06</span><strong>Orquestador personal</strong><small>Tareas, entrenamiento y métricas fisiológicas</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/distribution-project-" target="_blank" rel="noopener noreferrer"><span>07</span><strong>Documento distribuido</strong><small>Edición compartida con CRDT y entrega causal</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/AthenOS" target="_blank" rel="noopener noreferrer"><span>08</span><strong>AthenOS</strong><small>Plataforma de estudio y rendimiento para atletas</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener noreferrer"><span>09</span><strong>SwimmingDSL</strong><small>Lenguaje para planear entrenamientos de natación</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener noreferrer"><span>10</span><strong>Programming Languages Notes</strong><small>Apuntes abiertos sobre lenguajes y semántica</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/manim-clases" target="_blank" rel="noopener noreferrer"><span>11</span><strong>Manim Clases</strong><small>Lecciones animadas de matemáticas e informática</small><b>↗</b></a>
-        <a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener noreferrer"><span>12</span><strong>Rascal Automata</strong><small>Lenguaje y extensión para autómatas</small><b>↗</b></a>
-        <a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer"><span>13</span><strong>CampusSwap</strong><small>App de intercambio estudiantil en Kotlin y Jetpack Compose</small><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Seashell</strong><small>Atlas visual y bitácora de SCuLPTER y del semestre</small><em>JavaScript</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Laboratorio de algoritmos cuánticos</strong><small>Derivaciones y problemas, de Deutsch-Jozsa a Shor</small><em>Python · Qiskit</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/Crucible" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Crucible</strong><small>Algoritmos de CLRS con invariantes verificadas en vivo</small><em>Kotlin · Compose</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/distribution-project-" target="_blank" rel="noopener noreferrer"><span>04</span><strong>Documento distribuido</strong><small>Edición compartida con un CRDT y entrega causal</small><em>Elixir</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/northstar" target="_blank" rel="noopener noreferrer"><span>05</span><strong>Northstar</strong><small>Prototipo de sistema de apoyo a decisiones personales</small><em>Python</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/orquestador-personal" target="_blank" rel="noopener noreferrer"><span>06</span><strong>Orquestador personal</strong><small>Tareas académicas según métricas de entrenamiento</small><em>Python</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/AthenOS" target="_blank" rel="noopener noreferrer"><span>07</span><strong>AthenOS</strong><small>Planeación integrada para atletas universitarios</small><em>TypeScript</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener noreferrer"><span>08</span><strong>SwimmingDSL</strong><small>Lenguaje para planear entrenamientos de natación</small><em>Kotlin</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener noreferrer"><span>09</span><strong>Programming Languages Notes</strong><small>Apuntes abiertos sobre lenguajes y semántica</small><em>TeX</em><b>↗</b></a>
+        <a href="https://github.com/Carlixgonzam/manim-clases" target="_blank" rel="noopener noreferrer"><span>10</span><strong>Manim Clases</strong><small>Lecciones animadas de matemáticas e informática</small><em>Python · Manim</em><b>↗</b></a>
       </div>
       <p class="archive-empty" id="archive-empty" hidden>No hay proyectos que coincidan con la búsqueda.</p>
     </section>
-    <section class="closing-image" aria-label="Imagen editorial">
-      <img src="assets/editorial-objects.webp" alt="Fotografía editorial conceptual de formas rojas sobre un plano de trabajo" loading="lazy">
-      <div class="closing-copy"><span>2026 / Continuará</span><p>Hacer, observar,<br><em>volver a pensar.</em></p></div>
+
+    <section class="closing-image" aria-label="Imagen de cierre">
+      <img src="assets/editorial-objects.webp" width="1000" height="1500" alt="Fotografía conceptual de formas rojas sobre un plano de trabajo" loading="lazy">
+      <div class="closing-copy"><span>Fotografía conceptual</span><p>Hacer, observar,<br><em>volver a pensar.</em></p></div>
     </section>
+
     <section class="contact wrap" id="contacto" aria-labelledby="contact-title">
       <div class="section-kicker"><span>05</span> / Contacto</div>
-      <h2 id="contact-title">Hablemos de <em>ideas.</em></h2>
+      <h2 id="contact-title" class="reveal">Hablemos de <em>ideas.</em></h2>
       <p>Proyectos, investigación, colaboraciones o una buena conversación sobre lenguajes y sistemas.</p>
       <a class="contact-mail" href="mailto:carlagonzalez024@outlook.com">carlagonzalez024@outlook.com ↗</a>
       <div class="social"><a href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer">Seashell ↗</a></div>
     </section>
   </main>
+
   <footer class="site-footer wrap"><span>© 2026 Carla González</span><span>Hecho con curiosidad y criterio.</span><a href="#inicio">Volver arriba ↑</a></footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <form method="dialog"><button class="lightbox-close" type="submit" aria-label="Cerrar imagen">✕</button></form>
+    <img id="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
 </body>
 </html>
