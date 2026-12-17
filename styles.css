@@ -27,6 +27,15 @@ h4 { font-size: 1.0625rem; line-height: 1.4; font-weight: 650; }
 .saltar:focus { left: 1rem; top: 1rem; }
 
 /* Borde de la piscina */
+/* Nadador visto desde arriba: piernas, cuerpo, gorro y brazos que giran con --brazada */
+.nadador { --brazada: 0; position: absolute; width: 38px; height: 22px; margin: -11px 0 0 -36px; background:
+  radial-gradient(circle at 31px 11px, var(--boya) 6px, transparent 6.6px),
+  radial-gradient(ellipse 11px 5px at 19px 11px, var(--honda) 98%, transparent),
+  linear-gradient(var(--honda), var(--honda)) 0 8px / 13px 2.5px no-repeat,
+  linear-gradient(var(--honda), var(--honda)) 2px 12px / 12px 2.5px no-repeat; }
+.nadador::before, .nadador::after { content: ""; position: absolute; left: 22px; width: 4px; height: 12px; border-radius: 2px; background: var(--honda); }
+.nadador::before { bottom: 50%; transform-origin: 50% 100%; transform: rotate(calc(var(--brazada) * 62deg)); }
+.nadador::after { top: 50%; transform-origin: 50% 0; transform: rotate(calc(var(--brazada) * 62deg)); }
 .borde { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: .9rem var(--margen); background: #fff; }
 .borde a { text-decoration: none; }
 .marca { font-weight: 650; white-space: nowrap; }
@@ -34,20 +43,26 @@ h4 { font-size: 1.0625rem; line-height: 1.4; font-weight: 650; }
 .borde nav a { padding: .25rem 0; white-space: nowrap; }
 .borde nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-/* Piscina */
+.borde nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--agua); }
+.avance { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(var(--agua), var(--agua)) 0 / calc(var(--p, 0) * 100%) 100% no-repeat var(--clara); pointer-events: none; }
+.avance .nadador { left: calc(var(--p, 0) * 100%); top: 1px; opacity: min(1, calc(var(--p, 0) * 60)); transform: scale(.85); transform-origin: right; }
+
+/* Piscina. agua.js dibuja encima una versión en movimiento; esto es lo que se ve sin WebGL. */
 .piscina { --carril: clamp(7.5rem, 20vw, 18rem); position: relative; overflow: hidden; background: var(--agua); color: #fff; }
-.piscina::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffffff1f 2px, transparent 2px) 0 0 / 100% 2.5rem, linear-gradient(90deg, #ffffff1f 2px, transparent 2px) 0 0 / 2.5rem 100%; filter: url(#agua); }
-.reflejos { position: absolute; inset: 0; opacity: .3; background: #fff; filter: url(#luz); -webkit-mask-image: linear-gradient(#000 60%, #0003 72%); mask-image: linear-gradient(#000 60%, #0003 72%); }
-.filtros { position: absolute; width: 0; height: 0; }
-.fondo { position: relative; filter: url(#agua); font: 850 clamp(3.1rem, 13.4vw, 13rem)/1 var(--titular); font-stretch: 120%; letter-spacing: -.035em; }
+.piscina::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffffff21 2px, transparent 2px) 0 0 / 100% 40px, linear-gradient(90deg, #ffffff21 2px, transparent 2px) 0 0 / 40px 100%; }
+.agua { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viva::before { content: none; }
+.viva .fondo, .viva .corchera { opacity: 0; }
+.fondo { position: relative; font: 850 clamp(3rem, 12.9vw, 12.5rem)/1 var(--titular); font-stretch: 125%; letter-spacing: -.035em; }
 .nado { display: flex; align-items: center; gap: .22em; height: var(--carril); padding: 0 var(--margen); }
 .nado::after { content: ""; flex: 1; min-width: 1.5rem; height: .34em; background: linear-gradient(var(--honda), var(--honda)) 0 50% / 100% .13em no-repeat, linear-gradient(var(--honda), var(--honda)) 100% 0 / .13em 100% no-repeat; }
-.corchera { position: absolute; left: 0; right: 0; height: 14px; margin-top: -7px; background: repeating-linear-gradient(90deg, var(--boya) 0 26px, transparent 26px 30px, #fff 30px 56px, transparent 56px 60px); border-radius: 7px; filter: drop-shadow(0 9px 3px #052f4759); }
+.corchera { position: absolute; left: 0; right: 0; height: 14px; margin-top: -7px; background: repeating-linear-gradient(90deg, var(--boya) 0 26px, transparent 26px 30px, #fff 30px 56px, transparent 56px 60px); border-radius: 7px; }
 .uno { top: var(--carril); }
 .dos { top: calc(var(--carril) * 2); }
 .superficie { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; padding: clamp(2.5rem, 5vw, 4rem) var(--margen) clamp(2.5rem, 5vw, 4.5rem); }
 .superficie p { max-width: 34rem; font-size: 1.125rem; }
 .superficie .lema { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.22; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+#pausa { grid-column: 2; justify-self: start; font: 500 1rem/1 var(--texto); color: #fff; background: none; border: 0; padding: .5rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .piscina a { text-decoration-color: currentColor; }
 .piscina a:hover { color: var(--clara); }
 .piscina :focus-visible, .contacto :focus-visible { outline-color: #fff; }
@@ -63,9 +78,6 @@ h4 { font-size: 1.0625rem; line-height: 1.4; font-weight: 650; }
 .proyecto { scroll-margin-top: 5rem; }
 .visual { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; background: var(--clara); border-radius: 4px; }
 .visual > img { width: 100%; height: 100%; object-fit: cover; }
-#automata .visual > img, #wikirace .visual > img, #archguard .visual > img { object-fit: contain; background: #fff; }
-#automata .visual, #wikirace .visual, #archguard .visual { background: #fff; border: 1px solid var(--linea); }
-#archguard .visual { padding: 2rem; }
 .telefonos { display: flex; gap: 4%; width: 100%; height: 100%; padding: 7% 8% 0; }
 .telefonos img { flex: 1; min-width: 0; border-radius: 10px 10px 0 0; object-fit: cover; object-position: top; height: 100%; }
 .proyecto pre { width: 100%; height: 100%; overflow: auto; padding: clamp(1rem, 2.4vw, 2rem); background: var(--honda); color: #fff; font: 400 .9rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; display: grid; align-items: center; }
@@ -90,12 +102,103 @@ summary::marker { color: var(--agua); }
 details dl { margin-top: .75rem; padding-left: 1.1rem; }
 details dt { font-weight: 650; margin-top: .75rem; }
 
+/* Demos */
+code { font: inherit; }
+#demo-automata { grid-template-columns: 2fr 3fr; }
+.demo { width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 4px; overflow: hidden; }
+.demo button { font: 600 1rem/1 var(--texto); padding: .75rem 1.1rem; border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
+.demo button:disabled { opacity: .5; cursor: default; }
+.mandos { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.editor { position: relative; background: var(--honda); overflow: hidden; }
+.editor textarea, #demo-automata pre { display: block; width: 100%; height: 100%; margin: 0; border: 0; resize: none; padding: 1.75rem; background: none; color: #fff; font: 400 1rem/1.75rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; white-space: pre; overflow: auto; }
+.editor textarea { position: relative; caret-color: #fff; min-height: 30rem; }
+.editor textarea:focus-visible { outline-offset: -3px; outline-color: #fff; }
+.linea-activa { position: absolute; left: 0; right: 0; top: 0; height: 1.75rem; background: #ffffff2b; }
+.con-error .linea-activa { background: #d93a22a6; }
+.agua-demo { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.75rem; background: var(--agua); color: #fff; }
+.agua-demo .nadar { background: #fff; color: var(--honda); border-color: #fff; }
+.pileta { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .9rem; }
+.pileta span { display: block; font-size: 1rem; line-height: 1.4; margin-bottom: .25rem; }
+.tramo { position: relative; display: flex; gap: 3px; height: 12px; transition: width .3s; }
+.tramo i { flex: 1; overflow: hidden; border-radius: 3px; background: #052f4780; }
+.tramo b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.tramo.easy b { background: #9fe0ee; }
+.tramo.hard b { background: #ff8f78; }
+.tramo .nadador { top: 6px; }
+.con-error .pileta { opacity: .35; }
+.resumen { min-height: 3.2em; font-weight: 600; }
+#demo-automata { border: 1px solid var(--linea); }
+#demo-automata pre { background: var(--honda); display: grid; align-items: center; }
+.maquina { display: flex; flex-direction: column; gap: .9rem; padding: 1.75rem; background: #fff; }
+.maquina svg { width: 100%; height: auto; }
+.maquina text { font: 600 20px var(--texto); text-anchor: middle; fill: var(--tinta); }
+.maquina circle { fill: #fff; stroke: var(--tinta); stroke-width: 2.5; transition: fill .2s; }
+.arco { fill: none; stroke: var(--gris); stroke-width: 2.5; }
+[data-nodo].vivo circle { fill: var(--agua); stroke: var(--honda); }
+[data-nodo].vivo text { fill: #fff; }
+[data-arco].vivo .arco { stroke: var(--boya); stroke-width: 4; }
+.cinta { display: flex; flex-wrap: wrap; gap: 4px; min-height: 2.25rem; }
+.cinta span { width: 2.1rem; height: 2.25rem; display: grid; place-items: center; border: 1px solid var(--linea); border-radius: 3px; font-weight: 600; }
+.cinta .leida { background: var(--clara); }
+.cinta .actual { background: var(--boya); border-color: var(--boya); color: #fff; }
+.estado { font-weight: 600; min-height: 1.6em; }
+.maquina label { font-weight: 600; }
+.maquina input { width: 10rem; font: 600 1.0625rem/1 var(--texto); color: inherit; padding: .65rem .75rem; border: 2px solid var(--agua); border-radius: 4px; }
+.maquina .correr { background: var(--agua); border-color: var(--agua); color: #fff; }
+.nota { color: var(--gris); margin-top: 1rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips button { font: 500 1rem/1.2 var(--texto); padding: .45rem .8rem; border: 1.5px solid var(--agua); border-radius: 99px; background: #fff; color: var(--tinta); cursor: pointer; }
+.chips button:hover { background: var(--clara); }
+.chips [aria-pressed="true"], .chips [aria-pressed="true"]:hover { background: var(--agua); color: #fff; }
+#museo .visual { aspect-ratio: auto; background: none; border-radius: 0; }
+.sala { width: 100%; }
+.sala video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
+.sala .chips { margin-top: .9rem; }
+#colivri .visual { aspect-ratio: 16 / 9; }
+#demo-arch { border: 1px solid var(--linea); }
+.reglas { background: var(--honda); color: #fff; padding: 1.75rem; min-width: 0; }
+.proyecto .reglas pre { height: auto; padding: 0 0 1.75rem; background: none; line-height: 1.75rem; }
+.reglas p { font-weight: 600; margin-bottom: .8rem; }
+.demo .chips button { font: 500 1rem/1.2 var(--texto); padding: .45rem .8rem; border: 1.5px solid #8fc3d6; background: none; color: #fff; border-radius: 99px; }
+.demo .chips button:hover { background: #ffffff1f; }
+.demo .chips [aria-pressed="true"], .demo .chips [aria-pressed="true"]:hover { background: #fff; border-color: #fff; color: var(--honda); }
+.dep { fill: none; stroke: var(--linea); stroke-width: 2; opacity: 0; transition: opacity .2s; }
+.dep.hay { opacity: 1; stroke: var(--agua); stroke-width: 3.5; }
+.dep.mala { stroke: var(--boya); stroke-width: 5; }
+.dep.dudosa { stroke: #a86a00; }
+.dep.falta { opacity: 1; stroke: var(--gris); stroke-dasharray: 7 6; }
+.serv rect { fill: var(--clara); stroke: var(--honda); stroke-width: 2; }
+.serv text { font-size: 18px; }
+.serv.ciclo rect { fill: #ffe1da; stroke: var(--boya); }
+.hallazgos { min-height: 7rem; }
+.hallazgos li { padding: .35rem 0; line-height: 1.4; }
+.hallazgos b { display: inline-block; min-width: 2.4rem; color: #b02a15; }
+#demo-wiki { background: var(--agua); color: #fff; grid-template-columns: 3fr 2fr; }
+.carrera { padding: 1.75rem; min-width: 0; }
+.ruta { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; font-size: 1.1875rem; padding-bottom: 1.1rem; }
+.procesos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.demo .procesos button { position: relative; overflow: hidden; min-height: 6.5rem; padding: .6rem; border: 2px solid #ffffff5c; background: #052f4773; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.procesos .lee { border-color: #fff; }
+.procesos .lee::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: #fff; transform-origin: left; animation: lee var(--dura) linear; }
+@keyframes lee { from { transform: scaleX(0); } }
+.demo .procesos .caido { background: var(--boya); border-color: var(--boya); }
+.demo .procesos .gana { background: #fff; color: var(--honda); border-color: #fff; }
+.tablero { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.75rem; background: var(--honda); }
+.tablero dl { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: baseline; }
+.tablero dd { font: 750 1.75rem/1.1 var(--titular); text-align: right; font-variant-numeric: tabular-nums; }
+.tablero .estado { flex: 1; min-height: 6.4em; }
+.tablero .correr { background: #fff; color: var(--honda); border-color: #fff; }
+mark { background: var(--boya); color: #fff; padding: .1em .25em; margin-left: -.25em; border-radius: 2px; }
+.hallazgo { color: #ffb3a4; }
+
 /* Carriles */
 .carriles { margin-top: clamp(5rem, 9vw, 8rem); padding: clamp(3rem, 6vw, 5rem) var(--margen); background: var(--clara); scroll-margin-top: 3rem; }
 .carriles > * { max-width: calc(90rem - 2 * var(--margen)); margin-inline: auto; }
 .cabeza { display: grid; grid-template-columns: 1fr minmax(16rem, 24rem); gap: 2rem 4rem; align-items: end; padding-bottom: 2.75rem; }
 .buscar label { display: block; font-weight: 600; margin-bottom: .4rem; }
 .buscar input { width: 100%; font: inherit; color: inherit; padding: .65rem .8rem; border: 2px solid var(--agua); border-radius: 4px; background: #fff; }
+.buscar .chips { margin-top: .75rem; }
 .buscar p { margin-top: .4rem; font-size: 1rem; color: var(--gris); }
 .carril { position: relative; display: grid; grid-template-columns: 17rem 1fr; gap: 1.5rem 3rem; padding: 2.75rem 0; }
 .carril::before { content: ""; position: absolute; top: -4px; left: 0; right: 0; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--agua) 0 16px, transparent 16px 19px, #fff 19px 35px, transparent 35px 38px); }
@@ -161,11 +264,18 @@ details dt { font-weight: 650; margin-top: .75rem; }
   .linea li { grid-template-columns: 1fr; }
 }
 @media (max-width: 47rem) {
-  .superficie, .dos, .proyectos, .ancho .texto, .cabeza, .carril ul, .clase ul { grid-template-columns: 1fr; }
+  .demo, #demo-automata, #demo-wiki, .superficie, .dos, .proyectos, .ancho .texto, .cabeza, .carril ul, .clase ul { grid-template-columns: 1fr; }
   .ancho .ficha { margin-top: 1rem; }
   .corchera { height: 10px; margin-top: -5px; }
   .proyecto pre { font-size: .8125rem; }
-  #swimming .visual, #terrascan .visual { aspect-ratio: auto; }
+  #terrascan .visual { aspect-ratio: auto; }
+  #pausa { grid-column: 1; }
+  .procesos { grid-template-columns: 1fr 1fr; }
+  .demo .procesos button { min-height: 4.25rem; }
+  .carrera, .tablero, .reglas { padding: 1.25rem; }
+  .tablero .estado { min-height: 4.8em; }
+  .editor textarea { min-height: 28rem; padding: 1.25rem; }
+  .agua-demo, .maquina, #demo-automata pre { padding: 1.25rem; }
   .intereses { gap: 1.25rem 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
