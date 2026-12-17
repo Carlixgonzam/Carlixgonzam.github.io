@@ -2,24 +2,24 @@
   <title id="t">Diagrama del jugador de WikiRace</title>
   <desc id="d">Un coordinador GenServer reparte caminos a dieciséis trabajadores enlazados. Un proceso lector trae los vecinos del artículo objetivo. El estado de la carrera se publica en una tabla ETS que lee la plataforma del curso.</desc>
   <style>
-    text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#1d1c19}
-    .s{font-family:"DM Sans",Arial,sans-serif;font-size:13px;fill:#65635d}
+    text{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#000}
+    .s{font-family:Archivo,Arial,sans-serif;font-size:13px;fill:#4c5158}
     .t{font-size:15px;font-weight:600}
-    .box{fill:#fffdf8;stroke:#1d1c19;stroke-width:1.4}
-    .acc{fill:#9b3527}
-    .w{fill:#f1ece2;stroke:#1d1c19;stroke-width:1}
-    .ln{stroke:#1d1c19;stroke-width:1.2;fill:none}
+    .box{fill:#fff;stroke:#000;stroke-width:1.4}
+    .acc{fill:#f4b4c7}
+    .w{fill:#fde9ef;stroke:#000;stroke-width:1}
+    .ln{stroke:#000;stroke-width:1.2;fill:none}
     .dash{stroke-dasharray:4 4}
   </style>
-  <rect width="960" height="600" fill="#f8f7f3"/>
-  <text x="40" y="52" class="s" style="letter-spacing:.14em;font-size:11px;font-weight:700">DIAGRAMA · LEÍDO DE PLAYER/LIB/PLAYER/SEARCH.EX</text>
+  <rect width="960" height="600" fill="#fff"/>
+  <text x="40" y="52" class="s" style="font-weight:600;fill:#000">Leído de player/lib/player/search.ex</text>
 
   <!-- coordinator -->
   <rect x="330" y="96" width="300" height="104" class="box"/>
   <rect x="330" y="96" width="6" height="104" class="acc"/>
   <text x="354" y="130" class="t">Player.Search</text>
-  <text x="354" y="154" class="s">GenServer coordinador · trap_exit</text>
-  <text x="354" y="176" class="s">colas: alta · actual · siguiente</text>
+  <text x="354" y="154" class="s">GenServer coordinador con trap_exit</text>
+  <text x="354" y="176" class="s">colas: alta, actual y siguiente</text>
 
   <!-- reader -->
   <rect x="40" y="110" width="220" height="76" class="box"/>
@@ -40,9 +40,9 @@
 
   <!-- workers -->
   <path d="M480 200V262" class="ln"/>
-  <text x="494" y="238" class="s">{:pedir, pid} · {:links, camino, links}</text>
+  <text x="494" y="238" class="s">{:pedir, pid} y {:links, camino, links}</text>
   <g>
-    <rect x="40" y="300" width="640" height="200" fill="none" stroke="#1d1c19" stroke-width="1" class="dash"/>
+    <rect x="40" y="300" width="640" height="200" fill="none" stroke="#000" stroke-width="1" class="dash"/>
     <text x="58" y="328" class="t">@trabajadores 16</text>
     <text x="230" y="328" class="s">cada uno pide un camino, descarga la página y devuelve sus enlaces</text>
     <g transform="translate(58 350)">
@@ -50,8 +50,8 @@
       <rect class="w" x="304" y="0" width="64" height="44"/><rect class="w" x="380" y="0" width="64" height="44"/><rect class="w" x="456" y="0" width="64" height="44"/><rect class="w" x="532" y="0" width="64" height="44"/>
       <rect class="w" x="0" y="58" width="64" height="44"/><rect class="w" x="76" y="58" width="64" height="44"/><rect class="w" x="152" y="58" width="64" height="44"/><rect class="w" x="228" y="58" width="64" height="44"/>
       <rect class="w" x="304" y="58" width="64" height="44"/><rect class="w" x="380" y="58" width="64" height="44"/><rect class="w" x="456" y="58" width="64" height="44"/>
-      <rect x="532" y="58" width="64" height="44" fill="#fffdf8" stroke="#9b3527" stroke-width="1.4" stroke-dasharray="3 3"/>
-      <text x="548" y="85" style="font-size:12px;fill:#9b3527">EXIT</text>
+      <rect x="532" y="58" width="64" height="44" fill="#fff" stroke="#b0285a" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <text x="548" y="85" style="font-size:12px;fill:#b0285a">EXIT</text>
     </g>
   </g>
   <path d="M680 430H740" class="ln"/>

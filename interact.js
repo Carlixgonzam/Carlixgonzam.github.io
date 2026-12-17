@@ -1,116 +1,57 @@
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-/* Galleries: one scroll-snap track per case; arrows, counter and keys follow the scroll position. */
-document.querySelectorAll('[data-gallery]').forEach(gallery => {
-  const track = gallery.querySelector('.gallery-track');
-  const shots = [...track.querySelectorAll('.shot')];
-  const prev = gallery.querySelector('.gallery-prev');
-  const next = gallery.querySelector('.gallery-next');
-  const count = gallery.querySelector('.gallery-count');
-  let current = 0;
-
-  // The counter shows the range in view ("1–3 de 5") because wide screens show several images at once.
-  const update = () => {
-    const left = track.scrollLeft;
-    const right = left + track.clientWidth;
-    const pos = shot => shot.offsetLeft - track.offsetLeft;
-    let first = shots.findIndex(shot => pos(shot) + shot.offsetWidth * 0.5 >= left);
-    if (first < 0) first = shots.length - 1;
-    let last = first;
-    shots.forEach((shot, i) => { if (i > first && pos(shot) + shot.offsetWidth * 0.9 <= right) last = i; });
-    current = first;
-    count.textContent = (first === last ? first + 1 : first + 1 + '–' + (last + 1)) + ' de ' + shots.length;
-    prev.disabled = left <= 4;
-    next.disabled = right >= track.scrollWidth - 4;
-    // When every image fits, the controls have nothing to do.
-    gallery.classList.toggle('gallery-fits', track.scrollWidth <= track.clientWidth + 4);
+// El agua se agita al cargar y cuando el puntero la cruza, y luego se calma.
+(() => {
+  const olas = document.getElementById('olas');
+  const piscina = document.querySelector('.piscina');
+  if (!olas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const calma = innerWidth < 700 ? 18 : 46;
+  let fuerza = calma * 2.6;
+  let activo = false;
+  const paso = () => {
+    fuerza += (calma - fuerza) * 0.035;
+    olas.setAttribute('scale', fuerza.toFixed(2));
+    if (Math.abs(fuerza - calma) > 0.3) requestAnimationFrame(paso);
+    else activo = false;
   };
-  const go = index => {
-    const target = shots[Math.max(0, Math.min(shots.length - 1, index))];
-    track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  const agitar = (extra) => {
+    fuerza = Math.min(fuerza + extra, calma * 2.6);
+    if (!activo) { activo = true; requestAnimationFrame(paso); }
   };
+  agitar(0);
+  piscina.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse') agitar(Math.min(Math.hypot(e.movementX, e.movementY) * 0.08, 4));
+  });
+})();
 
-  prev.addEventListener('click', () => go(current - 1));
-  next.addEventListener('click', () => go(current + 1));
-  track.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') { event.preventDefault(); go(current + 1); }
-    if (event.key === 'ArrowLeft') { event.preventDefault(); go(current - 1); }
+// Filtro de repositorios.
+(() => {
+  const campo = document.getElementById('filtro');
+  const cuenta = document.getElementById('cuenta');
+  const clase = document.getElementById('clase');
+  if (!campo) return;
+  const plano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const grupos = [...document.querySelectorAll('.carril'), clase].map((nodo) => ({
+    nodo,
+    titulo: plano((nodo.querySelector('h3') || nodo.querySelector('summary')).textContent),
+    filas: [...nodo.querySelectorAll('li')].map((li) => ({ li, texto: plano(li.textContent) })),
+  }));
+  const total = grupos.reduce((n, g) => n + g.filas.length, 0);
+  campo.addEventListener('input', () => {
+    const q = plano(campo.value.trim());
+    let visibles = 0;
+    for (const g of grupos) {
+      const todo = g.titulo.includes(q);
+      let n = 0;
+      for (const f of g.filas) {
+        const ok = todo || f.texto.includes(q);
+        f.li.hidden = !ok;
+        if (ok) n++;
+      }
+      g.nodo.hidden = n === 0;
+      visibles += n;
+    }
+    clase.open = q !== '' && !clase.hidden;
+    cuenta.textContent = !q ? `${total} repositorios`
+      : visibles === 0 ? 'Ninguno coincide. Prueba con un lenguaje, como «Elixir».'
+      : visibles === 1 ? '1 repositorio' : `${visibles} repositorios`;
   });
-  let frame = 0;
-  track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-});
-
-/* Lightbox: native <dialog> keeps focus inside and closes with Escape. */
-const lightbox = document.querySelector('#lightbox');
-const lightboxImage = document.querySelector('#lightbox-image');
-const lightboxCaption = document.querySelector('#lightbox-caption');
-let opener = null;
-document.querySelectorAll('.shot-open').forEach(button => {
-  const img = button.querySelector('img');
-  const caption = button.closest('figure').querySelector('figcaption');
-  button.setAttribute('aria-label', 'Ampliar: ' + img.alt);
-  button.addEventListener('click', () => {
-    if (typeof lightbox.showModal !== 'function') { window.open(img.currentSrc || img.src, '_blank', 'noopener'); return; }
-    opener = button;
-    lightboxImage.src = img.currentSrc || img.src;
-    lightboxImage.alt = img.alt;
-    lightboxCaption.textContent = caption.textContent;
-    lightbox.showModal();
-  });
-});
-lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
-lightbox.addEventListener('close', () => { lightboxImage.removeAttribute('src'); opener?.focus(); });
-
-/* Code tabs (WAI-ARIA tabs pattern) */
-document.querySelectorAll('.code-tabs').forEach(list => {
-  const tabs = [...list.querySelectorAll('[role="tab"]')];
-  const select = tab => tabs.forEach(t => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-  });
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', event => {
-      const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
-      if (!(event.key in keys)) return;
-      event.preventDefault();
-      const target = tabs[(keys[event.key] + tabs.length) % tabs.length];
-      select(target);
-      target.focus();
-    });
-  });
-});
-
-/* Copy buttons */
-document.querySelectorAll('.code-copy').forEach(button => {
-  button.addEventListener('click', async () => {
-    const code = button.closest('.code-panel, .code').querySelector('pre code').textContent;
-    try { await navigator.clipboard.writeText(code); button.textContent = 'Copiado'; }
-    catch { button.textContent = 'No disponible'; }
-    setTimeout(() => { button.textContent = 'Copiar'; }, 1800);
-  });
-});
-
-/* Archive search */
-const search = document.querySelector('#archive-search');
-const rows = [...document.querySelectorAll('.archive-list a')];
-const count = document.querySelector('#archive-count');
-const empty = document.querySelector('#archive-empty');
-const normalize = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('es');
-function filterArchive() {
-  const query = normalize(search.value.trim());
-  let shown = 0;
-  rows.forEach(row => {
-    const visible = !query || normalize(row.textContent).includes(query);
-    row.hidden = !visible;
-    shown += Number(visible);
-  });
-  count.textContent = shown === 1 ? '1 proyecto' : shown + ' proyectos';
-  empty.hidden = shown > 0;
-}
-search.addEventListener('input', filterArchive);
-filterArchive();
+})();

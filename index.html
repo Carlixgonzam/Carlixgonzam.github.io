@@ -4,354 +4,370 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Carla González: lenguajes pequeños, analizadores de código, sistemas concurrentes y visión por computador. Cuatro proyectos de 2026 con imágenes, decisiones y código enlazado.">
-  <meta property="og:title" content="Carla González">
-  <meta property="og:description" content="Cuatro proyectos de 2026 con imágenes, decisiones técnicas y el código que las sostiene.">
+  <meta name="description" content="Página personal de Carla González Mina, estudiante de Ingeniería de Sistemas en la Universidad de los Andes. Proyectos, investigación, experiencia, cursos y apuntes.">
+  <meta property="og:title" content="Carla González Mina">
+  <meta property="og:description" content="Mis proyectos, investigación, cursos y apuntes.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://carlixgonzam.github.io/assets/mesa-cam0.webp">
-  <title>Carla González</title>
+  <meta property="og:url" content="https://carlixgonzam.github.io/">
+  <meta property="og:image" content="https://carlixgonzam.github.io/assets/portada.jpg">
+  <title>Carla González Mina</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="interact.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="site-header wrap">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="borde">
+    <a class="marca" href="#inicio">Carla González Mina</a>
     <nav aria-label="Principal">
       <a href="#proyectos">Proyectos</a>
-      <a href="#mas">Más proyectos</a>
+      <a href="#repositorios">Repositorios</a>
+      <a href="#investigacion">Investigación</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#intereses">Intereses</a>
       <a href="#contacto">Contacto</a>
-      <a href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
 
   <main id="contenido">
-    <section class="cover wrap" id="inicio" aria-labelledby="nombre">
-      <h1 id="nombre" class="masthead">Carla <span>González</span></h1>
-      <p class="cover-dek">Diseño lenguajes pequeños, escribo analizadores de código y construyo herramientas para sistemas concurrentes y visión por computador.</p>
-
-      <figure class="cover-photos">
-        <img class="cam cam-0" src="assets/mesa-cam0.webp" width="1280" height="720" alt="Cuatro bloques de SCuLPT encajados sobre una mesa de madera, vistos de frente: uno gris, uno blanco y dos rosados, cada uno con fichas escritas a mano">
-        <img class="cam cam-1" src="assets/mesa-cam1.webp" width="1280" height="720" alt="Los mismos cuatro bloques vistos desde un extremo de la mesa">
-        <img class="cam cam-3" src="assets/mesa-cam3.webp" width="1280" height="720" alt="Los mismos cuatro bloques vistos desde el lado opuesto, con las fichas al revés">
-        <figcaption>
-          <p><b class="kind">Fotografías.</b> Un programa de SCuLPT sobre la mesa, visto a la vez por tres cámaras del lector que escribí. Las tomó <code>capturar.py</code> el 9 de diciembre de 2026. El lector tiene que convertir los tres ángulos en este texto:</p>
-          <pre class="program" aria-label="Programa que muestran las fotografías"><span>PUSH a 2</span>
-<span>DUP a</span>
-<span>MOV b a</span>
-<span>MUL b 3</span></pre>
-        </figcaption>
-      </figure>
-
-      <nav class="cover-lines" aria-label="Proyectos de esta página">
-        <h2 class="cover-lines-title">En esta página</h2>
-        <a href="#sculpter"><strong>SCuLPTER</strong><span>Un lector que junta varias cámaras y vota qué bloques hay sobre la mesa, y el simulador 3D donde se ejecutan.</span></a>
-        <a href="#campusswap"><strong>CampusSwap</strong><span>El chat y los acuerdos de encuentro de una app de compraventa entre estudiantes.</span></a>
-        <a href="#wikirace"><strong>WikiRace</strong><span>Un rastreador concurrente en Elixir que compite por llegar de un artículo de Wikipedia a otro.</span></a>
-        <a href="#archguard"><strong>ArchGuard-M3</strong><span>La arquitectura prevista, escrita como contrato y comparada con el código Java real.</span></a>
-      </nav>
+    <section class="piscina" id="inicio" aria-label="Presentación">
+      <svg class="filtros" aria-hidden="true" focusable="false">
+        <filter id="agua" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.005 0.014" numOctaves="1" seed="8"/>
+          <feGaussianBlur stdDeviation="4" result="onda"/>
+          <feDisplacementMap id="olas" in="SourceGraphic" in2="onda" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="0.5"/>
+        </filter>
+        <filter id="luz" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="turbulence" baseFrequency="0.007 0.012" numOctaves="2" seed="21"/>
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -9 0 0 0 1"/>
+          <feGaussianBlur stdDeviation="1.5"/>
+        </filter>
+      </svg>
+      <div class="reflejos" aria-hidden="true"></div>
+      <h1 class="fondo"><span class="nado"><span>Carla</span></span> <span class="nado"><span>González</span></span></h1>
+      <div class="corchera uno" aria-hidden="true"></div>
+      <div class="corchera dos" aria-hidden="true"></div>
+      <div class="superficie">
+        <p class="lema">Me gusta hacer lenguajes de programación y herramientas para trabajar con ellos.</p>
+        <p>Soy estudiante de Ingeniería de Sistemas y Computación en la Universidad de los Andes y hago la opción en Matemáticas Computacionales. Investigo en <a href="https://flaglab.github.io/" target="_blank" rel="noopener">FLAGlab</a>, soy monitora del curso de lenguajes de programación y nado en la selección de la universidad.</p>
+      </div>
     </section>
 
-    <div id="proyectos">
-      <article class="case wrap" id="sculpter" aria-labelledby="sculpter-title">
-        <h2 id="sculpter-title" class="case-title">SCuLPTER</h2>
-        <p class="case-dek">SCuLPT es un lenguaje que se escribe encajando bloques físicos sobre una mesa. Construí el lector, que reconoce el programa con varias cámaras, y el simulador 3D, donde el intérprete en Scala lo valida y lo ejecuta paso a paso.</p>
-        <dl class="props">
-          <div><dt>Mi parte</dt><dd><code>lector/</code> y <code>simulador/</code></dd></div>
-          <div><dt>Del equipo</dt><dd>El lenguaje, su parser y los renders de las piezas</dd></div>
-          <div><dt>Herramientas</dt><dd>Python, YOLO, JavaScript, three.js, Scala</dd></div>
-          <div><dt>Código</dt><dd><a href="https://github.com/FLAGlab/SCuLPTER" target="_blank" rel="noopener noreferrer">FLAGlab/SCuLPTER</a></dd></div>
-        </dl>
-        <div class="gallery" data-gallery>
-          <div class="gallery-track" tabindex="0" role="region" aria-label="Imágenes de SCuLPTER (5)">
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/sculpter-sim-mesa.webp" width="1600" height="1000" loading="lazy" alt="Simulador 3D de SCuLPT: cuatro bloques encajados en la mesa y el programa PUSH, PUSH, ADD, MUL en la columna izquierda"></button><figcaption><b class="kind">Captura.</b> El ejemplo «Sumar y multiplicar» montado en la mesa del simulador.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/sculpter-sim-ejecucion.webp" width="1600" height="1000" loading="lazy" alt="Página de ejecución del simulador con la traza de tres pasos y la pila circle con el valor 11"></button><figcaption><b class="kind">Captura.</b> Ejecución paso a paso: la traza muestra la pila <code>circle</code> después de cada instrucción.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/sculpter-sim-ejemplos.webp" width="1600" height="1000" loading="lazy" alt="Página de ejemplos del simulador con el plano del montaje visto desde arriba y su texto SCuLPT"></button><figcaption><b class="kind">Captura.</b> Ejemplos oficiales: el plano del montaje visto desde arriba y su texto SCuLPT.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/sculpter-ref-camaras.webp" width="1600" height="1000" loading="lazy" alt="Diseño de la vista de cámaras: dos cámaras leen la mesa y una ficha aparece marcada como sin leer"></button><figcaption><b class="kind">Mockup.</b> Referencia de diseño de la vista de cámaras (<code>docs/design/reference</code>): el lector marca la ficha que no pudo leer.</figcaption></figure>
-            <figure class="shot shot-dark"><button class="shot-open" type="button"><img src="assets/sculpter-block.webp" width="945" height="945" loading="lazy" alt="Render de un bloque físico rojo de SCuLPT"></button><figcaption><b class="kind">Render.</b> Un bloque físico, del equipo original de SCuLPTER (<code>public/imgs/Renders</code>). No es de mi autoría.</figcaption></figure>
-          </div>
-          <div class="gallery-bar"><button type="button" class="gallery-prev">Anterior</button><button type="button" class="gallery-next">Siguiente</button><span class="gallery-count" aria-live="polite">1 de 5</span><span class="gallery-note">Capturas del simulador ejecutado en local, commit <code>2b8c3a0</code>.</span></div>
-        </div>
-        <div class="case-body">
-          <div class="decisions">
-            <h3 id="sculpter-dec">Decisiones</h3>
-            <details open><summary>Votar sobre varios segundos, no sobre un fotograma</summary><p>Una mano que tapa una ficha un instante no debería romper el programa. El lector junta las lecturas recientes de todas las cámaras y vota cada posición.</p></details>
-            <details><summary>Alinear antes de votar</summary><p>Si una lectura pierde un bloque, todo lo que sigue se corre una posición. <code>alinear</code> hace un alineamiento global por programación dinámica, con penalización por hueco, contra la lectura más larga, para que cada bloque vote con su par.</p></details>
-            <details><summary>Dejar un hueco antes que adivinar</summary><p>Si un parámetro no reúne el apoyo mínimo, queda como <code>_</code> y el simulador lo muestra como «sin leer».</p></details>
-          </div>
-          <div class="code" data-code>
-            <div class="code-head"><span class="code-path">lector/votacion.py <i>L26–54</i></span><a href="https://github.com/FLAGlab/SCuLPTER/blob/2b8c3a0f5e7c29201c565a9f3e8dd5dc3098cb6d/lector/votacion.py#L26-L54" target="_blank" rel="noopener noreferrer">Ver en GitHub</a><button type="button" class="code-copy">Copiar</button></div>
-            <pre tabindex="0"><code data-snippet="sculpter-alinear">def alinear(referencia, otra):
-    n, m = len(referencia), len(otra)
-    tabla = []
-    for _ in range(n + 1):
-        tabla.append([0] * (m + 1))
-    for i in range(1, n + 1):
-        tabla[i][0] = i * SALTO
-    for j in range(1, m + 1):
-        tabla[0][j] = j * SALTO
-    for i in range(1, n + 1):
-        for j in range(1, m + 1):
-            tabla[i][j] = max(
-                tabla[i - 1][j - 1] + parecido(referencia[i - 1], otra[j - 1]),
-                tabla[i - 1][j] + SALTO,
-                tabla[i][j - 1] + SALTO,
-            )
-
-    pareja = [None] * n
-    i, j = n, m
-    while i &gt; 0 and j &gt; 0:
-        if tabla[i][j] == tabla[i - 1][j - 1] + parecido(referencia[i - 1], otra[j - 1]):
-            pareja[i - 1] = otra[j - 1]
-            i -= 1
-            j -= 1
-        elif tabla[i][j] == tabla[i - 1][j] + SALTO:
-            i -= 1
-        else:
-            j -= 1
-    return pareja</code></pre>
-          </div>
+    <section class="bloque" id="proyectos" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos">Proyectos</h2>
+      <div class="proyectos">
+      <article class="proyecto ancho" id="sculpter">
+        <div class="visual"><div class="mesa"><img src="assets/mesa-cam0.webp" alt="Cuatro bloques de SCuLPT encajados sobre una mesa de madera, vistos de frente" width="1280" height="720" loading=lazy decoding="async"><img src="assets/mesa-cam1.webp" alt="Los mismos bloques vistos desde un extremo de la mesa" width="1280" height="720" loading=lazy decoding="async"><img src="assets/sculpter-sim-mesa.webp" alt="El simulador 3D con cuatro bloques encajados y el programa en la columna izquierda" width="1600" height="1000" loading=lazy decoding="async"></div></div>
+        <div class="texto">
+          <h3>SCuLPTER</h3>
+          <p>SCuLPT es un lenguaje que se programa armando bloques sobre una mesa. Yo hice el lector, que mira los bloques con varias cámaras y saca el programa, y un simulador 3D para correrlo paso a paso.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>El lector y el simulador. El lenguaje y las piezas son del equipo de FLAGlab.</dd><dt>Hecho con</dt><dd>Python, YOLO, three.js y Scala</dd></dl>
+          <p class="enlaces"><a href="https://github.com/FLAGlab/SCuLPTER" target="_blank" rel="noopener">Código de SCuLPTER</a></p>
+          <details><summary>Decisiones técnicas</summary><dl><dt>Por qué vota varias lecturas</dt><dd>Si alguien tapa una ficha con la mano, esa lectura sale mal. Por eso el lector junta lo que vieron todas las cámaras en los últimos segundos y se queda con lo más votado en cada posición.</dd><dt>Qué pasa si se pierde un bloque</dt><dd>Todo lo que sigue queda corrido una posición. Lo arreglé alineando las lecturas con programación dinámica antes de votar. <a href="https://github.com/FLAGlab/SCuLPTER/blob/2b8c3a0f5e7c29201c565a9f3e8dd5dc3098cb6d/lector/votacion.py#L26-L54" target="_blank" rel="noopener">Ver el alineamiento</a></dd><dt>Qué hace cuando no está seguro</dt><dd>Si un parámetro no tiene suficientes votos, lo deja vacío y el simulador lo marca como «sin leer».</dd></dl></details>
         </div>
       </article>
-
-      <article class="case wrap" id="campusswap" aria-labelledby="campusswap-title">
-        <h2 id="campusswap-title" class="case-title">CampusSwap</h2>
-        <p class="case-dek">Una app para comprar y vender entre estudiantes, hecha por un equipo de tres en el curso de Móviles. Me encargué del chat y del flujo para proponer y confirmar un lugar y una hora de encuentro dentro del campus.</p>
-        <dl class="props">
-          <div><dt>Mi parte</dt><dd>Vistas 09 y 10: <code>screens/chat</code> y <code>screens/meeting</code></dd></div>
-          <div><dt>Del equipo</dt><dd>Catálogo, venta, alertas, calificaciones y analítica</dd></div>
-          <div><dt>Herramientas</dt><dd>Kotlin, Jetpack Compose, Room, DataStore</dd></div>
-          <div><dt>Código</dt><dd><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener noreferrer">Moviles-G23-20262/Kotlin-App</a></dd></div>
-        </dl>
-        <div class="gallery gallery-phones" data-gallery>
-          <div class="gallery-track" tabindex="0" role="region" aria-label="Mockups de CampusSwap (5)">
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/campusswap-chat.webp" width="540" height="1200" loading="lazy" alt="Mockup del chat entre comprador y vendedora sobre una calculadora, con el botón Propose Meeting Point"></button><figcaption><b class="kind">Mockup.</b> Vista 09. La conversación nace de un artículo y el teléfono nunca se comparte.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/campusswap-meeting.webp" width="540" height="1200" loading="lazy" alt="Mockup del mapa del campus con un punto de encuentro sugerido, tiempos a pie y franjas libres"></button><figcaption><b class="kind">Mockup.</b> Vista 10. Punto sugerido, minutos a pie de cada persona y la hora libre que comparten.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/campusswap-alternatives.webp" width="540" height="1200" loading="lazy" alt="Mockup de la lista de otras zonas seguras cercanas con el tiempo a pie de cada persona"></button><figcaption><b class="kind">Mockup.</b> Vista 10. Otras zonas seguras, con el trayecto de cada persona.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/campusswap-pending.webp" width="540" height="1200" loading="lazy" alt="Mockup del chat con una propuesta de punto de encuentro esperando confirmación"></button><figcaption><b class="kind">Mockup.</b> Vista 09. La propuesta queda en el hilo mientras espera respuesta.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/campusswap-confirmed.webp" width="540" height="1200" loading="lazy" alt="Mockup del chat con el encuentro confirmado por ambas partes"></button><figcaption><b class="kind">Mockup.</b> Vista 09. Cuando ambas partes confirman, el encuentro queda fijado en la conversación.</figcaption></figure>
-          </div>
-          <div class="gallery-bar"><button type="button" class="gallery-prev">Anterior</button><button type="button" class="gallery-next">Siguiente</button><span class="gallery-count" aria-live="polite">1 de 5</span><span class="gallery-note">Mockups de <code>docs/mockups</code>, no capturas de la app compilada.</span></div>
-        </div>
-        <div class="case-body">
-          <div class="decisions">
-            <h3 id="campusswap-dec">Decisiones</h3>
-            <details open><summary>Ordenar por la caminata más larga, no por la suma</summary><p>Un punto a 2 y 12 minutos suma lo mismo que uno a 7 y 7, pero no es justo. El ranking minimiza primero el trayecto más largo, después el total, y en empate prefiere zonas vigiladas.</p></details>
-            <details><summary>Cambiar de estrategia al oscurecer</summary><p>Entre las 18:00 y las 06:00 solo se sugieren zonas vigiladas por seguridad del campus. La estrategia se elige según la hora (patrón Strategy) y la pantalla explica por qué faltan las demás.</p></details>
-            <details><summary>Guardar el borrador sin escribir en cada tecla</summary><p>Lo que se escribe en cada chat se guarda en DataStore tras 400 ms sin teclear. Cada tecla cancela la escritura pendiente, así el disco no se toca en cada pulsación.</p></details>
-          </div>
-          <div class="code" data-code>
-            <div class="code-tabs" role="tablist" aria-label="Archivos de CampusSwap">
-              <button type="button" role="tab" id="cs-tab-1" aria-controls="cs-panel-1" aria-selected="true">Ranking</button>
-              <button type="button" role="tab" id="cs-tab-2" aria-controls="cs-panel-2" aria-selected="false" tabindex="-1">Borrador</button>
-            </div>
-            <div class="code-panel" role="tabpanel" id="cs-panel-1" aria-labelledby="cs-tab-1">
-              <div class="code-head"><span class="code-path">model/domain/MeetingPointRanking.kt <i>L26–42</i></span><a href="https://github.com/Moviles-G23-20262/Kotlin-App/blob/b1b32c72a24085fba952965efbab0ca09fb81eeb/app/src/main/java/com/campusswap/app/model/domain/MeetingPointRanking.kt#L26-L42" target="_blank" rel="noopener noreferrer">Ver en GitHub</a><button type="button" class="code-copy">Copiar</button></div>
-              <pre tabindex="0"><code data-snippet="campus-ranking">class NightSafetyStrategy : MeetingPointRankingStrategy {
-    override val mode = RankingMode.NIGHT_SAFETY
-
-    override fun rank(zones: List&lt;ZoneCandidate&gt;, me: GeoPoint?, other: GeoPoint?) =
-        rankByLongestWalk(zones.filter { it.isMonitored }, me, other)
-}
-
-private fun rankByLongestWalk(zones: List&lt;ZoneCandidate&gt;, me: GeoPoint?, other: GeoPoint?): List&lt;RankedZone&gt; =
-    zones
-        .map { zone -&gt;
-            RankedZone(
-                zone = zone,
-                walkMinutesMe = me?.let { WalkingTime.minutes(it, zone.location) },
-                walkMinutesOther = other?.let { WalkingTime.minutes(it, zone.location) },
-            )
-        }
-        .sortedWith(compareBy({ it.longestWalk }, { it.totalWalk }, { !it.zone.isMonitored }, { it.zone.id }))</code></pre>
-            </div>
-            <div class="code-panel" role="tabpanel" id="cs-panel-2" aria-labelledby="cs-tab-2" hidden>
-              <div class="code-head"><span class="code-path">model/local/ChatDraftStore.kt <i>L35–42</i></span><a href="https://github.com/Moviles-G23-20262/Kotlin-App/blob/b1b32c72a24085fba952965efbab0ca09fb81eeb/app/src/main/java/com/campusswap/app/model/local/ChatDraftStore.kt#L35-L42" target="_blank" rel="noopener noreferrer">Ver en GitHub</a><button type="button" class="code-copy">Copiar</button></div>
-              <pre tabindex="0"><code data-snippet="campus-draft">    override fun save(owner: String, chat: String, text: String) {
-        val key = key(owner, chat)
-        writes[key.name]?.cancel()
-        writes[key.name] = scope.launch {
-            delay(WRITE_DELAY_MS)
-            context.chatDrafts.edit { if (text.isBlank()) it.remove(key) else it[key] = text }
-        }
-    }</code></pre>
-            </div>
-          </div>
+      <article class="proyecto " id="museo">
+        <div class="visual"><img src="assets/cs-museum.webp" alt="Plano del museo con las salas de Matemática Estructural" width="1600" height="1000" loading=lazy decoding="async"></div>
+        <div class="texto">
+          <h3>CS Museum</h3>
+          <p>Armé un museo con los temas de nueve cursos de matemáticas y computación. Son 269 salas, cada una con una animación corta y una ficha que cuenta de dónde salió la idea. Algunas se pueden tocar: por ejemplo, hay una donde le pones muros a A* y ves qué camino encuentra.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Python, Manim y JavaScript</dd></dl>
+          <p class="enlaces"><a href="https://carlixgonzam.github.io/cs-museum/" target="_blank" rel="noopener">Visitar el museo</a> <a href="https://github.com/Carlixgonzam/cs-museum" target="_blank" rel="noopener">Código de CS Museum</a></p>
+          
         </div>
       </article>
-
-      <article class="case wrap" id="wikirace" aria-labelledby="wikirace-title">
-        <h2 id="wikirace-title" class="case-title">WikiRace</h2>
-        <p class="case-dek">En el curso de concurrencia, cada grupo programa un rastreador que compite por encontrar un camino de enlaces entre dos artículos de Wikipedia. La plataforma que arbitra la carrera es del curso. Yo escribí el jugador.</p>
-        <dl class="props">
-          <div><dt>Mi parte</dt><dd><code>player/lib/player/search.ex</code></dd></div>
-          <div><dt>Del curso</dt><dd>La plataforma de carreras y su interfaz</dd></div>
-          <div><dt>Herramientas</dt><dd>Elixir, GenServer, ETS</dd></div>
-          <div><dt>Código</dt><dd><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener noreferrer">paralelism-project, rama fase5</a></dd></div>
-        </dl>
-        <div class="gallery" data-gallery>
-          <div class="gallery-track" tabindex="0" role="region" aria-label="Imágenes de WikiRace (3)">
-            <figure class="shot shot-paper"><button class="shot-open" type="button"><img src="assets/wikirace-player.svg" width="960" height="600" loading="lazy" alt="Diagrama: un coordinador reparte caminos a dieciséis trabajadores, un lector trae los vecinos del objetivo y el estado se publica en una tabla ETS"></button><figcaption><b class="kind">Diagrama.</b> Cómo se organiza mi jugador. Lo dibujé para esta página a partir de <code>search.ex</code>.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/wikirace.webp" width="1200" height="833" loading="lazy" alt="Plataforma del curso durante una carrera entre dos grupos, con reloj y artículos de inicio y destino"></button><figcaption><b class="kind">Captura de la plataforma del curso.</b> Una carrera en curso (<code>docs/screenshots</code>). No es de mi autoría.</figcaption></figure>
-            <figure class="shot"><button class="shot-open" type="button"><img src="assets/wikirace-standings.webp" width="1200" height="750" loading="lazy" alt="Tabla de posiciones de la plataforma de carreras del curso"></button><figcaption><b class="kind">Captura de la plataforma del curso.</b> La tabla de posiciones. No es de mi autoría.</figcaption></figure>
-          </div>
-          <div class="gallery-bar"><button type="button" class="gallery-prev">Anterior</button><button type="button" class="gallery-next">Siguiente</button><span class="gallery-count" aria-live="polite">1 de 3</span></div>
-        </div>
-        <div class="case-body">
-          <div class="decisions">
-            <h3 id="wikirace-dec">Decisiones</h3>
-            <details open><summary>Trabajadores que piden, no bloques asignados</summary><p>Dieciséis procesos piden un camino cuando quedan libres. Una página lenta ocupa a uno solo y los demás siguen avanzando.</p></details>
-            <details><summary>Primero lo que se parece al destino</summary><p>Un proceso aparte lee los vecinos del artículo objetivo. Hasta profundidad 2, los enlaces que llevan a ellos pasan a una cola prioritaria.</p></details>
-            <details><summary>Un trabajador caído no pierde trabajo</summary><p>El coordinador atrapa las salidas: crea un reemplazo y devuelve a la cola el camino que el caído tenía en las manos.</p></details>
-          </div>
-          <div class="code" data-code>
-            <div class="code-head"><span class="code-path">player/lib/player/search.ex <i>L123–142</i></span><a href="https://github.com/Carlixgonzam/paralelism-project/blob/4ca9dcda944646bff81988a750ffee45ae609e03/player/lib/player/search.ex#L123-L142" target="_blank" rel="noopener noreferrer">Ver en GitHub</a><button type="button" class="code-copy">Copiar</button></div>
-            <pre tabindex="0"><code data-snippet="wikirace-exit">  def handle_info({:EXIT, pid, _razon}, estado) do
-    yo = self()
-    spawn_link(fn -&gt; trabajar(yo, estado.carrera) end)
-    estado = %{estado | libres: List.delete(estado.libres, pid)}
-
-    case Map.fetch(estado.ocupados, pid) do
-      {:ok, camino} -&gt;
-        {:noreply,
-         repartir(%{
-           estado
-           | actual: [camino | estado.actual],
-             pendientes: estado.pendientes + 1,
-             ocupados: Map.delete(estado.ocupados, pid)
-         })}
-
-      :error -&gt;
-        {:noreply, estado}
-    end
-  end
-</code></pre>
-          </div>
+      <article class="proyecto " id="automata">
+        <div class="visual"><img src="assets/rascal-automata.webp" alt="La extensión con un autómata no determinista a la izquierda y su ejecución sobre la cadena 1101 a la derecha" width="1400" height="813" loading=lazy decoding="async"></div>
+        <div class="texto">
+          <h3>Rascal Automata</h3>
+          <p>Es una extensión de VS Code para escribir autómatas, expresiones regulares, gramáticas y máquinas de Turing. Va marcando los errores mientras escribes y te deja ver la ejecución paso a paso. La hice pensando en reemplazar GOLD en un curso de lenguajes.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal y JavaScript</dd></dl>
+          <p class="enlaces"><a href="https://marketplace.visualstudio.com/items?itemName=carlixgonzam.automata" target="_blank" rel="noopener">Instalar en VS Code</a> <a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener">Código de Automata</a></p>
+          
         </div>
       </article>
-
-      <article class="case wrap" id="archguard" aria-labelledby="archguard-title">
-        <h2 id="archguard-title" class="case-title">ArchGuard-M3</h2>
-        <p class="case-dek">La arquitectura prevista se escribe en un lenguaje pequeño. ArchGuard extrae las dependencias reales del código Java con el modelo M3 de Rascal, incluidas las llamadas de Spring como <code>@FeignClient</code> o <code>RestTemplate</code>, y muestra dónde se separan.</p>
-        <dl class="props">
-          <div><dt>Mi parte</dt><dd>Todo el proyecto</dd></div>
-          <div><dt>Salidas</dt><dd>Grafos de Graphviz y un reporte en LaTeX</dd></div>
-          <div><dt>Herramientas</dt><dd>Rascal, M3, Graphviz</dd></div>
-          <div><dt>Código</dt><dd><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener noreferrer">Carlixgonzam/ArchGuard-M3</a></dd></div>
-        </dl>
-        <div class="gallery" data-gallery>
-          <div class="gallery-track" tabindex="0" role="region" aria-label="Salidas de ArchGuard-M3 (2)">
-            <figure class="shot shot-white"><button class="shot-open" type="button"><img src="assets/archguard-graph.webp" width="688" height="363" loading="lazy" alt="Grafo de dependencias: orders hacia inventory y payments permitidas, payments hacia database faltante"></button><figcaption><b class="kind">Salida generada.</b> Grafo completo del ejemplo: verde permitido, rojo prohibido, gris punteado faltante.</figcaption></figure>
-            <figure class="shot shot-white"><button class="shot-open" type="button"><img src="assets/archguard-violations.webp" width="1100" height="784" loading="lazy" alt="Grafo que muestra solo las dependencias que violan la arquitectura"></button><figcaption><b class="kind">Salida generada.</b> Solo las violaciones, para revisar sin ruido.</figcaption></figure>
-          </div>
-          <div class="gallery-bar"><button type="button" class="gallery-prev">Anterior</button><button type="button" class="gallery-next">Siguiente</button><span class="gallery-count" aria-live="polite">1 de 2</span><span class="gallery-note">Archivos de <code>examples/</code> en el repositorio.</span></div>
-        </div>
-        <div class="case-body">
-          <div class="decisions">
-            <h3 id="archguard-dec">Decisiones</h3>
-            <details open><summary>La validación es álgebra de relaciones</summary><p>Lo prohibido es la intersección entre lo que el código usa y lo vetado; lo faltante, la diferencia entre lo esperado y lo real; los ciclos salen de la clausura transitiva.</p></details>
-            <details><summary>No todo desvío pesa igual</summary><p>Una dependencia prohibida es crítica (10 puntos), una no permitida es advertencia (5) y una faltante es informativa (1). La suma es la deuda técnica del sistema.</p></details>
-          </div>
-          <div class="code" data-code>
-            <div class="code-tabs" role="tablist" aria-label="Archivos de ArchGuard-M3">
-              <button type="button" role="tab" id="ag-tab-1" aria-controls="ag-panel-1" aria-selected="true">Contrato</button>
-              <button type="button" role="tab" id="ag-tab-2" aria-controls="ag-panel-2" aria-selected="false" tabindex="-1">Validador</button>
-            </div>
-            <div class="code-panel" role="tabpanel" id="ag-panel-1" aria-labelledby="ag-tab-1">
-              <div class="code-head"><span class="code-path">examples/sample.arch <i>L1–5</i></span><a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/examples/sample.arch#L1-L5" target="_blank" rel="noopener noreferrer">Ver en GitHub</a><button type="button" class="code-copy">Copiar</button></div>
-              <pre tabindex="0"><code data-snippet="archguard-dsl">service "Orders" permits {"Payments", "Inventory"}
-service "Orders" forbids {"Analytics"}
-service "Payments" dependsOn {"Database"}
-service "Inventory" permits {"Database"}
-service "Payments" forbids {"Orders"}</code></pre>
-            </div>
-            <div class="code-panel" role="tabpanel" id="ag-panel-2" aria-labelledby="ag-tab-2" hidden>
-              <div class="code-head"><span class="code-path">src/check/DriftValidator.rsc <i>L41–50</i></span><a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/src/check/DriftValidator.rsc#L41-L50" target="_blank" rel="noopener noreferrer">Ver en GitHub</a><button type="button" class="code-copy">Copiar</button></div>
-              <pre tabindex="0"><code data-snippet="archguard-forbids">list[tuple[Violation, Severity]] checkForbids(Architecture arch, DependencyGraph actual) {
-  list[tuple[Violation, Severity]] results = [];
-  for (forbids(str name, list[str] forbidden) &lt;- arch.decls) {
-    set[str] actualNorm = {normalize(t) | t &lt;- actual[normalize(name)]};
-    set[str] forbiddenNorm = {normalize(f) | f &lt;- forbidden};
-    set[str] delta = actualNorm &amp; forbiddenNorm;
-    results += [&lt;forbiddenDependency(name, f), critical()&gt; | f &lt;- forbidden, normalize(f) in delta];
+      <article class="proyecto " id="swimming">
+        <div class="visual"><pre tabindex="0" aria-label="Ejemplo de una sesión escrita en SwimmingDSL"><code>session week1_tuesday {
+  warmup {
+    swim 400 m freestyle easy pace 120
+    2 x drill catchup 50 m easy rest 15 s
   }
-  return results;
-}</code></pre>
-            </div>
-          </div>
+  main {
+    8 x swim 100 m freestyle hard pace 75 rest 15 s
+    4 x swim 200 m backstroke moderate pace 110 rest 30 s
+    3 x kick 50 m hard with fins rest 20 s
+  }
+  cooldown {
+    swim 300 m easy pace 140
+  }
+}</code></pre></div>
+        <div class="texto">
+          <h3>SwimmingDSL</h3>
+          <p>Como nado, hice un lenguaje para escribir entrenamientos. Rascal analiza cada sesión, y hay una aplicación de escritorio que arma planes de varias semanas con ayuda de tres agentes de IA. Es el caso de estudio de la ponencia que presenté en el CCC 2026.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal, Kotlin y Gemini</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener">Código de SwimmingDSL</a> <a href="#investigacion">La ponencia</a></p>
+          
         </div>
       </article>
-    </div>
-
-    <section class="more wrap" id="mas" aria-labelledby="mas-title">
-      <h2 id="mas-title" class="section-title">Más proyectos</h2>
-      <div class="notes">
-        <article class="note" aria-labelledby="automata-title">
-          <h3 id="automata-title">Rascal Automata</h3>
-          <p>Autómatas, expresiones regulares, gramáticas y máquinas de Turing en archivos <code>.auto</code>, como extensión de VS Code. Los errores se marcan mientras se escribe y una ventana muestra la ejecución paso a paso. Está pensada para reemplazar GOLD en un curso de lenguajes.</p>
-          <div class="code">
-            <div class="code-head"><span class="code-path">examples/course.auto <i>L1–8</i></span><a href="https://github.com/Carlixgonzam/rascal-automata/blob/586114fa818ab846cd885da0f18d2722edaf759c/examples/course.auto#L1-L8" target="_blank" rel="noopener noreferrer">Ver en GitHub</a></div>
-            <pre tabindex="0"><code data-snippet="automata-has01">dfa Has01
-  start a
-  final b
-  a -1-&gt; a
-  a -0-&gt; c
-  c -0-&gt; c
-  c -1-&gt; b
-  b -0,1-&gt; b</code></pre>
-          </div>
-        </article>
-        <article class="note" aria-labelledby="terrascan-title">
-          <h3 id="terrascan-title">TerraScan</h3>
-          <p>Lee configuraciones de Terraform y señala puertos sensibles abiertos a <code>0.0.0.0/0</code>, buckets S3 sin cifrado y políticas IAM con comodines. Este archivo de ejemplo es un caso que reporta: SSH abierto a cualquier dirección.</p>
-          <div class="code">
-            <div class="code-head"><span class="code-path">examples/open_ports.tf <i>L1–8</i></span><a href="https://github.com/Carlixgonzam/TerraScan/blob/732960cf64a8c47bf4dd1df6c997ab10284eeb63/examples/open_ports.tf#L1-L8" target="_blank" rel="noopener noreferrer">Ver en GitHub</a></div>
-            <pre tabindex="0"><code data-snippet="terrascan-ports">resource "aws_security_group" "bastion" {
+      <article class="proyecto " id="colivri">
+        <div class="visual"><img src="assets/colivri-vr.webp" alt="Dos robots Pepper en el laboratorio virtual; uno sostiene una tableta que pide ingresar la clave" width="1280" height="720" loading=lazy decoding="async"></div>
+        <div class="texto">
+          <h3>Gemelo digital de COLIVRI</h3>
+          <p>Es un juego en realidad virtual dentro de una copia del laboratorio COLIVRI. Hay que encontrar las pistas escondidas y sacar una clave de tres dígitos. Los diez mejores tiempos quedan en una tabla.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Desarrollo principal, como asistente del laboratorio</dd><dt>Hecho con</dt><dd>Unity, C# y Meta Quest</dd></dl>
+          <p class="enlaces"><a href="https://youtu.be/Q7htB_qRoV8" target="_blank" rel="noopener">Ver el video</a> <a href="https://github.com/imagine-uniandes/ColivriDigitalTwin_VR" target="_blank" rel="noopener">Código del gemelo digital</a></p>
+          
+        </div>
+      </article>
+      <article class="proyecto " id="campusswap">
+        <div class="visual"><div class="telefonos"><img src="assets/campusswap-chat.webp" alt="Diseño del chat entre comprador y vendedora" width="540" height="1200" loading=lazy decoding="async"><img src="assets/campusswap-meeting.webp" alt="Diseño del mapa con un punto de encuentro sugerido" width="540" height="1200" loading=lazy decoding="async"><img src="assets/campusswap-confirmed.webp" alt="Diseño del chat con el encuentro confirmado" width="540" height="1200" loading=lazy decoding="async"></div></div>
+        <div class="texto">
+          <h3>CampusSwap</h3>
+          <p>Es una app para que estudiantes compren y vendan cosas entre ellos. La hicimos en equipo para el curso de Móviles, y a mí me tocó el chat y la parte donde dos personas cuadran dónde y a qué hora verse en el campus.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Chat y puntos de encuentro</dd><dt>Hecho con</dt><dd>Kotlin, Jetpack Compose y Room</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener">Código de CampusSwap</a></p>
+          <details><summary>Decisiones técnicas</summary><dl><dt>Cómo se elige el punto de encuentro</dt><dd>Si una persona camina 2 minutos y la otra 12, suma lo mismo que 7 y 7, pero no es justo. Por eso ordeno por la caminata más larga. <a href="https://github.com/Moviles-G23-20262/Kotlin-App/blob/b1b32c72a24085fba952965efbab0ca09fb81eeb/app/src/main/java/com/campusswap/app/model/domain/MeetingPointRanking.kt#L26-L42" target="_blank" rel="noopener">Ver el ranking</a></dd><dt>Qué cambia de noche</dt><dd>De 6 p. m. a 6 a. m. solo aparecen zonas vigiladas, y la app explica por qué no salen las otras.</dd><dt>Cuándo se guarda el borrador</dt><dd>Cuando pasan 400 ms sin escribir, para no guardar en cada tecla.</dd></dl></details>
+        </div>
+      </article>
+      <article class="proyecto " id="wikirace">
+        <div class="visual"><img src="assets/wikirace-player.svg" alt="Un coordinador reparte caminos a dieciséis trabajadores, un lector trae los vecinos del objetivo y el estado se publica en una tabla ETS" width="960" height="600" loading=lazy decoding="async"></div>
+        <div class="texto">
+          <h3>WikiRace</h3>
+          <p>En el curso de concurrencia hicimos carreras: dos programas buscan cómo llegar de un artículo de Wikipedia a otro siguiendo enlaces, y gana puntos extra el primero que lo logra. La plataforma es del curso y yo escribí el jugador.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>El jugador</dd><dt>Hecho con</dt><dd>Elixir, GenServer y ETS</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener">Código del jugador</a></p>
+          <details><summary>Decisiones técnicas</summary><dl><dt>Cómo se reparte el trabajo</dt><dd>Hay dieciséis procesos y cada uno pide un camino cuando se desocupa. Si una página está lenta, solo frena a uno.</dd><dt>Qué se explora primero</dt><dd>Los enlaces que llevan a vecinos del artículo de llegada, que van en una cola aparte.</dd><dt>Qué pasa si un proceso se cae</dt><dd>El coordinador crea otro y vuelve a poner en la cola el camino que tenía. <a href="https://github.com/Carlixgonzam/paralelism-project/blob/4ca9dcda944646bff81988a750ffee45ae609e03/player/lib/player/search.ex#L123-L142" target="_blank" rel="noopener">Ver la recuperación</a></dd></dl></details>
+        </div>
+      </article>
+      <article class="proyecto " id="archguard">
+        <div class="visual"><img src="assets/archguard-graph.webp" alt="Grafo de dependencias entre servicios: permitidas en verde, prohibidas en rojo y faltantes en gris punteado" width="688" height="363" loading=lazy decoding="async"></div>
+        <div class="texto">
+          <h3>ArchGuard-M3</h3>
+          <p>Sirve para revisar si un sistema de microservicios en Java sigue la arquitectura que se planeó. Escribes las reglas en un lenguaje pequeño, ArchGuard saca las dependencias del código y te dice cuáles no cuadran.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal, M3 y Graphviz</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener">Código de ArchGuard-M3</a></p>
+          <details><summary>Decisiones técnicas</summary><dl><dt>Cómo encuentra los problemas</dt><dd>Con operaciones entre relaciones: intersección para lo prohibido, diferencia para lo que falta y clausura transitiva para los ciclos. <a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/src/check/DriftValidator.rsc#L41-L50" target="_blank" rel="noopener">Ver el validador</a></dd><dt>Cómo se calcula la deuda técnica</dt><dd>Una dependencia prohibida suma 10 puntos, una no permitida 5 y una que falta 1.</dd></dl></details>
+        </div>
+      </article>
+      <article class="proyecto " id="terrascan">
+        <div class="visual"><pre tabindex="0" aria-label="Configuración de Terraform con el puerto 22 abierto"><code>resource "aws_security_group" "bastion" {
   ingress {
-    from_port = 22
-    to_port = 22
-    protocol = "tcp"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-}</code></pre>
-          </div>
-        </article>
-      </div>
-
-      <div class="archive" id="archivo">
-        <h3 class="archive-title">Otros repositorios</h3>
-        <div class="archive-controls"><label for="archive-search">Buscar por nombre, tema o lenguaje</label><input id="archive-search" type="search" autocomplete="off"><span id="archive-count" role="status"></span></div>
-        <div class="archive-list">
-          <a href="https://github.com/Carlixgonzam/seashell" target="_blank" rel="noopener noreferrer"><strong>Seashell</strong><span>Atlas visual y bitácora de SCuLPTER y del semestre</span><em>JavaScript</em></a>
-          <a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener noreferrer"><strong>Laboratorio de algoritmos cuánticos</strong><span>Derivaciones y problemas, de Deutsch-Jozsa a Shor</span><em>Python, Qiskit</em></a>
-          <a href="https://github.com/Carlixgonzam/Crucible" target="_blank" rel="noopener noreferrer"><strong>Crucible</strong><span>Algoritmos de CLRS con invariantes verificadas en vivo</span><em>Kotlin, Compose</em></a>
-          <a href="https://github.com/Carlixgonzam/distribution-project-" target="_blank" rel="noopener noreferrer"><strong>Documento distribuido</strong><span>Edición compartida con un CRDT y entrega causal</span><em>Elixir</em></a>
-          <a href="https://github.com/Carlixgonzam/northstar" target="_blank" rel="noopener noreferrer"><strong>Northstar</strong><span>Prototipo de sistema de apoyo a decisiones personales</span><em>Python</em></a>
-          <a href="https://github.com/Carlixgonzam/orquestador-personal" target="_blank" rel="noopener noreferrer"><strong>Orquestador personal</strong><span>Tareas académicas según métricas de entrenamiento</span><em>Python</em></a>
-          <a href="https://github.com/Carlixgonzam/AthenOS" target="_blank" rel="noopener noreferrer"><strong>AthenOS</strong><span>Planeación integrada para atletas universitarios</span><em>TypeScript</em></a>
-          <a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener noreferrer"><strong>SwimmingDSL</strong><span>Lenguaje para planear entrenamientos de natación</span><em>Kotlin</em></a>
-          <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener noreferrer"><strong>Programming Languages Notes</strong><span>Apuntes abiertos sobre lenguajes y semántica</span><em>TeX</em></a>
-          <a href="https://github.com/Carlixgonzam/manim-clases" target="_blank" rel="noopener noreferrer"><strong>Manim Clases</strong><span>Lecciones animadas de matemáticas e informática</span><em>Python, Manim</em></a>
+}</code></pre></div>
+        <div class="texto">
+          <h3>TerraScan</h3>
+          <p>Revisa archivos de Terraform y avisa si hay puertos abiertos a todo el mundo, buckets S3 sin cifrar o permisos IAM con comodines. El ejemplo de arriba deja SSH abierto a todo internet, que es justo lo que reporta.</p>
+          <dl class="ficha"><dt>Mi parte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal y Kotlin</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener">Código de TerraScan</a></p>
+          
         </div>
-        <p class="archive-empty" id="archive-empty" hidden>Ningún repositorio coincide. Prueba con un lenguaje, como «Elixir», o borra la búsqueda.</p>
-        <p class="archive-all">La lista completa está en <a href="https://github.com/Carlixgonzam?tab=repositories" target="_blank" rel="noopener noreferrer">mi perfil de GitHub</a>.</p>
+      </article>
       </div>
     </section>
 
-    <section class="contact wrap" id="contacto" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="section-title">Contacto</h2>
-      <p>Para proyectos, investigación o colaboraciones, escríbeme a <a href="mailto:carlagonzalez024@outlook.com">carlagonzalez024@outlook.com</a>. También estoy en <a href="https://github.com/Carlixgonzam" target="_blank" rel="noopener noreferrer">GitHub</a> y <a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+    <section class="carriles" id="repositorios" aria-labelledby="t-repos">
+      <div class="cabeza">
+        <h2 id="t-repos">Todos mis repositorios</h2>
+        <div class="buscar">
+          <label for="filtro">Buscar por nombre, tema o lenguaje</label>
+          <input id="filtro" type="search" autocomplete="off">
+          <p id="cuenta" role="status">53 repositorios</p>
+        </div>
+      </div>
+      <section class="carril" aria-labelledby="carril-1">
+        <h3 id="carril-1"><span class="num" aria-hidden="true">1</span>Lenguajes y análisis de código</h3>
+        <ul>
+          <li><a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener">rascal-automata</a><p>Autómatas, gramáticas y máquinas de Turing en VS Code</p><span class="meta">Rascal, 2026</span></li>
+          <li><a href="https://github.com/FLAGlab/SCuLPTER" target="_blank" rel="noopener">SCuLPTER</a><p>Programar con bloques físicos, leídos por cámaras</p><span class="meta">Python, Scala, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener">ArchGuard-M3</a><p>Compara la arquitectura prevista con el código Java real</p><span class="meta">Rascal, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener">TerraScan</a><p>Encuentra fallos de seguridad en archivos de Terraform</p><span class="meta">Rascal, Kotlin, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener">swimmingdsl</a><p>Un lenguaje para escribir entrenamientos de natación</p><span class="meta">Rascal, Kotlin, 2025</span></li>
+          <li><a href="https://github.com/Carlixgonzam/PLE-Activity-P1" target="_blank" rel="noopener">PLE-Activity-P1</a><p>CosmosLog, un taller de gramáticas que preparé como monitora</p><span class="meta">Rascal, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/PLPage.github.io" target="_blank" rel="noopener">PLPage</a><p>Página sobre lenguajes de programación</p><span class="meta">HTML, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/MathAnalizer" target="_blank" rel="noopener">MathAnalizer</a><p>Gramática para integrales, límites y ecuaciones diferenciales</p><span class="meta">ANTLR, Python, 2025</span></li>
+        </ul>
+      </section>
+      <section class="carril" aria-labelledby="carril-2">
+        <h3 id="carril-2"><span class="num" aria-hidden="true">2</span>Sistemas concurrentes y distribuidos</h3>
+        <ul>
+          <li><a href="https://github.com/Carlixgonzam/distribution-project-" target="_blank" rel="noopener">distribution-project</a><p>Documento compartido entre varias Raspberry Pi, sin servidor central</p><span class="meta">Elixir, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/wikirace-electrochampeta" target="_blank" rel="noopener">wikirace-electrochampeta</a><p>El rastreador de mi grupo para las carreras en Wikipedia</p><span class="meta">Elixir, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/paralelism-project" target="_blank" rel="noopener">paralelism-project</a><p>La plataforma de carreras del curso, con nuestro jugador</p><span class="meta">Elixir, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Sprint-4-Microservicios" target="_blank" rel="noopener">Sprint-4-Microservicios</a><p>Microservicios para controlar costos en la nube, en equipo</p><span class="meta">Python, Node, Java, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Experimentos-Sprint-3" target="_blank" rel="noopener">Experimentos-Sprint-3</a><p>Experimentos de disponibilidad y seguridad, en equipo</p><span class="meta">Django, 2026</span></li>
+        </ul>
+      </section>
+      <section class="carril" aria-labelledby="carril-3">
+        <h3 id="carril-3"><span class="num" aria-hidden="true">3</span>Inteligencia artificial, visión y realidad virtual</h3>
+        <ul>
+          <li><a href="https://github.com/imagine-uniandes/ColivriDigitalTwin_VR" target="_blank" rel="noopener">ColivriDigitalTwin_VR</a><p>Juego de pistas dentro del laboratorio COLIVRI, en realidad virtual</p><span class="meta">Unity, C#, 2025</span></li>
+          <li><a href="https://github.com/Carlixgonzam/surface_recognition" target="_blank" rel="noopener">surface_recognition</a><p>El robot Pepper reconoce el piso y ajusta su velocidad</p><span class="meta">Python, 2025</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Detection-Of-Traffic-Nets" target="_blank" rel="noopener">Detection-Of-Traffic-Nets</a><p>Red neuronal para anticipar congestión en redes</p><span class="meta">Python, 2025</span></li>
+          <li><a href="https://github.com/Carlixgonzam/MachineLearning-Practice" target="_blank" rel="noopener">MachineLearning-Practice</a><p>Cuadernos de regresión y clasificación</p><span class="meta">Python, 2025</span></li>
+          <li><a href="https://github.com/Carlixgonzam/chatbot_inventario" target="_blank" rel="noopener">chatbot_inventario</a><p>Chatbot para consultar inventario y rutas de reparto</p><span class="meta">Python, Rasa, 2024</span></li>
+          <li><a href="https://github.com/Carlixgonzam/AnalisisImagenesHongos" target="_blank" rel="noopener">AnalisisImagenesHongos</a><p>Análisis de imágenes de hongos, apenas comenzado</p><span class="meta">2026</span></li>
+        </ul>
+      </section>
+      <section class="carril" aria-labelledby="carril-4">
+        <h3 id="carril-4"><span class="num" aria-hidden="true">4</span>Algoritmos y computación cuántica</h3>
+        <ul>
+          <li><a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener">quantum-algorithms-for-all</a><p>De Deutsch-Jozsa a Shor, con las cuentas completas</p><span class="meta">Qiskit, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Crucible" target="_blank" rel="noopener">Crucible</a><p>Algoritmos del CLRS que verifican sus invariantes en vivo</p><span class="meta">Kotlin, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/DinamicProgramming" target="_blank" rel="noopener">DinamicProgramming</a><p>Ejercicios de programación dinámica y funcional</p><span class="meta">Haskell, Python, 2025</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Practicas-en-C" target="_blank" rel="noopener">Practicas-en-C</a><p>Memoria, arreglos y el juego de la vida</p><span class="meta">C, 2025</span></li>
+        </ul>
+      </section>
+      <section class="carril" aria-labelledby="carril-5">
+        <h3 id="carril-5"><span class="num" aria-hidden="true">5</span>Aplicaciones</h3>
+        <ul>
+          <li><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener">CampusSwap</a><p>Compraventa entre estudiantes, en equipo</p><span class="meta">Kotlin, 2026</span></li>
+          <li><a href="https://github.com/PMC-Continuum/PMC-MVP-Version-Kotlin" target="_blank" rel="noopener">Continuum</a><p>Seguimiento diario para pacientes con enfermedades crónicas</p><span class="meta">Kotlin, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/orquestador-personal" target="_blank" rel="noopener">orquestador-personal</a><p>Decide qué estudiar cada día según mis datos de Garmin</p><span class="meta">Python, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/northstar" target="_blank" rel="noopener">northstar</a><p>Prototipo para pensar decisiones importantes con agentes de IA</p><span class="meta">Python, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/AthenOS" target="_blank" rel="noopener">AthenOS</a><p>Planeación de estudio y entrenamiento para atletas universitarios</p><span class="meta">TypeScript, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Pagina-Web" target="_blank" rel="noopener">Pagina-Web</a><p>Mi primer portafolio</p><span class="meta">HTML, CSS, 2024</span></li>
+        </ul>
+      </section>
+      <section class="carril" aria-labelledby="carril-6">
+        <h3 id="carril-6"><span class="num" aria-hidden="true">6</span>Apuntes y enseñanza</h3>
+        <ul>
+          <li><a href="https://github.com/Carlixgonzam/cs-museum" target="_blank" rel="noopener">cs-museum</a><p>Nueve cursos de matemáticas y computación como un museo</p><span class="meta">Python, Manim, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener">Programming-Languages-Notes</a><p>Siete temas, de autómatas a interpretación abstracta</p><span class="meta">LaTeX, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/Artificial-Intelligence-Notes" target="_blank" rel="noopener">Artificial-Intelligence-Notes</a><p>Apuntes de inteligencia artificial, semana a semana</p><span class="meta">LaTeX, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/manim-clases" target="_blank" rel="noopener">manim-clases</a><p>Clases animadas de teoría de números</p><span class="meta">Manim, 2026</span></li>
+          <li><a href="https://github.com/Carlixgonzam/notas-matematica-estructural" target="_blank" rel="noopener">notas-matematica-estructural</a><p>Apuntes y talleres de Matemática Estructural</p><span class="meta">LaTeX, 2026</span></li>
+        </ul>
+      </section>
+      <details class="clase" id="clase">
+        <summary>Talleres y ejercicios de clase (19)</summary>
+        <ul>
+          <li><a href="https://github.com/Carlixgonzam/Taller-1-IA" target="_blank" rel="noopener">Taller-1-IA</a><p>Búsqueda y heurísticas en una red de carreteras</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Taller-2-IA" target="_blank" rel="noopener">Taller-2-IA</a><p>Fútbol con agentes adversarios y poda alfa-beta</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Taller-3-IA" target="_blank" rel="noopener">Taller-3-IA</a><p>Lógica para la fase de grupos del Mundial 2026</p></li>
+          <li><a href="https://github.com/Carlixgonzam/parcial1web-cf.gonzalezm1" target="_blank" rel="noopener">parcial1web-cf.gonzalezm1</a><p>Parcial de desarrollo web: actores y películas</p></li>
+          <li><a href="https://github.com/Carlixgonzam/preparcialweb-cf.gonzalezm1" target="_blank" rel="noopener">preparcialweb-cf.gonzalezm1</a><p>Preparcial de desarrollo web</p></li>
+          <li><a href="https://github.com/Carlixgonzam/next-activity-web" target="_blank" rel="noopener">next-activity-web</a><p>Actividad de formularios y temporizador en Next.js</p></li>
+          <li><a href="https://github.com/Carlixgonzam/TallerDjango-Vistas" target="_blank" rel="noopener">TallerDjango-Vistas</a><p>Taller de vistas en Django</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Taller_Angular_cf.gonzalezm1" target="_blank" rel="noopener">Taller_Angular_cf.gonzalezm1</a><p>Aplicación de series en Angular</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Taller-2-Typescript" target="_blank" rel="noopener">Taller-2-Typescript</a><p>Segundo taller de TypeScript</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Taller-1-Typescript" target="_blank" rel="noopener">Taller-1-Typescript</a><p>Primer taller de TypeScript</p></li>
+          <li><a href="https://github.com/Carlixgonzam/ISIS2603_202520_6_parcial2" target="_blank" rel="noopener">ISIS2603_202520_6_parcial2</a><p>Parcial práctico de Angular</p></li>
+          <li><a href="https://github.com/Carlixgonzam/ParcialPractico2_S5_202510" target="_blank" rel="noopener">ParcialPractico2_S5_202510</a><p>Parcial práctico de práctica</p></li>
+          <li><a href="https://github.com/Carlixgonzam/ISIS2603_ParcialPractico2_Simulacro" target="_blank" rel="noopener">ISIS2603_ParcialPractico2_Simulacro</a><p>Simulacro de parcial práctico</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Talleres-DPOO--Carla-Gonzalez" target="_blank" rel="noopener">Talleres-DPOO--Carla-Gonzalez</a><p>Talleres de programación orientada a objetos</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Taller1_DPO_cf.gonzalezm1" target="_blank" rel="noopener">Taller1_DPO_cf.gonzalezm1</a><p>Gasolinera, primer taller de objetos</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Practicas_en_Java" target="_blank" rel="noopener">Practicas_en_Java</a><p>Prácticas de herencia en Java</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Elecciones-Proyecto" target="_blank" rel="noopener">Elecciones-Proyecto</a><p>Ejercicio de elecciones en Java</p></li>
+          <li><a href="https://github.com/Carlixgonzam/Ejercicioslym" target="_blank" rel="noopener">Ejercicioslym</a><p>Ejercicios de lenguajes y máquinas</p></li>
+          <li><a href="https://github.com/Carlixgonzam/ISIS1225-Laboratorio-3-cf.gonzalezm1" target="_blank" rel="noopener">ISIS1225-Laboratorio-3-cf.gonzalezm1</a><p>Laboratorio de estructuras de datos</p></li>
+        </ul>
+      </details>
+      <p class="aparte">También arreglé en <a href="https://github.com/tcgoetz/GarminDB/pull/322" target="_blank" rel="noopener">GarminDB</a>, que es de código abierto, un error al guardar las vueltas de cada actividad.</p>
+    </section>
+
+    <section class="bloque" id="investigacion" aria-labelledby="t-inv">
+      <h2 id="t-inv">Investigación</h2>
+      <article class="paper">
+        <h3 lang="en">Building Multi-platform Applications Using Rascal</h3>
+        <p class="autores">Carla Fernanda González Mina y Nicolás Cardozo. Congreso Colombiano de Computación (CCC 2026). Ponencia presentada en agosto de 2026.</p>
+        <p>En este trabajo presentamos SYNTRA, una arquitectura por capas para hacer aplicaciones multiplataforma a partir de lenguajes de dominio específico. La implementamos en Rascal, usamos TypePal para los tipos y tomamos <a href="#swimming">SwimmingDSL</a> como caso de estudio.</p>
+      </article>
+      <div class="dos">
+        <div>
+          <h3>Otros estudios y proyectos</h3>
+          <ul class="estudios">
+            <li><h4>Chatbots con IA contra el desperdicio de alimentos</h4><p>Estudiamos cómo un chatbot puede ayudar a repartir donaciones de comida. La propuesta se llama RECO Donation Manager. Noviembre de 2024 a enero de 2025.</p></li>
+            <li><h4>Calidad del aire en aulas</h4><p>En 2023 medí CO₂, partículas, temperatura y humedad en los salones de mi colegio, la I. E. Suazapawa de Nobsa, y analicé los datos en RStudio. Ganó el premio al mejor proyecto de investigación.</p></li>
+            <li><h4>Exploramar</h4><p>Una experiencia de realidad virtual para conocer especies marinas. La hicimos en Unity entre cinco personas, de enero a junio de 2024.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Apuntes abiertos</h3>
+          <p>Voy subiendo mis apuntes por si le sirven a alguien más. Estos son los de lenguajes de programación, en PDF:</p>
+          <ol class="temas"><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/01-formal-languages-and-automata/main.pdf" target="_blank" rel="noopener">Lenguajes formales y autómatas</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/02-lexing-parsing-and-semantic-analysis/main.pdf" target="_blank" rel="noopener">Análisis léxico, sintáctico y semántico</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/03-type-systems/main.pdf" target="_blank" rel="noopener">Sistemas de tipos</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/04-semantics/main.pdf" target="_blank" rel="noopener">Semántica</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/05-runtime-systems/main.pdf" target="_blank" rel="noopener">Sistemas de ejecución</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/06-dsl-design/main.pdf" target="_blank" rel="noopener">Diseño de lenguajes de dominio específico</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/07-abstract-interpretation/main.pdf" target="_blank" rel="noopener">Interpretación abstracta</a></li></ol>
+          <p>También tengo apuntes de <a href="https://github.com/Carlixgonzam/Artificial-Intelligence-Notes/blob/main/main.pdf" target="_blank" rel="noopener">inteligencia artificial</a>, una <a href="https://github.com/Carlixgonzam/manim-clases/blob/main/mathematics/number-theory/guide/number_theory_guide.pdf" target="_blank" rel="noopener">guía de teoría de números</a> y un <a href="https://github.com/Carlixgonzam/quantum-algorithms-for-all" target="_blank" rel="noopener">laboratorio de algoritmos cuánticos</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="experiencia" aria-labelledby="t-exp">
+      <h2 id="t-exp">Experiencia</h2>
+      <ol class="linea">
+        <li><span class="fecha">Enero de 2026 a hoy</span><div><h3>Monitora de Programming Language Essentials</h3><p class="lugar">Universidad de los Andes</p><p>Resuelvo dudas de gramáticas, autómatas y semántica operacional, ayudo con los proyectos del curso (lexers, parsers, intérpretes) y apoyo la calificación.</p></div></li>
+        <li><span class="fecha">Enero de 2024 a hoy</span><div><h3>Nadadora de la selección</h3><p class="lugar">Universidad de los Andes</p></div></li>
+        <li><span class="fecha">Julio a diciembre de 2026</span><div><h3>Monitora de Ingeniería de Negocios Digitales y Arquitectura Empresarial</h3><p class="lugar">Universidad de los Andes</p><p>Ayudo a los equipos a modelar sus negocios digitales con ArchiMate y BPMN, y apoyo la calificación de talleres y entregas.</p></div></li>
+        <li><span class="fecha">Marzo a diciembre de 2025</span><div><h3>Asistente de investigación en realidad virtual y robótica</h3><p class="lugar">Laboratorio COLIVRI, Universidad de los Andes</p><p>Trabajé en aplicaciones de realidad virtual y en algunos experimentos de robótica y visión por computador. También guiaba las visitas al laboratorio.</p></div></li>
+        <li><span class="fecha">Febrero a junio de 2025</span><div><h3>Desarrolladora del subsistema de dron</h3><p class="lugar">Robocol</p><p>Trabajé en MATLAB y Simulink con algoritmos para que el dron se ubicara usando su cámara y pudiera buscar solo en un plano con obstáculos.</p></div></li>
+        <li><span class="fecha">Agosto de 2024 a junio de 2025</span><div><h3>Monitora de Introducción a la Programación y Programación para Administración</h3><p class="lugar">Universidad de los Andes</p><p>Daba tutorías, revisaba código y ayudaba a preparar ejercicios para estudiantes de distintas carreras.</p></div></li>
+        <li><span class="fecha">Enero de 2024 a marzo de 2025</span><div><h3>Desarrolladora web y miembro del comité ejecutivo</h3><p class="lugar">Robocol, subsistema de sensórica</p><p>Ayudé a hacer la página oficial de Robocol y participé en las decisiones sobre actividades y presupuesto.</p></div></li>
+        <li><span class="fecha">Enero de 2024 a marzo de 2025</span><div><h3>Miembro de WIE Uniandes</h3><p class="lugar">Women in Engineering</p></div></li>
+      </ol>
+    </section>
+
+    <section class="bloque" id="cursos" aria-labelledby="t-cursos">
+      <h2 id="t-cursos">Cursos y reconocimientos</h2>
+      <div class="dos">
+        <div>
+          <h3>Certificaciones</h3>
+          <ul class="tabla">
+          <li><span class="curso">Fundamentals of Quantum Algorithms</span><span class="de">IBM Quantum</span><span class="cuando">2026</span></li>
+          <li><span class="curso">Supervised Machine Learning: Regression and Classification</span><span class="de">DeepLearning.AI y Stanford</span><span class="cuando">2025</span></li>
+          <li><span class="curso">Web Development with Python</span><span class="de">IBM</span><span class="cuando">diciembre de 2024</span></li>
+          <li><span class="curso">Explore Emerging Technologies</span><span class="de">IBM</span><span class="cuando">octubre de 2024</span></li>
+          <li><span class="curso">Data Fundamentals</span><span class="de">IBM</span><span class="cuando">julio de 2024</span></li>
+          <li><span class="curso">Crash Course on Python</span><span class="de">Google</span><span class="cuando">julio de 2024</span></li>
+          <li><span class="curso">Artificial Intelligence Fundamentals</span><span class="de">IBM</span><span class="cuando">junio de 2024</span></li>
+          <li><span class="curso">Introducción al lenguaje SQL</span><span class="de"></span><span class="cuando"></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Materias de la carrera con código público</h3>
+          <ul class="tabla">
+          <li><span class="curso">Lenguajes de programación</span><span class="de"><a href="#automata">Rascal Automata</a> y <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener">apuntes</a></span></li>
+          <li><span class="curso">Concurrencia, paralelismo y distribución</span><span class="de"><a href="#wikirace">WikiRace</a> y <a href="https://github.com/Carlixgonzam/distribution-project-" target="_blank" rel="noopener">documento distribuido</a></span></li>
+          <li><span class="curso">Inteligencia artificial</span><span class="de"><a href="https://github.com/Carlixgonzam/Artificial-Intelligence-Notes" target="_blank" rel="noopener">Apuntes</a> y tres talleres</span></li>
+          <li><span class="curso">Aplicaciones móviles</span><span class="de"><a href="#campusswap">CampusSwap</a></span></li>
+          <li><span class="curso">Arquitectura de software</span><span class="de"><a href="https://github.com/Carlixgonzam/Sprint-4-Microservicios" target="_blank" rel="noopener">Microservicios</a> y <a href="https://github.com/Carlixgonzam/Experimentos-Sprint-3" target="_blank" rel="noopener">experimentos</a></span></li>
+          <li><span class="curso">Matemática estructural</span><span class="de"><a href="https://github.com/Carlixgonzam/notas-matematica-estructural" target="_blank" rel="noopener">Apuntes y talleres</a></span></li>
+          <li><span class="curso">Desarrollo web</span><span class="de">Talleres en Next.js, Angular y Django</span></li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="sub">Reconocimientos</h3>
+      <ul class="premios">
+          <li><span class="fecha">2024</span><div><h4>Primer puesto en Bogotá, Rally Latinoamericano de Innovación</h4><p>Mejor proyecto de impacto ambiental, con una propuesta para convertir semillas de aguacate en bioetanol.</p></div></li>
+          <li><span class="fecha">2023</span><div><h4>Segundo puesto, NASA Space Challenge en Sogamoso</h4><p>Modelo 3D del Nevado del Ruiz a partir de imágenes de radar.</p></div></li>
+          <li><span class="fecha">2023</span><div><h4>Tercer puesto, Festival del Asteroide</h4><p>Plan de propulsión con radiación solar.</p></div></li>
+          <li><span class="fecha">2022</span><div><h4>Tercer puesto, NASA Space Challenge en Sogamoso</h4><p>Robot explorador para Venus, diseñado en Fusion 360.</p></div></li>
+          <li><span class="fecha">2022</span><div><h4>Primer puesto en Medio Ambiente, Cámara de Comercio de Duitama</h4><p>Robot acuático que recoge basura.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="bloque" id="intereses" aria-labelledby="t-int">
+      <h2 id="t-int">Intereses</h2>
+      <div class="regla" role="img" aria-label="Regla de inferencia: si de gamma se deducen gramáticas, tipos y la piscina, entonces de gamma se deducen lenguajes para la forma en que la gente se mueve, aprende y decide.">
+        <div class="premisas" aria-hidden="true"><span>Γ ⊢ gramáticas</span><span>Γ ⊢ tipos</span><span>Γ ⊢ la piscina</span></div>
+        <div class="conclusion" aria-hidden="true">Γ ⊢ lenguajes para la forma en que la gente se mueve, aprende y decide</div>
+      </div>
+      <ul class="intereses"><li><strong>Lenguajes</strong>compiladores, sistemas de tipos y lenguajes de dominio específico</li><li><strong>Teoría</strong>autómatas, lenguajes formales, álgebra y lógica</li><li><strong>Sistemas</strong>concurrencia y sistemas distribuidos</li><li><strong>Verificación</strong>métodos formales y semántica</li><li><strong>Computación cuántica</strong>modelos de cómputo y algoritmos</li><li><strong>Inteligencia artificial</strong>aprendizaje automático y agentes</li><li><strong>Visión</strong>visión por computador y realidad extendida</li><li><strong>Deporte</strong>rendimiento humano y datos de entrenamiento</li></ul>
+      <p class="fuera">El resto del tiempo estoy en la piscina. También me gusta caminar por la montaña y tocar guitarra. Hablo español e inglés, y un poco de francés.</p>
     </section>
   </main>
 
-  <footer class="site-footer wrap"><span>© 2026 Carla González</span><a href="#inicio">Volver arriba</a></footer>
-
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
-    <form method="dialog"><button class="lightbox-close" type="submit">Cerrar</button></form>
-    <img id="lightbox-image" alt="">
-    <p id="lightbox-caption"></p>
-  </dialog>
+  <footer class="contacto" id="contacto">
+    <h2>Escríbeme</h2>
+    <p>Estoy abierta a prácticas y a colaborar en proyectos de investigación. Si tienes una idea o una pregunta, este es mi correo:</p>
+    <p class="correo"><a href="mailto:carlagonzalez024@outlook.com">carlagonzalez024@outlook.com</a></p>
+    <p class="redes"><a href="https://github.com/Carlixgonzam" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </footer>
 </body>
 </html>
