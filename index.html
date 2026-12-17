@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0074a1">
   <meta name="description" content="Página personal de Carla González Mina, estudiante de Ingeniería de Sistemas en la Universidad de los Andes. Proyectos, investigación, experiencia, cursos y apuntes.">
   <meta property="og:title" content="Carla González Mina">
   <meta property="og:description" content="Proyectos, investigación, cursos y apuntes de Carla González Mina.">
@@ -14,8 +14,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('salas')</script>
   <script src="agua.js" defer></script>
   <script src="demos.js" defer></script>
   <script src="interact.js" defer></script>
@@ -33,7 +34,7 @@
       <a href="#intereses">Intereses</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <div class="avance" aria-hidden="true"><div class="nadador"></div></div>
+    <button id="pausa" type="button" aria-label="Pausar el agua" title="Pausar el agua" hidden></button>
   </header>
 
   <main id="contenido">
@@ -43,25 +44,25 @@
       <div class="corchera dos" aria-hidden="true"></div>
       <div class="superficie">
         <p class="lema">Lenguajes de programación, compiladores y piscina.</p>
-        <p>Carla estudia Ingeniería de Sistemas y Computación en la Universidad de los Andes, en Bogotá. Investiga lenguajes en <a href="https://flaglab.github.io/" target="_blank" rel="noopener">FLAGlab</a> y es monitora del curso donde se enseñan. Además compite en natación con la selección de la universidad, y de ahí salió un lenguaje para <a href="#swimming">escribir entrenamientos</a>.</p>
-        <button id="pausa" type="button" hidden>Pausar el agua</button>
+        <p>Ingeniería de Sistemas y Computación en la Universidad de los Andes, Bogotá. Investigación en <a href="https://flaglab.github.io/" target="_blank" rel="noopener">FLAGlab</a>, monitoría del curso de lenguajes de programación y natación con la selección de la universidad.</p>
       </div>
     </section>
 
-    <section class="bloque" id="proyectos" aria-labelledby="t-proyectos">
+    <section class="pantalla" id="proyectos" aria-labelledby="t-proyectos">
       <h2 id="t-proyectos">Proyectos</h2>
+      <nav class="alas" aria-label="Proyectos"><a href="#sculpter">SCuLPTER</a><a href="#swimming">SwimmingDSL</a><a href="#museo">CS Museum</a><a href="#colivri">Gemelo digital de COLIVRI</a><a href="#automata">Rascal Automata</a><a href="#campusswap">CampusSwap</a><a href="#terrascan">TerraScan</a><a href="#archguard">ArchGuard-M3</a><a href="#wikirace">WikiRace</a></nav>
       <div class="proyectos">
-      <article class="proyecto ancho" id="sculpter">
+      <article class="proyecto" id="sculpter">
         <div class="visual"><div class="mesa"><img src="assets/mesa-cam0.webp" alt="Cuatro bloques de SCuLPT encajados sobre una mesa de madera, vistos de frente" width="1280" height="720" loading=lazy decoding="async"><img src="assets/mesa-cam1.webp" alt="Los mismos bloques vistos desde un extremo de la mesa" width="1280" height="720" loading=lazy decoding="async"><img src="assets/sculpter-sim-mesa.webp" alt="El simulador 3D con cuatro bloques encajados y el programa en la columna izquierda" width="1600" height="1000" loading=lazy decoding="async"></div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>SCuLPTER</h3>
-          <div><p>SCuLPT es un lenguaje que se programa armando bloques sobre una mesa. El lector mira los bloques con varias cámaras y saca el programa, y un simulador 3D lo corre paso a paso.</p>
-          <p class="enlaces"><a href="https://github.com/FLAGlab/SCuLPTER" target="_blank" rel="noopener">Código de SCuLPTER</a></p></div>
-          <div><dl class="ficha"><dt>Aporte</dt><dd>El lector y el simulador. El lenguaje y las piezas son del equipo de FLAGlab.</dd><dt>Hecho con</dt><dd>Python, YOLO, three.js y Scala</dd></dl>
-          <details><summary>Decisiones técnicas</summary><dl><dt>Por qué vota varias lecturas</dt><dd>Si alguien tapa una ficha con la mano, esa lectura sale mal. Por eso el lector junta lo que vieron todas las cámaras en los últimos segundos y se queda con lo más votado en cada posición.</dd><dt>Qué pasa si se pierde un bloque</dt><dd>Todo lo que sigue queda corrido una posición. Para evitarlo, las lecturas se alinean con programación dinámica antes de votar. <a href="https://github.com/FLAGlab/SCuLPTER/blob/2b8c3a0f5e7c29201c565a9f3e8dd5dc3098cb6d/lector/votacion.py#L26-L54" target="_blank" rel="noopener">Ver el alineamiento</a></dd><dt>Qué hace cuando no está seguro</dt><dd>Si un parámetro no tiene suficientes votos, lo deja vacío y el simulador lo marca como «sin leer».</dd></dl></details></div>
+          <p>SCuLPT es un lenguaje que se programa armando bloques sobre una mesa. El lector mira los bloques con varias cámaras y saca el programa, y un simulador 3D lo corre paso a paso.</p>
+          <dl class="ficha"><dt>Aporte</dt><dd>El lector y el simulador. El lenguaje y las piezas son del equipo de FLAGlab.</dd><dt>Hecho con</dt><dd>Python, YOLO, three.js y Scala</dd></dl>
+          <p class="enlaces"><a href="https://github.com/FLAGlab/SCuLPTER" target="_blank" rel="noopener">Código de SCuLPTER</a></p>
+          <details><summary>Decisiones técnicas</summary><dl><dt>Por qué vota varias lecturas</dt><dd>Si alguien tapa una ficha con la mano, esa lectura sale mal. Por eso el lector junta lo que vieron todas las cámaras en los últimos segundos y se queda con lo más votado en cada posición.</dd><dt>Qué pasa si se pierde un bloque</dt><dd>Todo lo que sigue queda corrido una posición. Para evitarlo, las lecturas se alinean con programación dinámica antes de votar. <a href="https://github.com/FLAGlab/SCuLPTER/blob/2b8c3a0f5e7c29201c565a9f3e8dd5dc3098cb6d/lector/votacion.py#L26-L54" target="_blank" rel="noopener">Ver el alineamiento</a></dd><dt>Qué hace cuando no está seguro</dt><dd>Si un parámetro no tiene suficientes votos, lo deja vacío y el simulador lo marca como «sin leer».</dd></dl></details>
         </div>
       </article>
-      <article class="proyecto ancho" id="swimming">
+      <article class="proyecto" id="swimming">
         <div class="visual"><div class="demo" id="demo-nado">
           <div class="editor"><div class="linea-activa" hidden></div><textarea wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código de la sesión en SwimmingDSL" rows="15">session week1_tuesday {
   warmup {
@@ -83,27 +84,27 @@
             <div class="mandos"><button class="nadar" type="button">Nadar la sesión</button><button class="volver" type="button">Volver al ejemplo</button></div>
           </div>
         </div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>SwimmingDSL</h3>
-          <div><p>Un entrenamiento de natación escrito como un programa. Rascal analiza cada sesión, y una aplicación de escritorio arma planes de varias semanas con ayuda de tres agentes de IA. Es el caso de estudio de la ponencia del CCC 2026.</p>
-          <p class="enlaces"><a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener">Código de SwimmingDSL</a> <a href="#investigacion">La ponencia</a></p></div>
-          <div><dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal, Kotlin y Gemini</dd></dl>
-          <p class="nota">El código se puede editar y la sesión cambia al instante. Es una versión reducida del lenguaje, para el navegador.</p></div>
+          <p>Un entrenamiento de natación escrito como un programa. Rascal analiza cada sesión, y una aplicación de escritorio arma planes de varias semanas con ayuda de tres agentes de IA. Es el caso de estudio de la ponencia del CCC 2026.</p>
+          <dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal, Kotlin y Gemini</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/swimmingdsl" target="_blank" rel="noopener">Código de SwimmingDSL</a> <a href="#investigacion">La ponencia</a></p>
+          <p class="nota">El código se puede editar y la sesión cambia al instante. Es una versión reducida del lenguaje, para el navegador.</p>
         </div>
       </article>
-      <article class="proyecto " id="museo">
+      <article class="proyecto" id="museo">
         <div class="visual"><div class="sala" id="demo-museo"><video controls muted playsinline preload="none" poster="https://carlixgonzam.github.io/cs-museum/pieces/a-star.jpg" src="https://carlixgonzam.github.io/cs-museum/pieces/a-star.mp4" aria-label="Animación de la sala: A*"></video><div class="chips" role="group" aria-label="Elegir una sala"><button type="button" data-sala="a-star" aria-pressed="true">A*</button><button type="button" data-sala="red-black-trees" aria-pressed="false">Árboles rojinegros</button><button type="button" data-sala="pushdown-automata" aria-pressed="false">Autómatas de pila</button><button type="button" data-sala="cantor" aria-pressed="false">La diagonal de Cantor</button><button type="button" data-sala="taylor-series" aria-pressed="false">Series de Taylor</button><button type="button" data-sala="vector-fields" aria-pressed="false">Campos vectoriales</button></div></div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>CS Museum</h3>
-          <p>Nueve cursos de matemáticas y computación convertidos en un museo de 269 salas. Cada una tiene una animación corta y una ficha que cuenta de dónde salió la idea. Arriba hay seis para ver aquí mismo.</p>
+          <p>Nueve cursos de matemáticas y computación convertidos en un museo de 269 salas. Cada una tiene una animación corta y una ficha que cuenta de dónde salió la idea. Aquí se pueden ver seis.</p>
           <dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Python, Manim y JavaScript</dd></dl>
           <p class="enlaces"><a href="https://carlixgonzam.github.io/cs-museum/" target="_blank" rel="noopener">Visitar el museo</a> <a href="https://github.com/Carlixgonzam/cs-museum" target="_blank" rel="noopener">Código de CS Museum</a></p>
           
         </div>
       </article>
-      <article class="proyecto " id="colivri">
+      <article class="proyecto" id="colivri">
         <div class="visual"><img src="assets/colivri-vr.webp" alt="Dos robots Pepper en el laboratorio virtual; uno sostiene una tableta que pide ingresar la clave" width="1240" height="698" loading=lazy decoding="async"></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>Gemelo digital de COLIVRI</h3>
           <p>Juego de realidad virtual dentro de una copia del laboratorio COLIVRI. Hay que encontrar las pistas escondidas y sacar una clave de tres dígitos. Los diez mejores tiempos quedan en una tabla.</p>
           <dl class="ficha"><dt>Aporte</dt><dd>Desarrollo principal, como asistente del laboratorio</dd><dt>Hecho con</dt><dd>Unity, C# y Meta Quest</dd></dl>
@@ -111,7 +112,7 @@
           
         </div>
       </article>
-      <article class="proyecto ancho" id="automata">
+      <article class="proyecto" id="automata">
         <div class="visual"><div class="demo" id="demo-automata">
           <pre tabindex="0" aria-label="El autómata EndsIn01 escrito en Automata"><code>nfa EndsIn01
   start A
@@ -135,25 +136,25 @@
             <form class="mandos"><label for="cadena">Cadena</label><input id="cadena" value="1101" maxlength="14" inputmode="numeric" autocomplete="off"><button class="correr" type="button">Correr</button><button class="paso" type="button">Un paso</button></form>
           </div>
         </div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>Rascal Automata</h3>
-          <div><p>Extensión de VS Code para escribir autómatas, expresiones regulares, gramáticas y máquinas de Turing. Marca los errores al escribir y muestra la ejecución paso a paso. Está pensada para reemplazar GOLD en un curso de lenguajes.</p>
-          <p class="enlaces"><a href="https://marketplace.visualstudio.com/items?itemName=carlixgonzam.automata" target="_blank" rel="noopener">Instalar en VS Code</a> <a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener">Código de Automata</a></p></div>
-          <div><dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal y JavaScript</dd></dl>
-          <p class="nota">El autómata es uno de los ejemplos de la extensión. Acepta cualquier cadena de ceros y unos.</p></div>
+          <p>Extensión de VS Code para escribir autómatas, expresiones regulares, gramáticas y máquinas de Turing. Marca los errores al escribir y muestra la ejecución paso a paso. Está pensada para reemplazar GOLD en un curso de lenguajes.</p>
+          <dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal y JavaScript</dd></dl>
+          <p class="enlaces"><a href="https://marketplace.visualstudio.com/items?itemName=carlixgonzam.automata" target="_blank" rel="noopener">Instalar en VS Code</a> <a href="https://github.com/Carlixgonzam/rascal-automata" target="_blank" rel="noopener">Código de Automata</a></p>
+          <p class="nota">El autómata es uno de los ejemplos de la extensión. Acepta cualquier cadena de ceros y unos.</p>
         </div>
       </article>
-      <article class="proyecto " id="campusswap">
+      <article class="proyecto" id="campusswap">
         <div class="visual"><div class="telefonos"><img src="assets/campusswap-chat.webp" alt="Diseño del chat entre comprador y vendedora" width="540" height="1200" loading=lazy decoding="async"><img src="assets/campusswap-meeting.webp" alt="Diseño del mapa con un punto de encuentro sugerido" width="540" height="1200" loading=lazy decoding="async"><img src="assets/campusswap-confirmed.webp" alt="Diseño del chat con el encuentro confirmado" width="540" height="1200" loading=lazy decoding="async"></div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>CampusSwap</h3>
-          <p>App para que estudiantes compren y vendan cosas entre ellos, hecha en equipo para el curso de Móviles. El aporte de Carla fue el chat y la parte donde dos personas cuadran dónde y a qué hora verse en el campus.</p>
+          <p>App para que estudiantes compren y vendan cosas entre ellos, hecha en equipo para el curso de Móviles. Desde el chat, dos personas cuadran dónde y a qué hora verse en el campus.</p>
           <dl class="ficha"><dt>Aporte</dt><dd>Chat y puntos de encuentro</dd><dt>Hecho con</dt><dd>Kotlin, Jetpack Compose y Room</dd></dl>
           <p class="enlaces"><a href="https://github.com/Moviles-G23-20262/Kotlin-App" target="_blank" rel="noopener">Código de CampusSwap</a></p>
           <details><summary>Decisiones técnicas</summary><dl><dt>Cómo se elige el punto de encuentro</dt><dd>Si una persona camina 2 minutos y la otra 12, suma lo mismo que 7 y 7, pero no es justo. Por eso la lista se ordena por la caminata más larga. <a href="https://github.com/Moviles-G23-20262/Kotlin-App/blob/b1b32c72a24085fba952965efbab0ca09fb81eeb/app/src/main/java/com/campusswap/app/model/domain/MeetingPointRanking.kt#L26-L42" target="_blank" rel="noopener">Ver el ranking</a></dd><dt>Qué cambia de noche</dt><dd>De 6 p. m. a 6 a. m. solo aparecen zonas vigiladas, y la app explica por qué no salen las otras.</dd><dt>Cuándo se guarda el borrador</dt><dd>Cuando pasan 400 ms sin escribir, para no guardar en cada tecla.</dd></dl></details>
         </div>
       </article>
-      <article class="proyecto " id="terrascan">
+      <article class="proyecto" id="terrascan">
         <div class="visual"><pre tabindex="0" aria-label="Configuración de Terraform con el puerto 22 abierto"><code>resource "aws_security_group" "bastion" {
   ingress {
     from_port   = 22
@@ -164,15 +165,15 @@
 }
 
 <span class="hallazgo">Crítico: puerto 22 abierto a 0.0.0.0/0</span></code></pre></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>TerraScan</h3>
-          <p>Revisa archivos de Terraform y avisa si hay puertos abiertos a todo el mundo, buckets S3 sin cifrar o permisos IAM con comodines. El ejemplo de arriba deja SSH abierto a todo internet.</p>
+          <p>Revisa archivos de Terraform y avisa si hay puertos abiertos a todo el mundo, buckets S3 sin cifrar o permisos IAM con comodines. El ejemplo deja SSH abierto a todo internet.</p>
           <dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal y Kotlin</dd></dl>
           <p class="enlaces"><a href="https://github.com/Carlixgonzam/TerraScan" target="_blank" rel="noopener">Código de TerraScan</a></p>
           
         </div>
       </article>
-      <article class="proyecto ancho" id="archguard">
+      <article class="proyecto" id="archguard">
         <div class="visual"><div class="demo" id="demo-arch">
           <div class="reglas"><pre tabindex="0" aria-label="Reglas de arquitectura del ejemplo"><code>service "Orders" permits {"Payments", "Inventory"}
 service "Orders" forbids {"Analytics"}
@@ -182,20 +183,20 @@ service "Payments" forbids {"Orders"}</code></pre>
             <p id="t-deps">Dependencias que hay en el código</p>
             <div class="chips" role="group" aria-labelledby="t-deps"><button type="button" data-de="orders" data-a="payments" aria-pressed="true">orders usa payments</button><button type="button" data-de="orders" data-a="inventory" aria-pressed="true">orders usa inventory</button><button type="button" data-de="orders" data-a="analytics" aria-pressed="false">orders usa analytics</button><button type="button" data-de="payments" data-a="orders" aria-pressed="false">payments usa orders</button><button type="button" data-de="payments" data-a="database" aria-pressed="false">payments usa database</button><button type="button" data-de="inventory" data-a="database" aria-pressed="false">inventory usa database</button><button type="button" data-de="inventory" data-a="payments" aria-pressed="false">inventory usa payments</button></div></div>
           <div class="maquina">
-            <svg viewBox="0 0 590 280" aria-hidden="true"><defs><marker id="punta2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs><path class="dep" data-arista="orders-payments" d="M150 62L322 62" marker-end="url(#punta2)"/><path class="dep" data-arista="orders-inventory" d="M115 92L115 208" marker-end="url(#punta2)"/><path class="dep" data-arista="orders-analytics" d="M137 82L262 212" marker-end="url(#punta2)"/><path class="dep" data-arista="payments-orders" d="M322 78L150 78" marker-end="url(#punta2)"/><path class="dep" data-arista="payments-database" d="M385 92L490 210" marker-end="url(#punta2)"/><path class="dep" data-arista="inventory-database" d="M160 242L465 242" marker-end="url(#punta2)"/><path class="dep" data-arista="inventory-payments" d="M140 216L345 90" marker-end="url(#punta2)"/><g class="serv" data-servicio="orders"><rect x="37" y="48" width="116" height="44" rx="4"/><text x="95" y="76">orders</text></g><g class="serv" data-servicio="payments"><rect x="320" y="48" width="116" height="44" rx="4"/><text x="378" y="76">payments</text></g><g class="serv" data-servicio="inventory"><rect x="47" y="208" width="116" height="44" rx="4"/><text x="105" y="236">inventory</text></g><g class="serv" data-servicio="analytics"><rect x="232" y="210" width="116" height="44" rx="4"/><text x="290" y="238">analytics</text></g><g class="serv" data-servicio="database"><rect x="447" y="210" width="116" height="44" rx="4"/><text x="505" y="238">database</text></g></svg>
+            <svg viewBox="30 42 540 216" aria-hidden="true"><defs><marker id="punta2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs><path class="dep" data-arista="orders-payments" d="M150 62L322 62" marker-end="url(#punta2)"/><path class="dep" data-arista="orders-inventory" d="M115 92L115 208" marker-end="url(#punta2)"/><path class="dep" data-arista="orders-analytics" d="M137 82L262 212" marker-end="url(#punta2)"/><path class="dep" data-arista="payments-orders" d="M322 78L150 78" marker-end="url(#punta2)"/><path class="dep" data-arista="payments-database" d="M385 92L490 210" marker-end="url(#punta2)"/><path class="dep" data-arista="inventory-database" d="M160 242L465 242" marker-end="url(#punta2)"/><path class="dep" data-arista="inventory-payments" d="M140 216L345 90" marker-end="url(#punta2)"/><g class="serv" data-servicio="orders"><rect x="37" y="48" width="116" height="44" rx="4"/><text x="95" y="76">orders</text></g><g class="serv" data-servicio="payments"><rect x="320" y="48" width="116" height="44" rx="4"/><text x="378" y="76">payments</text></g><g class="serv" data-servicio="inventory"><rect x="47" y="208" width="116" height="44" rx="4"/><text x="105" y="236">inventory</text></g><g class="serv" data-servicio="analytics"><rect x="232" y="210" width="116" height="44" rx="4"/><text x="290" y="238">analytics</text></g><g class="serv" data-servicio="database"><rect x="447" y="210" width="116" height="44" rx="4"/><text x="505" y="238">database</text></g></svg>
             <p class="estado" role="status"></p>
             <ul class="hallazgos"></ul>
           </div>
         </div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>ArchGuard-M3</h3>
-          <div><p>Revisa si un sistema de microservicios en Java sigue la arquitectura planeada. Las reglas se escriben en un lenguaje pequeño, ArchGuard saca las dependencias del código y señala las que no cuadran.</p>
-          <p class="enlaces"><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener">Código de ArchGuard-M3</a></p></div>
-          <div><dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal, M3 y Graphviz</dd></dl>
-          <details><summary>Decisiones técnicas</summary><dl><dt>Cómo encuentra los problemas</dt><dd>Con operaciones entre relaciones: intersección para lo prohibido, diferencia para lo que falta y clausura transitiva para los ciclos. <a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/src/check/DriftValidator.rsc#L41-L50" target="_blank" rel="noopener">Ver el validador</a></dd><dt>Cómo se calcula la deuda técnica</dt><dd>Una dependencia prohibida suma 10 puntos, una no permitida 5 y una que falta 1.</dd></dl></details></div>
+          <p>Revisa si un sistema de microservicios en Java sigue la arquitectura planeada. Las reglas se escriben en un lenguaje pequeño, ArchGuard saca las dependencias del código y señala las que no cuadran.</p>
+          <dl class="ficha"><dt>Aporte</dt><dd>Todo el proyecto</dd><dt>Hecho con</dt><dd>Rascal, M3 y Graphviz</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/ArchGuard-M3" target="_blank" rel="noopener">Código de ArchGuard-M3</a></p>
+          <details><summary>Decisiones técnicas</summary><dl><dt>Cómo encuentra los problemas</dt><dd>Con operaciones entre relaciones: intersección para lo prohibido, diferencia para lo que falta y clausura transitiva para los ciclos. <a href="https://github.com/Carlixgonzam/ArchGuard-M3/blob/3942a9e507dcb6bd94438ce88ac6a55bd01d347c/src/check/DriftValidator.rsc#L41-L50" target="_blank" rel="noopener">Ver el validador</a></dd><dt>Cómo se calcula la deuda técnica</dt><dd>Una dependencia prohibida suma 10 puntos, una no permitida 5 y una que falta 1.</dd></dl></details>
         </div>
       </article>
-      <article class="proyecto ancho" id="wikirace">
+      <article class="proyecto" id="wikirace">
         <div class="visual"><div class="demo" id="demo-wiki">
           <div class="carrera"><p class="ruta"><span>Natación</span> <span>Autómata finito</span></p>
           <div class="procesos"></div></div>
@@ -203,20 +204,20 @@ service "Payments" forbids {"Orders"}</code></pre>
           <p class="estado" role="status">Ocho procesos buscan un camino entre los dos artículos. Un clic en un proceso lo tumba.</p>
           <div class="mandos"><button class="correr" type="button">Empezar la carrera</button></div></div>
         </div></div>
-        <div class="texto">
+        <div class="cartela">
           <h3>WikiRace</h3>
-          <div><p>Las carreras son del curso de concurrencia: dos programas buscan cómo llegar de un artículo de Wikipedia a otro siguiendo enlaces, y el primero que lo logra gana puntos extra. El jugador reparte la búsqueda entre dieciséis procesos.</p>
-          <p class="enlaces"><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener">Código del jugador</a></p></div>
-          <div><dl class="ficha"><dt>Aporte</dt><dd>El jugador. La plataforma es del curso.</dd><dt>Hecho con</dt><dd>Elixir, GenServer y ETS</dd></dl>
-          <p class="nota">Simulación con ocho procesos y una Wikipedia inventada de 64 artículos.</p><details><summary>Decisiones técnicas</summary><dl><dt>Cómo se reparte el trabajo</dt><dd>Hay dieciséis procesos y cada uno pide un camino cuando se desocupa. Si una página está lenta, solo frena a uno.</dd><dt>Qué se explora primero</dt><dd>Los enlaces que llevan a vecinos del artículo de llegada, que van en una cola aparte.</dd><dt>Qué pasa si un proceso se cae</dt><dd>El coordinador crea otro y vuelve a poner en la cola el camino que tenía. <a href="https://github.com/Carlixgonzam/paralelism-project/blob/4ca9dcda944646bff81988a750ffee45ae609e03/player/lib/player/search.ex#L123-L142" target="_blank" rel="noopener">Ver la recuperación</a></dd></dl></details></div>
+          <p>Las carreras son del curso de concurrencia: dos programas buscan cómo llegar de un artículo de Wikipedia a otro siguiendo enlaces, y el primero que lo logra gana puntos extra. El jugador reparte la búsqueda entre dieciséis procesos.</p>
+          <dl class="ficha"><dt>Aporte</dt><dd>El jugador. La plataforma es del curso.</dd><dt>Hecho con</dt><dd>Elixir, GenServer y ETS</dd></dl>
+          <p class="enlaces"><a href="https://github.com/Carlixgonzam/paralelism-project/tree/fase5" target="_blank" rel="noopener">Código del jugador</a></p>
+          <p class="nota">Simulación con ocho procesos y una Wikipedia inventada de 64 artículos.</p><details><summary>Decisiones técnicas</summary><dl><dt>Cómo se reparte el trabajo</dt><dd>Hay dieciséis procesos y cada uno pide un camino cuando se desocupa. Si una página está lenta, solo frena a uno.</dd><dt>Qué se explora primero</dt><dd>Los enlaces que llevan a vecinos del artículo de llegada, que van en una cola aparte.</dd><dt>Qué pasa si un proceso se cae</dt><dd>El coordinador crea otro y vuelve a poner en la cola el camino que tenía. <a href="https://github.com/Carlixgonzam/paralelism-project/blob/4ca9dcda944646bff81988a750ffee45ae609e03/player/lib/player/search.ex#L123-L142" target="_blank" rel="noopener">Ver la recuperación</a></dd></dl></details>
         </div>
       </article>
       </div>
     </section>
 
-    <section class="carriles" id="repositorios" aria-labelledby="t-repos">
+    <section class="pantalla" id="repositorios" aria-labelledby="t-repos">
       <div class="cabeza">
-        <h2 id="t-repos">Todos los repositorios</h2>
+        <h2 id="t-repos">Repositorios</h2>
         <div class="buscar">
           <label for="filtro">Buscar por nombre, tema o lenguaje</label>
           <input id="filtro" type="search" autocomplete="off">
@@ -224,6 +225,7 @@ service "Payments" forbids {"Orders"}</code></pre>
           <p id="cuenta" role="status">53 repositorios</p>
         </div>
       </div>
+      <div class="pileta-repos">
       <section class="carril" aria-labelledby="carril-1">
         <h3 id="carril-1"><span class="num" aria-hidden="true">1</span>Lenguajes y análisis de código</h3>
         <ul>
@@ -288,8 +290,8 @@ service "Payments" forbids {"Orders"}</code></pre>
           <li><a href="https://github.com/Carlixgonzam/notas-matematica-estructural" target="_blank" rel="noopener">notas-matematica-estructural</a><p>Apuntes y talleres de Matemática Estructural</p><span class="meta">LaTeX, 2026</span></li>
         </ul>
       </section>
-      <details class="clase" id="clase">
-        <summary>Talleres y ejercicios de clase (19)</summary>
+      <section class="carril clase" aria-labelledby="carril-7">
+        <h3 id="carril-7">Talleres y ejercicios de clase</h3>
         <ul>
           <li><a href="https://github.com/Carlixgonzam/Taller-1-IA" target="_blank" rel="noopener">Taller-1-IA</a><p>Búsqueda y heurísticas en una red de carreteras</p></li>
           <li><a href="https://github.com/Carlixgonzam/Taller-2-IA" target="_blank" rel="noopener">Taller-2-IA</a><p>Fútbol con agentes adversarios y poda alfa-beta</p></li>
@@ -311,19 +313,20 @@ service "Payments" forbids {"Orders"}</code></pre>
           <li><a href="https://github.com/Carlixgonzam/Ejercicioslym" target="_blank" rel="noopener">Ejercicioslym</a><p>Ejercicios de lenguajes y máquinas</p></li>
           <li><a href="https://github.com/Carlixgonzam/ISIS1225-Laboratorio-3-cf.gonzalezm1" target="_blank" rel="noopener">ISIS1225-Laboratorio-3-cf.gonzalezm1</a><p>Laboratorio de estructuras de datos</p></li>
         </ul>
-      </details>
+      </section>
+      </div>
       <p class="aparte">Además, un arreglo aceptado en <a href="https://github.com/tcgoetz/GarminDB/pull/322" target="_blank" rel="noopener">GarminDB</a>, que es de código abierto: corrige un error al guardar las vueltas de cada actividad.</p>
     </section>
 
-    <section class="bloque" id="investigacion" aria-labelledby="t-inv">
+    <section class="pantalla" id="investigacion" aria-labelledby="t-inv">
       <h2 id="t-inv">Investigación</h2>
-      <article class="paper">
+      <div class="tres">
+      <article class="paper" data-parte="Ponencia">
         <h3 lang="en">Building Multi-platform Applications Using Rascal</h3>
         <p class="autores">Carla Fernanda González Mina y Nicolás Cardozo. Congreso Colombiano de Computación (CCC 2026). Ponencia presentada en agosto de 2026.</p>
         <p>El trabajo presenta SYNTRA, una arquitectura por capas para hacer aplicaciones multiplataforma a partir de lenguajes de dominio específico. Está hecha en Rascal, usa TypePal para los tipos y toma <a href="#swimming">SwimmingDSL</a> como caso de estudio.</p>
       </article>
-      <div class="dos">
-        <div>
+        <div data-parte="Otros estudios">
           <h3>Otros estudios y proyectos</h3>
           <ul class="estudios">
             <li><h4>Chatbots con IA contra el desperdicio de alimentos</h4><p>Cómo un chatbot puede ayudar a repartir donaciones de comida. La propuesta se llama RECO Donation Manager. Noviembre de 2024 a enero de 2025.</p></li>
@@ -331,7 +334,7 @@ service "Payments" forbids {"Orders"}</code></pre>
             <li><h4>Exploramar</h4><p>Realidad virtual para conocer especies marinas, hecha en Unity por un equipo de cinco personas entre enero y junio de 2024.</p></li>
           </ul>
         </div>
-        <div>
+        <div data-parte="Apuntes">
           <h3>Apuntes abiertos</h3>
           <p>Los apuntes de cada curso quedan públicos por si le sirven a alguien más. Estos son los de lenguajes de programación, en PDF:</p>
           <ol class="temas"><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/01-formal-languages-and-automata/main.pdf" target="_blank" rel="noopener">Lenguajes formales y autómatas</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/02-lexing-parsing-and-semantic-analysis/main.pdf" target="_blank" rel="noopener">Análisis léxico, sintáctico y semántico</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/03-type-systems/main.pdf" target="_blank" rel="noopener">Sistemas de tipos</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/04-semantics/main.pdf" target="_blank" rel="noopener">Semántica</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/05-runtime-systems/main.pdf" target="_blank" rel="noopener">Sistemas de ejecución</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/06-dsl-design/main.pdf" target="_blank" rel="noopener">Diseño de lenguajes de dominio específico</a></li><li><a href="https://github.com/Carlixgonzam/Programming-Languages-Notes/blob/main/topics/07-abstract-interpretation/main.pdf" target="_blank" rel="noopener">Interpretación abstracta</a></li></ol>
@@ -340,25 +343,25 @@ service "Payments" forbids {"Orders"}</code></pre>
       </div>
     </section>
 
-    <section class="bloque" id="experiencia" aria-labelledby="t-exp">
+    <section class="pantalla" id="experiencia" aria-labelledby="t-exp">
       <h2 id="t-exp">Formación y experiencia</h2>
       <ol class="linea">
-        <li><span class="fecha">Enero de 2024 a hoy</span><div><h3>Ingeniería de Sistemas y Computación</h3><p class="lugar">Universidad de los Andes</p><p>Con opción en Matemáticas Computacionales. Grado previsto para finales de 2027.</p></div></li>
-        <li><span class="fecha">Enero de 2026 a hoy</span><div><h3>Monitora de Programming Language Essentials</h3><p class="lugar">Universidad de los Andes</p><p>Tutorías de gramáticas, autómatas y semántica operacional, acompañamiento en los proyectos del curso (lexers, parsers, intérpretes) y apoyo en la calificación.</p></div></li>
-        <li><span class="fecha">Enero de 2024 a hoy</span><div><h3>Nadadora de la selección</h3><p class="lugar">Universidad de los Andes</p></div></li>
-        <li><span class="fecha">Julio a diciembre de 2026</span><div><h3>Monitora de Ingeniería de Negocios Digitales y Arquitectura Empresarial</h3><p class="lugar">Universidad de los Andes</p><p>Acompañamiento a equipos que modelan negocios digitales con ArchiMate y BPMN, y apoyo en la calificación de talleres y entregas.</p></div></li>
-        <li><span class="fecha">Marzo a diciembre de 2025</span><div><h3>Asistente de investigación en realidad virtual y robótica</h3><p class="lugar">Laboratorio COLIVRI, Universidad de los Andes</p><p>Aplicaciones de realidad virtual, experimentos de robótica y visión por computador, y visitas guiadas al laboratorio.</p></div></li>
-        <li><span class="fecha">Febrero a junio de 2025</span><div><h3>Desarrolladora del subsistema de dron</h3><p class="lugar">Robocol</p><p>Algoritmos en MATLAB y Simulink para que el dron se ubicara con su cámara y buscara solo en un plano con obstáculos.</p></div></li>
-        <li><span class="fecha">Agosto de 2024 a junio de 2025</span><div><h3>Monitora de Introducción a la Programación y Programación para Administración</h3><p class="lugar">Universidad de los Andes</p><p>Tutorías, revisión de código y preparación de ejercicios para estudiantes de distintas carreras.</p></div></li>
-        <li><span class="fecha">Enero de 2024 a marzo de 2025</span><div><h3>Desarrolladora web y miembro del comité ejecutivo</h3><p class="lugar">Robocol, subsistema de sensórica</p><p>Trabajo en la página oficial de Robocol y participación en las decisiones sobre actividades y presupuesto.</p></div></li>
-        <li><span class="fecha">Enero de 2024 a marzo de 2025</span><div><h3>Miembro de WIE Uniandes</h3><p class="lugar">Women in Engineering</p></div></li>
+        <li data-desde="2024-01" data-hasta=""><span class="fecha">Enero de 2024 a hoy</span><div><h3>Ingeniería de Sistemas y Computación</h3><p class="lugar">Universidad de los Andes</p><p>Con opción en Matemáticas Computacionales. Grado previsto para finales de 2027.</p></div></li>
+        <li data-desde="2026-01" data-hasta=""><span class="fecha">Enero de 2026 a hoy</span><div><h3>Monitora de Programming Language Essentials</h3><p class="lugar">Universidad de los Andes</p><p>Tutorías de gramáticas, autómatas y semántica operacional, acompañamiento en los proyectos del curso (lexers, parsers, intérpretes) y apoyo en la calificación.</p></div></li>
+        <li data-desde="2024-01" data-hasta=""><span class="fecha">Enero de 2024 a hoy</span><div><h3>Nadadora de la selección</h3><p class="lugar">Universidad de los Andes</p></div></li>
+        <li data-desde="2026-07" data-hasta="2026-12"><span class="fecha">Julio a diciembre de 2026</span><div><h3>Monitora de Ingeniería de Negocios Digitales y Arquitectura Empresarial</h3><p class="lugar">Universidad de los Andes</p><p>Acompañamiento a equipos que modelan negocios digitales con ArchiMate y BPMN, y apoyo en la calificación de talleres y entregas.</p></div></li>
+        <li data-desde="2025-03" data-hasta="2025-12"><span class="fecha">Marzo a diciembre de 2025</span><div><h3>Asistente de investigación en realidad virtual y robótica</h3><p class="lugar">Laboratorio COLIVRI, Universidad de los Andes</p><p>Aplicaciones de realidad virtual, experimentos de robótica y visión por computador, y visitas guiadas al laboratorio.</p></div></li>
+        <li data-desde="2025-02" data-hasta="2025-06"><span class="fecha">Febrero a junio de 2025</span><div><h3>Desarrolladora del subsistema de dron</h3><p class="lugar">Robocol</p><p>Algoritmos en MATLAB y Simulink para que el dron se ubicara con su cámara y buscara solo en un plano con obstáculos.</p></div></li>
+        <li data-desde="2024-08" data-hasta="2025-06"><span class="fecha">Agosto de 2024 a junio de 2025</span><div><h3>Monitora de Introducción a la Programación y Programación para Administración</h3><p class="lugar">Universidad de los Andes</p><p>Tutorías, revisión de código y preparación de ejercicios para estudiantes de distintas carreras.</p></div></li>
+        <li data-desde="2024-01" data-hasta="2025-03"><span class="fecha">Enero de 2024 a marzo de 2025</span><div><h3>Desarrolladora web y miembro del comité ejecutivo</h3><p class="lugar">Robocol, subsistema de sensórica</p><p>Trabajo en la página oficial de Robocol y participación en las decisiones sobre actividades y presupuesto.</p></div></li>
+        <li data-desde="2024-01" data-hasta="2025-03"><span class="fecha">Enero de 2024 a marzo de 2025</span><div><h3>Miembro de WIE Uniandes</h3><p class="lugar">Women in Engineering</p></div></li>
       </ol>
     </section>
 
-    <section class="bloque" id="cursos" aria-labelledby="t-cursos">
+    <section class="pantalla" id="cursos" aria-labelledby="t-cursos">
       <h2 id="t-cursos">Cursos y reconocimientos</h2>
-      <div class="dos">
-        <div>
+      <div class="tres">
+        <div data-parte="Certificaciones">
           <h3>Certificaciones</h3>
           <ul class="tabla">
           <li><span class="curso">Fundamentals of Quantum Algorithms</span><span class="de">IBM Quantum</span><span class="cuando">2026</span></li>
@@ -371,7 +374,7 @@ service "Payments" forbids {"Orders"}</code></pre>
           <li><span class="curso">Introducción al lenguaje SQL</span><span class="de"></span><span class="cuando"></span></li>
           </ul>
         </div>
-        <div>
+        <div data-parte="Materias">
           <h3>Materias de la carrera con código público</h3>
           <ul class="tabla">
           <li><span class="curso">Lenguajes de programación</span><span class="de"><a href="#automata">Rascal Automata</a> y <a href="https://github.com/Carlixgonzam/Programming-Languages-Notes" target="_blank" rel="noopener">apuntes</a></span></li>
@@ -383,18 +386,20 @@ service "Payments" forbids {"Orders"}</code></pre>
           <li><span class="curso">Desarrollo web</span><span class="de">Talleres en Next.js, Angular y Django</span></li>
           </ul>
         </div>
-      </div>
-      <h3 class="sub">Reconocimientos</h3>
-      <ul class="premios">
+        <div data-parte="Reconocimientos">
+          <h3>Reconocimientos</h3>
+          <ul class="premios">
           <li><span class="fecha">2024</span><div><h4>Primer puesto en Bogotá, Rally Latinoamericano de Innovación</h4><p>Mejor proyecto de impacto ambiental, con una propuesta para convertir semillas de aguacate en bioetanol.</p></div></li>
           <li><span class="fecha">2023</span><div><h4>Segundo puesto, NASA Space Challenge en Sogamoso</h4><p>Modelo 3D del Nevado del Ruiz a partir de imágenes de radar.</p></div></li>
           <li><span class="fecha">2023</span><div><h4>Tercer puesto, Festival del Asteroide</h4><p>Plan de propulsión con radiación solar.</p></div></li>
           <li><span class="fecha">2022</span><div><h4>Tercer puesto, NASA Space Challenge en Sogamoso</h4><p>Robot explorador para Venus, diseñado en Fusion 360.</p></div></li>
           <li><span class="fecha">2022</span><div><h4>Primer puesto en Medio Ambiente, Cámara de Comercio de Duitama</h4><p>Robot acuático que recoge basura.</p></div></li>
-      </ul>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="bloque" id="intereses" aria-labelledby="t-int">
+    <section class="pantalla" id="intereses" aria-labelledby="t-int">
       <h2 id="t-int">Intereses</h2>
       <div class="regla" role="img" aria-label="Regla de inferencia: si de gamma se deducen gramáticas, tipos y la piscina, entonces de gamma se deducen lenguajes para la forma en que la gente se mueve, aprende y decide.">
         <div class="premisas" aria-hidden="true"><span>Γ ⊢ gramáticas</span><span>Γ ⊢ tipos</span><span>Γ ⊢ la piscina</span></div>
@@ -403,13 +408,13 @@ service "Payments" forbids {"Orders"}</code></pre>
       <ul class="intereses"><li><strong>Lenguajes</strong>compiladores, sistemas de tipos y lenguajes de dominio específico</li><li><strong>Teoría</strong>autómatas, lenguajes formales, álgebra y lógica</li><li><strong>Sistemas</strong>concurrencia y sistemas distribuidos</li><li><strong>Verificación</strong>métodos formales y semántica</li><li><strong>Computación cuántica</strong>modelos de cómputo y algoritmos</li><li><strong>Inteligencia artificial</strong>aprendizaje automático y agentes</li><li><strong>Visión</strong>visión por computador y realidad extendida</li><li><strong>Deporte</strong>rendimiento humano y datos de entrenamiento</li></ul>
       <p class="fuera">Fuera de la pantalla: la piscina, las caminatas por la montaña y la guitarra. Idiomas: español, inglés y un poco de francés.</p>
     </section>
-  </main>
 
-  <footer class="contacto" id="contacto">
-    <h2>Contacto</h2>
+    <section class="pantalla" id="contacto" aria-labelledby="t-con">
+    <h2 id="t-con">Contacto</h2>
     <p>Disponible para prácticas y proyectos de investigación. Para ideas o preguntas, este es el correo:</p>
     <p class="correo"><a href="mailto:carlagonzalez024@outlook.com">carlagonzalez024@outlook.com</a></p>
     <p class="redes"><a href="https://github.com/Carlixgonzam" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/carla-fernanda-gonz%C3%A1lez-mina-060aa1302/" target="_blank" rel="noopener">LinkedIn</a></p>
-  </footer>
+    </section>
+  </main>
 </body>
 </html>
